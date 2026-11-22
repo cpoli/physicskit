@@ -1391,7 +1391,7 @@ class MagneticPendulum(DynamicalSystem):
 
 @njit(cache=True)
 def _driven_pendulum_rhs(state: NDArray[np.float64], t: float, params: NDArray[np.float64]) -> NDArray[np.float64]:
-    """Driven-pendulum vector field ``dx/dt = f(x, t; damping, g_over_l, A, omega_d)``.
+    """Driven-pendulum vector field ``dx/dt = f(x, t; damping, g_over_l, A, omega_d, torque)``.
 
     Parameters
     ----------
@@ -1399,8 +1399,9 @@ def _driven_pendulum_rhs(state: NDArray[np.float64], t: float, params: NDArray[n
         State vector ``(theta, omega)``.
     t : float
         Current time (the forcing term depends on `t`).
-    params : ndarray of float, shape (4,)
-        Parameters ``(damping, g_over_l, A, omega_d)``.
+    params : ndarray of float, shape (4,) or (5,)
+        Parameters ``(damping, g_over_l, A, omega_d[, torque])``; a missing
+        ``torque`` is zero.
 
     Returns
     -------
@@ -1408,17 +1409,18 @@ def _driven_pendulum_rhs(state: NDArray[np.float64], t: float, params: NDArray[n
         Time derivative ``(dtheta/dt, domega/dt)``.
     """
     damping, g_over_l, A, omega_d = params[0], params[1], params[2], params[3]
+    torque = params[4] if params.shape[0] > 4 else 0.0
     theta, omega = state[0], state[1]
     out = np.empty(2)
     out[0] = omega
-    out[1] = -damping * omega - g_over_l * np.sin(theta) + A * np.cos(omega_d * t)
+    out[1] = -damping * omega - g_over_l * np.sin(theta) + A * np.cos(omega_d * t) + torque
     return out
 
 
 class DrivenPendulum(DynamicalSystem):
     """The damped, sinusoidally forced pendulum.
 
-    Governed by ``theta'' + damping*theta' + (g/l)*sin(theta) = A*cos(omega_d*t)``
+    Governed by ``theta'' + damping*theta' + (g/l)*sin(theta) = A*cos(omega_d*t) + torque``
     -- the classic mechanical system for the period-doubling route to chaos
     (Baker & Gollub, *Chaotic Dynamics: An Introduction*): for fixed
     damping and forcing frequency, sweeping the forcing amplitude `A`
@@ -1441,31 +1443,36 @@ class DrivenPendulum(DynamicalSystem):
         below, is deep in the chaotic regime.
     omega_d : float, default 2.0/3.0
         Forcing angular frequency.
+    torque : float, default 0.0
+        Constant applied torque. With it the same equation is the
+        resistively and capacitively shunted Josephson junction
+        (:func:`physicskit.condensed.josephson.rcsj_trajectory`).
 
     Attributes
     ----------
-    damping, g_over_l, A, omega_d : float
+    damping, g_over_l, A, omega_d, torque : float
         System parameters.
     """
 
     #: State dimension, always 2. State is ``(theta, omega)``.
     dim = 2
 
-    def __init__(self, damping: float = 0.5, g_over_l: float = 1.0, A: float = 1.5, omega_d: float = 2.0 / 3.0):
+    def __init__(self, damping: float = 0.5, g_over_l: float = 1.0, A: float = 1.5, omega_d: float = 2.0 / 3.0, torque: float = 0.0):
         self.damping = float(damping)
         self.g_over_l = float(g_over_l)
         self.A = float(A)
         self.omega_d = float(omega_d)
+        self.torque = float(torque)
 
     @property
     def params(self) -> NDArray[np.float64]:
-        """Parameter vector ``(damping, g_over_l, A, omega_d)``.
+        """Parameter vector ``(damping, g_over_l, A, omega_d, torque)``.
 
         Returns
         -------
-        ndarray of float, shape (4,)
+        ndarray of float, shape (5,)
         """
-        return np.array([self.damping, self.g_over_l, self.A, self.omega_d])
+        return np.array([self.damping, self.g_over_l, self.A, self.omega_d, self.torque])
 
     def rhs(self, state: NDArray[np.float64], t: float) -> NDArray[np.float64]:
         """Evaluate the driven-pendulum vector field.

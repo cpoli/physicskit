@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `condensed`: semiconductors (`semiconductors.py`: intrinsic and doped
+  carrier densities, `pn_junction` in the depletion approximation,
+  `solve_pn_poisson`, `shockley_current`); dia-, para- and
+  ferromagnetism with magnons (`magnetism.py`: Brillouin and Langevin
+  functions, Curie, Pauli, Landau and Langevin susceptibilities,
+  `weiss_magnetization`, `magnon_dispersion`, Bloch's `T^(3/2)` law);
+  `kronig_penney_bands`, `kronig_penney_band_edges` and
+  `nearly_free_electron_bands` in `models.py`; and the Josephson effect
+  (`josephson.py`: `rcsj_trajectory`, `rcsj_iv_curve` with hysteresis and
+  Shapiro steps, `squid_critical_current`, `FLUX_QUANTUM`).
+- `chaos`: `DrivenPendulum` takes a constant `torque` (default 0).
+- History entries and gallery examples: Langevin 1905, Weiss 1907, Bloch
+  1930 (spin waves), Kronig and Penney 1931, Wilson 1931, Shockley 1949,
+  Josephson 1962.
+
 ## [0.4.1] - 2026-11-02
 
 ### Added

@@ -1,4 +1,9 @@
-"""Condensed matter physics: tight-binding models, topological band theory, correlated electrons, quantum spin chains, phonons, and transport.
+"""Condensed matter physics: tight-binding, topological bands, correlated electrons, spin chains, phonons, transport, and solid-state physics.
+
+The solid-state modules cover semiconductors and the p-n junction
+(:mod:`.semiconductors`), dia-, para- and ferromagnetism with spin waves
+(:mod:`.magnetism`), Kronig-Penney and nearly-free-electron bands
+(:mod:`.models`), and the Josephson effect (:mod:`.josephson`).
 
 Typical usage::
 
@@ -28,6 +33,13 @@ from .ginzburg_landau import (
     gl_order_parameter_profile,
     gl_penetration_depth,
 )
+from .josephson import (
+    FLUX_QUANTUM,
+    josephson_frequency,
+    rcsj_iv_curve,
+    rcsj_trajectory,
+    squid_critical_current,
+)
 from .landau_levels import (
     cyclotron_frequency,
     filling_factor,
@@ -37,6 +49,20 @@ from .landau_levels import (
     magnetic_length,
 )
 from .laughlin import laughlin_metropolis_sweep, laughlin_pair_correlation, laughlin_radial_density
+from .magnetism import (
+    bloch_magnetization_deficit,
+    brillouin_function,
+    curie_susceptibility,
+    curie_temperature,
+    landau_susceptibility,
+    langevin_diamagnetic_susceptibility,
+    langevin_function,
+    magnon_dispersion,
+    paramagnetic_magnetization,
+    pauli_susceptibility,
+    spin_wave_magnetization_deficit,
+    weiss_magnetization,
+)
 from .models import (
     bhz_hamiltonian,
     bhz_ribbon_hamiltonian,
@@ -48,6 +74,9 @@ from .models import (
     kane_mele_hamiltonian,
     kitaev_chain_bdg_real_space,
     kitaev_chain_hamiltonian,
+    kronig_penney_band_edges,
+    kronig_penney_bands,
+    nearly_free_electron_bands,
     ssh_hamiltonian,
     ssh_lattice_hamiltonian,
 )
@@ -59,6 +88,17 @@ from .phonons import (
     monatomic_chain_dispersion,
     square_lattice_dynamical_matrix,
     square_lattice_phonon_dispersion,
+)
+from .semiconductors import (
+    PNJunction,
+    PNPoissonSolution,
+    carrier_densities_doped,
+    effective_density_of_states,
+    intrinsic_carrier_density,
+    intrinsic_fermi_level,
+    pn_junction,
+    shockley_current,
+    solve_pn_poisson,
 )
 from .spin_chains import (
     bethe_ansatz_xxx_ground_energy,
@@ -179,4 +219,33 @@ __all__ = [
     "fermi_window",
     "BoltzmannTransport",
     "boltzmann_transport",
+    "kronig_penney_bands",
+    "kronig_penney_band_edges",
+    "nearly_free_electron_bands",
+    "effective_density_of_states",
+    "intrinsic_carrier_density",
+    "intrinsic_fermi_level",
+    "carrier_densities_doped",
+    "shockley_current",
+    "PNJunction",
+    "pn_junction",
+    "PNPoissonSolution",
+    "solve_pn_poisson",
+    "langevin_function",
+    "brillouin_function",
+    "paramagnetic_magnetization",
+    "curie_susceptibility",
+    "langevin_diamagnetic_susceptibility",
+    "pauli_susceptibility",
+    "landau_susceptibility",
+    "curie_temperature",
+    "weiss_magnetization",
+    "magnon_dispersion",
+    "bloch_magnetization_deficit",
+    "spin_wave_magnetization_deficit",
+    "FLUX_QUANTUM",
+    "josephson_frequency",
+    "rcsj_trajectory",
+    "rcsj_iv_curve",
+    "squid_critical_current",
 ]
