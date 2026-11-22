@@ -20,6 +20,7 @@ from physicskit.relativity.visualizers.spacetime_diagrams import (
     kruskal_coordinates,
     penrose_carter_coordinates,
     plot_kruskal_diagram,
+    plot_minkowski_diagram,
     plot_penrose_diagram,
 )
 from physicskit.relativity.visualizers.wave_plots import animate_wave_ripple, plot_strain_waveform, plot_wave_ripple
@@ -128,3 +129,21 @@ def test_animate_shadow_spin_sweep_default_a_values():
     anim._draw_was_started = True  # frame drawn directly below, not via save()/show()
     anim._draw_frame(0)
     assert anim._fig.axes[0].get_title().startswith("a = 0.00")
+
+
+def test_plot_minkowski_diagram_draws_frames_worldlines_and_events():
+    ax0 = plot_minkowski_diagram()
+    assert isinstance(ax0, Axes)
+    assert ax0.get_xlabel() == "x" and ax0.get_ylabel() == "t"
+
+    fig, ax = plt.subplots()
+    twin = np.array([[0.0, 0.0], [5.0, 4.0], [10.0, 0.0]])
+    ax_given = plot_minkowski_diagram(beta=0.6, ax=ax, worldlines={"twin": twin}, events={"turnaround": (5.0, 4.0)}, lim=10.0)
+    assert ax_given is ax
+    labels = [line.get_label() for line in ax.get_lines()]
+    assert "twin" in labels and "light cone" in labels
+    # the primed time axis x = beta t is drawn with slope 1/beta in the (x, t) plane
+    t_axis = next(line for line in ax.get_lines() if line.get_label() == "t' axis")
+    x_data, t_data = t_axis.get_data()
+    assert np.allclose(np.asarray(x_data), 0.6 * np.asarray(t_data))
+    plt.close("all")

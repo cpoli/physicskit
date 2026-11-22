@@ -1,5 +1,9 @@
 """Physics chapters: user-facing model classes built on :mod:`physicskit.relativity.core`.
 
+- :mod:`physicskit.relativity.chapters.special` -- special relativity in flat
+  spacetime: Lorentz transformations, the invariant interval, velocity
+  addition, the Doppler shift and aberration, proper time and the twin
+  paradox, hyperbolic motion, and the Michelson-Morley prediction.
 - :mod:`physicskit.relativity.chapters.schwarzschild` -- orbits, precession, the photon
   sphere, light deflection, the Shapiro delay, disk redshift, and tidal
   forces.

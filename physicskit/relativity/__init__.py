@@ -1,10 +1,15 @@
-"""physicskit.relativity: fast, visually captivating numerical General Relativity.
+"""physicskit.relativity: fast, visually captivating numerical special and general relativity.
 
-``physicskit.relativity`` brings curved spacetime geometry, black hole physics,
+``physicskit.relativity`` brings flat-spacetime kinematics, curved spacetime geometry, black hole physics,
 ray-traced gravitational lensing, and gravitational wave dynamics into an
 interactive, computational Python framework, in geometrized units
 (:math:`G = c = 1`; see :mod:`physicskit.relativity.utils.constants`):
 
+- **Special relativity** (:mod:`physicskit.relativity.chapters.special`,
+  :func:`physicskit.relativity.visualizers.spacetime_diagrams.plot_minkowski_diagram`):
+  Lorentz transformations, the invariant interval, velocity addition, the
+  Doppler shift and aberration, the twin paradox, hyperbolic motion and
+  Minkowski diagrams, in :math:`c = 1`.
 - **Black hole physics** (:mod:`physicskit.relativity.chapters.schwarzschild`,
   :mod:`physicskit.relativity.chapters.kerr`,
   :mod:`physicskit.relativity.chapters.kerr_newman`): timelike orbits, perihelion precession, the

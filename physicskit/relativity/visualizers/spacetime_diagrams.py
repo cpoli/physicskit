@@ -1,4 +1,8 @@
-"""Kruskal-Szekeres and Penrose-Carter conformal diagrams for the Schwarzschild spacetime.
+"""Spacetime diagrams: Minkowski diagrams of flat spacetime, and Kruskal-Szekeres and Penrose-Carter diagrams of Schwarzschild.
+
+:func:`plot_minkowski_diagram` draws flat spacetime in :math:`c = 1`: the
+light cone, the axes of a frame moving at :math:`\\beta`, its lines of
+simultaneity, and any worldlines and events (Minkowski 1908).
 
 Schwarzschild coordinates :math:`(t, r)` are singular at the horizon
 :math:`r = 2M` -- a mere coordinate artifact, not a physical singularity,
@@ -19,10 +23,13 @@ from __future__ import annotations
 import matplotlib.pyplot as plt
 import numpy as np
 
+from physicskit.relativity.chapters.special import lorentz_transform
+
 __all__ = [
     "kruskal_coordinates",
     "penrose_carter_coordinates",
     "plot_kruskal_diagram",
+    "plot_minkowski_diagram",
     "plot_penrose_diagram",
 ]
 
@@ -194,5 +201,77 @@ def plot_penrose_diagram(M, ax=None, r_lines=None, t_lines=None):
     ax.set_xlabel("space")
     ax.set_ylabel("time")
     ax.set_title("Penrose-Carter conformal diagram")
+    ax.legend(loc="upper left", fontsize=8)
+    return ax
+
+
+def plot_minkowski_diagram(beta=None, ax=None, worldlines=None, events=None, lim=5.0, n_grid=4):
+    r"""Plot a Minkowski diagram of flat spacetime in units with :math:`c = 1`.
+
+    Time runs up and space to the right, so light travels at
+    :math:`45^\circ`. A frame moving at :math:`\beta` along :math:`x` has
+    its time axis on the line :math:`x = \beta t` and its space axis (its
+    line of simultaneity through the origin) on :math:`t = \beta x`; both
+    tilt toward the light cone as :math:`\beta \to 1` (H. Minkowski, "Raum
+    und Zeit," *Phys. Z.* **10**, 104-111 (1909)). The dashed grid lines are
+    the primed frame's lines of constant :math:`t'` and :math:`x'` at
+    integer values, from :func:`physicskit.relativity.chapters.special.lorentz_transform`.
+
+    Parameters
+    ----------
+    beta : float, optional
+        Velocity of a second, primed frame, :math:`|\beta| < 1`. Its axes
+        and grid are drawn only if given.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw into. A new figure and axes are created if not given.
+    worldlines : dict of str to array_like of shape (N, 2), optional
+        Worldlines ``(t, x)`` to draw, keyed by legend label.
+    events : dict of str to (t, x), optional
+        Events to mark, keyed by label.
+    lim : float, default=5.0
+        Axis limits, :math:`\pm` this value in both :math:`x` and :math:`t`.
+    n_grid : int, default=4
+        Number of primed grid lines on each side of each primed axis.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+    """
+    if ax is None:
+        _, ax = plt.subplots(figsize=(6, 6))
+    span = np.array([-lim, lim])
+    ax.axhline(0.0, color="k", linewidth=0.8)
+    ax.axvline(0.0, color="k", linewidth=0.8)
+    ax.plot(span, span, color="gold", linewidth=1.5, label="light cone")
+    ax.plot(span, -span, color="gold", linewidth=1.5)
+
+    if beta is not None:
+        s = np.linspace(-2.0 * lim, 2.0 * lim, 2)
+        # primed coordinates (t', x') -> lab (t, x) is the boost by -beta
+        t_axis = lorentz_transform(np.stack([s, np.zeros_like(s)], axis=-1), -beta)
+        x_axis = lorentz_transform(np.stack([np.zeros_like(s), s], axis=-1), -beta)
+        ax.plot(t_axis[:, 1], t_axis[:, 0], color="crimson", linewidth=1.5, label="t' axis")
+        ax.plot(x_axis[:, 1], x_axis[:, 0], color="crimson", linewidth=1.5, linestyle="-.", label="x' axis")
+        for k in range(-n_grid, n_grid + 1):
+            if k == 0:
+                continue
+            const_t = lorentz_transform(np.stack([np.full_like(s, k), s], axis=-1), -beta)
+            const_x = lorentz_transform(np.stack([s, np.full_like(s, k)], axis=-1), -beta)
+            ax.plot(const_t[:, 1], const_t[:, 0], color="crimson", linewidth=0.5, linestyle="--", alpha=0.6)
+            ax.plot(const_x[:, 1], const_x[:, 0], color="crimson", linewidth=0.5, linestyle=":", alpha=0.6)
+
+    for label, wl in (worldlines or {}).items():
+        wl = np.asarray(wl, dtype=float)
+        ax.plot(wl[:, 1], wl[:, 0], linewidth=2.0, label=label)
+    for label, (t, x) in (events or {}).items():
+        ax.plot([x], [t], "o", color="k", markersize=5)
+        ax.annotate(label, (x, t), textcoords="offset points", xytext=(5, 5), fontsize=8)
+
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-lim, lim)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x")
+    ax.set_ylabel("t")
+    ax.set_title("Minkowski diagram" if beta is None else f"Minkowski diagram, primed frame at beta = {beta:g}")
     ax.legend(loc="upper left", fontsize=8)
     return ax

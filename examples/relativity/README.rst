@@ -1,7 +1,8 @@
 Examples
 ========
 
-Runnable demonstrations of General Relativity's classic results, from the
+Runnable demonstrations of the classic results of special and general
+relativity, from the Lorentz transformation and the twin paradox through the
 Schwarzschild and Kerr black-hole solutions through cosmology and
 gravitational-wave astrophysics.
 
@@ -15,6 +16,10 @@ truth for what you see, not a copy of it.
 Sections
 --------
 
+- **special_relativity** -- flat spacetime: the Michelson-Morley null
+  result, Einstein's simultaneity, time dilation, length contraction,
+  velocity addition, Doppler shift and aberration, and Minkowski's invariant
+  interval and the twin paradox on a spacetime diagram.
 - **schwarzschild** -- the non-rotating black hole: light bending and the
   photon-sphere shadow, perihelion precession (the anomaly that first
   confirmed General Relativity), tidal "spaghettification," and the GPS
