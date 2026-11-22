@@ -3,7 +3,7 @@ Examples
 
 This gallery walks through ``physicskit.particle``'s worked examples:
 radioactivity and decay chains, relativistic kinematics, nuclear physics,
-detector signatures, the weak interaction, the neutral kaon system,
+the quark model, detector signatures, the weak interaction, the neutral kaon system,
 electroweak theory, QCD confinement, flavor physics, the collider
 pipeline, and resonance discovery.
 
@@ -26,7 +26,10 @@ Sections
 - **kinematics** -- mass-energy equivalence, Compton scattering, and
   Mandelstam variables.
 - **nuclear** -- Rutherford scattering, the neutron and the semi-empirical
-  mass formula, and fusion/fission energy release.
+  mass formula, fusion/fission energy release, the nuclear shell model,
+  and alpha decay and the Geiger-Nuttall law.
+- **quark_model** -- the Eightfold Way, the Omega-minus prediction, and
+  baryon magnetic moments from quarks.
 - **detector_signatures** -- cloud-chamber tracks and cascade showers.
 - **weak_interaction** -- two- vs. three-body decay kinematics, inverse
   beta decay, parity violation, and neutrino oscillations.

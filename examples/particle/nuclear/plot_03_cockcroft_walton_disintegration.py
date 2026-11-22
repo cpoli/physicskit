@@ -24,7 +24,7 @@ ranges, and the tunnelling probability that set the reaction yield.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from physicskit.particle.nuclear import q_value
+from physicskit.particle.nuclear import gamow_factor, q_value
 
 U = 931.494  # MeV per atomic mass unit
 m_H1, m_Li7, m_He4 = 1.007825, 7.016003, 4.002602
@@ -47,19 +47,19 @@ print(f"energy out / energy in: {2 * T_alpha / T_p:.0f}")
 # The Coulomb barrier between a proton and lithium at nuclear contact is
 # about 1.2 MeV. A classical proton at 0.25 MeV never reaches the nucleus.
 # Quantum mechanically it tunnels through with probability close to the
-# Gamow factor :math:`e^{-2\pi\eta}`, with
-# :math:`\eta = Z_1Z_2\alpha c/v`. That probability climbs steeply with
+# Gamow factor :math:`e^{-2G}`, which for a point nucleus is
+# :math:`e^{-2\pi\eta}` with :math:`\eta = Z_1Z_2\alpha c/v`
+# (:func:`~physicskit.particle.nuclear.gamow_factor`). That probability climbs steeply with
 # energy, which is why the alpha count rose so fast as Cockcroft and Walton
 # turned up the voltage.
-alpha_fs, m_p = 1 / 137.036, 938.272
+m_p = 938.272
 r_contact = 1.2 * (1 + 7 ** (1 / 3))  # fm
 V_barrier = 1.44 * 3 / r_contact  # MeV (e^2 / 4 pi eps0 = 1.44 MeV fm)
 print(f"\nCoulomb barrier at contact ({r_contact:.1f} fm): {V_barrier:.2f} MeV")
 
 mu = m_p * 7 * m_p / (8 * m_p)  # reduced mass (nucleon masses)
 E_cm = np.linspace(0.05, 0.8, 300) * 7 / 8
-v = np.sqrt(2 * E_cm / mu)
-gamow = np.exp(-2 * np.pi * 3 * alpha_fs / v)
+gamow = np.exp(-2 * gamow_factor(3, E_cm, z=1, mass=mu))
 yield_rel = gamow / E_cm  # sigma ~ S / E * exp(-2 pi eta), constant S
 E_lab = E_cm * 8 / 7
 for E in (0.1, 0.25, 0.5):
