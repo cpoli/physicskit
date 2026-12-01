@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `quantum.is_hermitian` now treats `atol` as a purely absolute tolerance
+  instead of also applying NumPy's default relative tolerance.
+
 ## [0.4.1] - 2026-11-02
 
 ### Added
