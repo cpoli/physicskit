@@ -10,13 +10,13 @@ momentum transfer :math:`q = 2k\sin(\theta/2)`. For a screened Coulomb
 Rutherford's classical 1911 cross section exactly. Here the numerical
 :func:`~physicskit.quantum.chapters.scattering.born_amplitude` is compared
 with the closed form and with
-:func:`~physicskit.particle.scattering.rutherford_dsigma_domega`.
+:func:`~physicskit.nuclear.scattering.rutherford_dsigma_domega`.
 """
 
 import matplotlib.pyplot as plt
 import numpy as np
 
-from physicskit.particle.scattering import rutherford_dsigma_domega
+from physicskit.nuclear.scattering import rutherford_dsigma_domega
 from physicskit.quantum.chapters.scattering import born_amplitude, momentum_transfer, yukawa_born_amplitude
 
 g, mass, k = 1.0, 1.0, 2.0  # coupling Z1 Z2 alpha, reduced mass, wavenumber

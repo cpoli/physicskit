@@ -16,6 +16,7 @@ each one linked back to the corresponding implementation in the code.
    condensed_breakthroughs
    fields_breakthroughs
    fluid_breakthroughs
+   nuclear_breakthroughs
    optics_breakthroughs
    particle_breakthroughs
    plasma_breakthroughs

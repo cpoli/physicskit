@@ -1,107 +1,36 @@
-Breakthroughs in Particle and Nuclear Physics
-=============================================
+Breakthroughs in Particle Physics
+=================================
 
 
 .. include:: /_generated/nav/particle.rst
 
 .. epigraph::
 
-   "It was quite the most incredible event that has ever happened to me in
-   my life. It was almost as incredible as if you fired a 15-inch shell at
-   a piece of tissue paper and it came back and hit you."
+   "Who ordered that?"
 
-   -- Ernest Rutherford, recalling the Geiger-Marsden alpha-scattering
-   results, 1911
+   -- I. I. Rabi, on the discovery of the muon, 1937
 
-Particle and nuclear physics began with an accident on a cloudy Paris
-afternoon and grew, within a century, from a qualitative curiosity about
-"rays" into a full relativistic theory of collisions, decays, and the
-internal structure of matter -- a theory precise enough to predict, and
-then discover, particles from the neutron to the Higgs boson before their
-existence was otherwise suspected. The thread connecting these advances
-is kinematics: energy and momentum, bound together in a four-vector, are
-conserved in every decay and every collision, and the invariants built
-from them -- masses, half-lives, cross sections, Mandelstam variables,
-reconstructed resonance masses -- are exactly what a modern scattering or
-decay calculation in :mod:`physicskit.particle` computes. This chronology
-traces those breakthroughs from the discovery of radioactivity to the
-2012 discovery of the Higgs boson, the invariant-mass "bump hunt" still
-used at every collider today, with a pointer to the corresponding
-implementation, a structural diagram of the physical setup, and a short
-runnable example reproducing each milestone's signature observable.
+Particle physics grew out of nuclear physics in the 1930s, once cosmic
+rays and accelerators began producing particles that were not found in
+any nucleus. Within a century it had become a full relativistic theory
+of collisions, decays, and the internal structure of matter, precise
+enough to predict particles from the positron to the Higgs boson before
+they were seen. The thread connecting these advances is kinematics.
+Energy and momentum, bound together in a four-vector, are conserved in
+every decay and every collision. The invariants built from them --
+masses, lifetimes, cross sections, Mandelstam variables, reconstructed
+resonance masses -- are what a scattering or decay calculation in
+:mod:`physicskit.particle` computes. This chronology traces those
+breakthroughs from mass-energy equivalence to the 2012 discovery of the
+Higgs boson, found by the invariant-mass "bump hunt" still used at every
+collider today. Each entry has a pointer to the code and a short
+runnable example that reproduces its signature result. The nuclear
+breakthroughs, from radioactivity to fission and the shell model, are on
+their own page, :doc:`/history/nuclear_breakthroughs`.
 
 .. contents:: Timeline
    :local:
    :depth: 1
-
-1896 -- Becquerel's Discovery of Radioactivity
------------------------------------------------
-
-Henri Becquerel set out to test whether phosphorescent uranium salts,
-after exposure to sunlight, emitted the newly discovered X-rays. A run
-of overcast days in Paris left his photographic plates, wrapped in
-opaque paper with a uranium salt sample on top, undeveloped in a drawer
-for several days with no sunlight at all -- yet on developing them anyway
-he found a sharp image of the sample, exposed with no external excitation
-whatsoever. The uranium itself was spontaneously emitting penetrating
-radiation, unprompted by light, chemistry, or any known energy source.
-This chance observation -- Becquerel rays, soon renamed radioactivity by
-Marie Curie -- opened an entirely new domain of physics: matter that
-transforms itself, releasing energy from within the atom, at a rate
-
-.. math::
-
-   A(t) = -\frac{dN}{dt} = \lambda N(t)
-
-set by nothing but the sample itself, exactly the blackening rate that
-exposed Becquerel's plate.
-
-*Connection:* every quantity in :mod:`physicskit.particle.decays` --
-the decay constant returned by :func:`~physicskit.particle.decays.decay_constant`,
-the population :func:`~physicskit.particle.decays.radioactive_decay_number`,
-the :func:`~physicskit.particle.decays.activity` of a sample -- is a
-precise, quantitative descendant of Becquerel's qualitative observation
-that a lump of uranium salt spontaneously exposes a photographic plate.
-
-*References:* H. Becquerel, "Sur les radiations émises par
-phosphorescence," C. R. Acad. Sci. 122, 420-421 (1896); follow-up notes,
-*ibid.* pp. 501-503 and 559-564.
-
-.. minigallery:: ../../examples/particle/radioactivity/plot_03_becquerel_uranium_plate.py
-
-1902-1903 -- Rutherford and Soddy's Law of Radioactive Decay
---------------------------------------------------------------
-
-Working with thorium compounds at McGill, Ernest Rutherford and Frederick
-Soddy showed that radioactivity is the signature of one element
-transmuting into another: a parent atom spontaneously converts to a
-different "daughter" element, and the number of parent atoms remaining
-falls off exponentially in time,
-
-.. math::
-
-   N(t) = N_0\, e^{-\lambda t},
-
-with decay constant :math:`\lambda` characteristic of the parent species
-and independent of temperature, pressure, or chemical environment --
-a striking sign that the process is nuclear, not chemical. Their 1902-1903
-papers, "The Cause and Nature of Radioactivity" and "Radioactive Change,"
-introduced both the disintegration theory of radioactivity and the
-notion of a characteristic period (later formalized as the half-life
-:math:`t_{1/2} = \ln 2/\lambda`) at which half of any sample decays.
-
-*Implementation:* :func:`physicskit.particle.decays.decay_constant` and
-:func:`~physicskit.particle.decays.half_life` convert between
-:math:`\lambda` and :math:`t_{1/2}`;
-:func:`~physicskit.particle.decays.radioactive_decay_number` evaluates
-:math:`N(t)` exactly, and :func:`~physicskit.particle.decays.activity`
-gives the corresponding decay rate :math:`-dN/dt = \lambda N`.
-
-*References:* E. Rutherford and F. Soddy, "The Cause and Nature of
-Radioactivity, Parts I and II," Phil. Mag. Ser. 6, 4, 370-396 and
-569-585 (1902); "Radioactive Change," Phil. Mag. 5, 576-591 (1903).
-
-.. minigallery:: ../../examples/particle/radioactivity/plot_01_decay_law.py
 
 1905 -- Einstein and Mass-Energy Equivalence
 ----------------------------------------------
@@ -132,134 +61,6 @@ frame, where :math:`\mathbf p = 0`.
 Energieinhalt abhängig?," Ann. Phys. 18, 639-641 (1905).
 
 .. minigallery:: ../../examples/particle/kinematics/plot_01_mass_energy_equivalence.py
-
-1910 -- Bateman's Equations for Radioactive Decay Chains
-------------------------------------------------------------
-
-Real radioactive samples rarely decay in one step: uranium and thorium
-each head long chains of successive daughters, each one itself unstable.
-Harry Bateman, prompted by correspondence with Rutherford, solved the
-resulting linear system of coupled decay equations in closed form,
-giving the population of the :math:`n`-th species in a chain
-:math:`N_1 \to N_2 \to \cdots \to N_n` at time :math:`t` as an explicit
-sum of exponentials in the decay constants
-:math:`\lambda_1, \ldots, \lambda_n`:
-
-.. math::
-
-   N_k(t) = N_0\Big(\prod_{i=1}^{k-1}\lambda_i\Big)
-   \sum_{i=1}^{k}\frac{e^{-\lambda_i t}}
-   {\prod_{j=1,j\neq i}^{k}(\lambda_j-\lambda_i)}.
-
-Published in 1910 in the *Proceedings of the Cambridge Philosophical
-Society* -- decades before its most important applications in nuclear
-reactor physics and radioactive dating existed -- Bateman's solution
-remains the standard closed-form answer to the decay-chain problem.
-
-*Implementation:* :func:`physicskit.particle.decays.bateman_decay_chain`
-evaluates exactly this closed-form solution for an arbitrary chain of
-decay constants and initial populations ``N0``, and
-:func:`physicskit.particle.visualizers.plot_decay_chain` plots the
-resulting populations directly;
-:func:`physicskit.particle.visualizers.animate_decay_chain_bars` animates
-the same populations as a bar chart evolving frame by frame, watching the
-parent deplete and each daughter rise and then fall in its turn.
-
-*References:* H. Bateman, "The solution of a system of differential
-equations occurring in the theory of radioactive transformations," Proc.
-Cambridge Phil. Soc. 15, 423-427 (1910).
-
-.. minigallery:: ../../examples/particle/radioactivity/plot_02_decay_chains.py
-
-1911 -- Rutherford Scattering and the Discovery of the Nucleus
-------------------------------------------------------------------
-
-Interpreting Hans Geiger and Ernest Marsden's 1909 observation that a
-small fraction of alpha particles fired at a thin gold foil bounced back
-at large angles -- utterly unexpected under J. J. Thomson's diffuse
-"plum pudding" atomic model, and at that stage still only a qualitative
-anomaly with no theory to explain it -- Rutherford showed in 1911 that
-the results implied nearly all of an atom's mass and positive charge is
-concentrated in a minuscule central nucleus. Treating the alpha particle
-and nucleus as point charges interacting via the Coulomb force, he
-derived the differential cross section for elastic Coulomb scattering,
-
-.. math::
-
-   \frac{d\sigma}{d\Omega} = \left(\frac{Z_1 Z_2 \alpha}{4 E_{\rm kin}}\right)^2
-   \frac{1}{\sin^4(\theta/2)},
-
-predicting the full :math:`1/\sin^4(\theta/2)` angular dependence of the
-scattered alpha particles, including the fraction expected at the large
-angles that had first drawn attention to the anomaly. The precise
-quantitative test of that prediction did not come until two years later:
-Geiger and Marsden's 1913 measurements, scanning the scattering rate
-across a wide range of angles, foil thicknesses, and alpha-particle
-velocities, confirmed Rutherford's formula point for point and remain,
-to this day, the textbook experimental verification of the existence of
-the atomic nucleus.
-
-*Implementation:* :func:`physicskit.particle.scattering.rutherford_dsigma_domega`
-implements this formula directly (with
-:data:`~physicskit.particle.scattering.ALPHA_FS` as its default
-coupling constant), and
-:func:`~physicskit.particle.scattering.impact_parameter` recovers the
-classical impact parameter :math:`b(\theta)` behind a given scattering
-angle -- the geometric quantity Rutherford used to argue that the
-nucleus's size sets a lower bound on how close an alpha particle can
-approach before the inverse-square law must break down.
-
-*References:* E. Rutherford, "The Scattering of alpha and beta Particles
-by Matter and the Structure of the Atom," Phil. Mag. Ser. 6, 21, 669-688
-(1911). The qualitative large-angle anomaly that motivated the theory:
-H. Geiger and E. Marsden, Proc. R. Soc. A 82, 495-500 (1909). The
-definitive quantitative test, published two years after Rutherford's
-theory: H. Geiger and E. Marsden, Phil. Mag. 25, 604-623 (1913).
-
-.. minigallery:: ../../examples/particle/nuclear/plot_01_rutherford_scattering.py
-
-1911 -- Geiger and Nuttall: Alpha Range and Lifetime
-------------------------------------------------------
-
-Hans Geiger and John Nuttall measured the ranges in air of the alpha
-particles from the uranium, thorium and actinium series and set them
-against the emitters' decay constants. On a log-log plot each series
-fell on a straight line: the longer an alpha's range, the more energetic
-it was and the shorter-lived its parent. The effect is enormous. Across
-the even-even emitters from polonium to uranium a factor of two in alpha
-energy spans more than twenty orders of magnitude in half-life, from
-the 0.3 µs of polonium-212 to the 4.5 billion years of uranium-238.
-Written in terms of the decay energy :math:`Q` and the daughter charge
-:math:`Z`, the law reads
-
-.. math::
-
-   \log_{10} t_{1/2} = a\,\frac{Z}{\sqrt{Q}} + b .
-
-It stayed an empirical rule for seventeen years. Classically an alpha
-with 4-9 MeV cannot escape a Coulomb barrier of some 25 MeV at all; the
-explanation came in 1928, when Gamow, and Gurney and Condon, treated the
-decay as quantum tunnelling (see the quantum history). The tunnelling
-probability :math:`e^{-2G}` has a Gamow factor :math:`G` proportional to
-:math:`Z/\sqrt{Q}` for a barrier much higher than :math:`Q`, which is
-the Geiger-Nuttall line.
-
-*Implementation:* :func:`physicskit.particle.nuclear.geiger_nuttall_fit`
-fits the law to measured half-lives.
-:func:`~physicskit.particle.nuclear.gamow_factor` evaluates the WKB
-integral through the Coulomb barrier, and
-:func:`~physicskit.particle.nuclear.alpha_half_life` turns it into a
-half-life that lands within a factor of 100 of uranium-238 and
-polonium-212, 24 decades apart.
-
-*References:* H. Geiger and J. M. Nuttall, "The ranges of the α
-particles from various radioactive substances and a relation between
-range and period of transformation," Phil. Mag. Ser. 6, 22, 613-621
-(1911). G. Gamow, Z. Phys. 51, 204-212 (1928); R. W. Gurney and E. U.
-Condon, Nature 122, 439 (1928). K. S. Krane, *Introductory Nuclear
-Physics* (Wiley, 1988), section 8.4.
-
-.. minigallery:: ../../examples/particle/nuclear/plot_07_geiger_nuttall_law.py
 
 1923 -- Compton Scattering and the Photon as a Relativistic Particle
 --------------------------------------------------------------------
@@ -350,73 +151,6 @@ it: C. D. Ellis and W. A. Wooster, Proc. R. Soc. A 117, 109-123 (1927).
 
 .. minigallery:: ../../examples/particle/weak_interaction/plot_05_pauli_neutrino_hypothesis.py
 
-1932 -- Chadwick's Discovery of the Neutron
-------------------------------------------------
-
-For two decades after Rutherford's nuclear model, the nucleus was
-assumed to be built from protons and enough bound electrons to fix its
-charge -- a picture in tension with nuclear spin statistics and unable to
-explain the strange, highly penetrating, electrically neutral radiation
-Bothe and Becker (and then Irene and Frederic Joliot-Curie) had observed
-coming from beryllium bombarded by alpha particles. James Chadwick showed
-by careful energy-momentum bookkeeping that this radiation could not be
-gamma rays, as others supposed, but had to be a new, roughly
-proton-mass, electrically neutral particle: the neutron. This single
-discovery replaced the proton-electron nucleus with the modern
-proton-neutron picture, at a stroke resolving the spin-statistics puzzle
-and supplying the second fundamental constituent every nuclear model
-since has been built from -- a nucleus of mass number :math:`A` and
-atomic number :math:`Z` is exactly :math:`Z` protons and :math:`N=A-Z`
-neutrons.
-
-*Connection:* the neutron and proton counts ``N = A - Z`` and ``Z`` that
-parametrize every nucleus in :mod:`physicskit.particle.nuclear` --
-:func:`~physicskit.particle.nuclear.semf_binding_energy`,
-:func:`~physicskit.particle.nuclear.binding_energy_per_nucleon`, and
-:func:`~physicskit.particle.nuclear.q_value` -- presuppose exactly the
-proton-neutron nucleus Chadwick's discovery established; none of them
-are expressible in the proton-electron model it replaced, which has no
-independent way to vary :math:`N` at fixed :math:`Z`.
-
-*References:* J. Chadwick, "Possible Existence of a Neutron," Nature
-129, 312 (1932); "The Existence of a Neutron," Proc. R. Soc. A 136,
-692-708 (1932).
-
-.. minigallery:: ../../examples/particle/nuclear/plot_05_chadwick_neutron.py
-
-1932 -- Cockcroft and Walton: The First Artificial Nuclear Disintegration
-------------------------------------------------------------------------------
-
-Using a voltage-multiplying accelerator of their own design, John
-Cockcroft and Ernest Walton fired protons, accelerated through only
-about 700 kV, at a lithium-7 target and observed it split into two
-alpha particles,
-
-.. math::
-
-   {}^{1}\mathrm{H} + {}^{7}\mathrm{Li} \;\longrightarrow\; 2\,{}^{4}\mathrm{He},
-
-the first nuclear reaction ever induced entirely by artificially
-accelerated particles -- "splitting the atom" in the popular press of the
-day. Measuring the kinetic energy of the outgoing alpha particles with a
-scintillation screen, they found it matched, to within experimental
-error, the energy predicted from the reactants' and products' mass
-difference via :math:`Q = \Delta m\,c^2`: the first direct, quantitative
-laboratory verification of Einstein's mass-energy relation in a nuclear
-reaction, for which Cockcroft and Walton shared the 1951 Nobel Prize in
-Physics.
-
-*Implementation:* :func:`physicskit.particle.nuclear.q_value` computes
-exactly this mass-difference energy release, :math:`Q=\sum m_{\rm
-reactants}-\sum m_{\rm products}`, for an arbitrary reaction's rest
-masses.
-
-*References:* J. D. Cockcroft and E. T. S. Walton, Proc. R. Soc. A 137,
-229-242 (1932); earlier preliminary note, Proc. R. Soc. A 136, 619-630
-(1932).
-
-.. minigallery:: ../../examples/particle/nuclear/plot_03_cockcroft_walton_disintegration.py
-
 1932 -- Carl Anderson: The Positron and the Curving Cloud-Chamber Track
 -------------------------------------------------------------------------
 
@@ -492,7 +226,7 @@ more than two decades before the neutrino itself was directly detected.
 
 *Implementation:* the reaction's available energy -- the endpoint against
 which Fermi's predicted spectrum was tested -- is exactly the
-:math:`Q`-value :func:`physicskit.particle.nuclear.q_value` computes as
+:math:`Q`-value :func:`physicskit.nuclear.structure.q_value` computes as
 the reactant-product mass difference, :math:`Q=\sum m_{\rm
 reactants}-\sum m_{\rm products}`, here shared among three final-state
 particles (proton, electron, antineutrino) rather than the two-body
@@ -513,42 +247,6 @@ Ricerca Scientifica 4, 491-495 (1933); "Versuch einer Theorie der
 beta-Strahlen. I," Z. Phys. 88, 161-177 (1934).
 
 .. minigallery:: ../../examples/particle/weak_interaction/plot_06_fermi_beta_decay_theory.py
-
-1935 -- The Weizsacker Semi-Empirical Mass Formula
-------------------------------------------------------
-
-Carl Friedrich von Weizsacker combined the liquid-drop picture of the
-nucleus -- treating it as an incompressible fluid of nucleons held
-together by a short-range, saturating force -- with quantum corrections
-for symmetry and pairing into a single closed-form estimate of nuclear
-binding energy as a function of mass number :math:`A` and atomic number
-:math:`Z`:
-
-.. math::
-
-   B(Z,A) = a_V A - a_S A^{2/3} - a_C \frac{Z(Z-1)}{A^{1/3}}
-   - a_A \frac{(A-2Z)^2}{A} + \delta(A,Z),
-
-a volume term, a surface term (penalizing nucleons at the drop's
-"surface"), a Coulomb repulsion term, an asymmetry term favoring
-:math:`N \approx Z`, and a pairing term rewarding even-even
-configurations. Despite its simplicity -- five fitted constants
-standing in for the full many-body problem -- the semi-empirical mass
-formula (SEMF) reproduces the binding energy of nearly every known
-nuclide to a few percent, explains the peak of nuclear stability near
-iron, and correctly predicts that both very light and very heavy nuclei
-can release energy: by fusion in the first case, fission in the second.
-
-*Implementation:* :func:`physicskit.particle.nuclear.semf_binding_energy`
-evaluates :math:`B(Z,A)` exactly as above, and
-:func:`~physicskit.particle.nuclear.binding_energy_per_nucleon` gives
-:math:`B(Z,A)/A`, whose maximum near iron this formula was the first to
-explain quantitatively.
-
-*References:* C. F. von Weizsäcker, "Zur Theorie der Kernmassen," Z.
-Phys. 96, 431-458 (1935).
-
-.. minigallery:: ../../examples/particle/nuclear/plot_02_weizsacker_semf.py
 
 1936-1937 -- Anderson, Neddermeyer, Street, and Stevenson: Discovery of the Muon
 ---------------------------------------------------------------------------------
@@ -655,44 +353,6 @@ per frame in the order it was produced.
 J. R. Oppenheimer, Phys. Rev. 51, 220-231 (1937).
 
 .. minigallery:: ../../examples/particle/detector_signatures/plot_02_cascade_showers.py
-
-1938-1939 -- Hahn, Strassmann, Meitner, and Frisch: The Discovery of Nuclear Fission
-------------------------------------------------------------------------------------
-
-Bombarding uranium with neutrons in Berlin, Otto Hahn and Fritz
-Strassmann found, to their own disbelief, that the product was
-chemically identical to barium -- roughly half the mass of uranium --
-rather than a slightly heavier transuranic element as everyone had
-expected. Lise Meitner and her nephew Otto Frisch, in exile in Sweden,
-recognized what Hahn could not bring himself to publish: the uranium
-nucleus, in Meitner and Frisch's words, had "split" into two lighter
-nuclei, releasing energy because the liquid drop's surface tension is
-overwhelmed by Coulomb repulsion once :math:`Z` is large enough. Using
-Weizsacker's own binding-energy formula, Meitner and Frisch estimated the
-energy release at roughly 200 MeV per fission -- around forty million
-times the energy released per atom in a chemical reaction -- correctly
-identifying the process, coining the term "fission," and setting off the
-chain of events that led, within seven years, to both civilian nuclear
-power and nuclear weapons. Hahn alone received the 1944 Nobel Prize in
-Chemistry for the discovery; Meitner's and Frisch's theoretical
-identification of what Hahn had actually observed is now recognized as
-essential to the discovery.
-
-*Implementation:* the energy release Meitner and Frisch estimated is
-exactly :math:`Q=\sum m_{\rm reactants}-\sum m_{\rm products}`, computed
-by :func:`physicskit.particle.nuclear.q_value`, and is equally well
-recovered as the *increase* in total binding energy,
-:math:`B_{\rm fragments}-B_{\rm parent}`, from
-:func:`~physicskit.particle.nuclear.semf_binding_energy` -- the same
-liquid-drop formula from the previous entry, now applied on the
-heavy-nucleus side of the binding-energy curve where splitting, not
-fusing, is what releases energy.
-
-*References:* O. Hahn and F. Strassmann, Naturwissenschaften 27, 11-15
-(1939); L. Meitner and O. R. Frisch, Nature 143, 239-240 (1939); O. R.
-Frisch, Nature 143, 276 (1939).
-
-.. minigallery:: ../../examples/particle/nuclear/plot_04_nuclear_fission.py
 
 1947 -- Lattes, Occhialini, and Powell: The Discovery of the Charged Pion
 -------------------------------------------------------------------------
@@ -865,45 +525,6 @@ the definitive measurement is P. Kusch and H. M. Foley, Phys. Rev. 74,
 250-263 (1948).
 
 .. minigallery:: ../../examples/particle/electroweak/plot_01_qed_annihilation.py
-
-1949 -- Goeppert Mayer, Haxel, Jensen and Suess: The Nuclear Shell Model
-------------------------------------------------------------------------
-
-Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons stand out:
-they have more stable isotopes, larger nucleon separation energies and
-nearly spherical shapes. Maria Goeppert Mayer collected the evidence in
-1948 and read it as closed shells, but no smooth potential well gave
-those numbers. A harmonic oscillator closes shells at 2, 8, 20, 40, 70,
-112, and a flat-bottomed well only reshuffles the levels between them.
-In 1949 Mayer, and independently Otto Haxel, Hans Jensen and Hans Suess,
-found the missing ingredient: a strong spin-orbit force
-:math:`V_{\ell s}(r)\,\boldsymbol\ell\cdot\mathbf s` that splits each
-orbit into :math:`j = \ell \pm 1/2` and pushes the
-:math:`j = \ell + 1/2` member of the highest-:math:`\ell` orbit of each
-oscillator shell down into the shell below. The :math:`1f_{7/2}`,
-:math:`1g_{9/2}`, :math:`1h_{11/2}` and :math:`1i_{13/2}` intruders then
-close shells at exactly the observed magic numbers. The same level
-scheme gives the ground-state spin and parity of an odd-:math:`A`
-nucleus from its last nucleon alone: :math:`5/2^+` for oxygen-17
-(:math:`1d_{5/2}`) and :math:`9/2^+` for lead-209 (:math:`2g_{9/2}`).
-Mayer and Jensen shared the 1963 Nobel Prize for it.
-
-*Implementation:* :func:`physicskit.particle.nuclear.shell_model_levels`
-solves the radial Schrödinger equation of a nucleon in an oscillator or
-a Woods-Saxon well with a Thomas spin-orbit term, using
-:class:`~physicskit.quantum.core.eigensolvers.NumerovSolver`.
-:func:`~physicskit.particle.nuclear.shell_closures` reads off the magic
-numbers from the gaps, and
-:func:`~physicskit.particle.nuclear.last_nucleon_spin_parity` the
-:math:`j^\pi` of the odd nucleon.
-
-*References:* M. G. Mayer, "On Closed Shells in Nuclei," Phys. Rev. 74,
-235-239 (1948), and "On Closed Shells in Nuclei. II," Phys. Rev. 75,
-1969-1970 (1949). O. Haxel, J. H. D. Jensen and H. E. Suess, "On the
-'Magic Numbers' in Nuclear Structure," Phys. Rev. 75, 1766 (1949). K. S.
-Krane, *Introductory Nuclear Physics* (Wiley, 1988), section 5.1.
-
-.. minigallery:: ../../examples/particle/nuclear/plot_06_nuclear_shell_model.py
 
 1956 -- Cowan and Reines: Direct Detection of the Neutrino
 ------------------------------------------------------------
@@ -1750,6 +1371,6 @@ See Also
 --------
 
 - :doc:`/tutorials/relativistic_two_body_decay`
-- :doc:`/tutorials/nuclear_decay_chains_and_scattering`
+- :doc:`/history/nuclear_breakthroughs`
 - :doc:`/api/particle`
 - :doc:`/api/index`

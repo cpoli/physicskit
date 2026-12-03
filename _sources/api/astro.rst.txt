@@ -24,5 +24,8 @@ physicskit.astro
 .. automodule:: physicskit.astro.radiative_transfer
    :members:
 
+.. automodule:: physicskit.astro.gravitational_collapse
+   :members:
+
 .. automodule:: physicskit.astro.visualizers
    :members:

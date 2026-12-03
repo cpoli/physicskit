@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>physicskit.plasma.collisions &#8212; physicskit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=67316f54" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+
+    <script src="../../../_static/documentation_options.js?v=bd778e0b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/physicskit/plasma/collisions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/physicskit/_modules/physicskit/plasma/collisions.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4.1" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../_static/physicskit_logo_transparent.png" class="logo__image only-dark" alt="physicskit logo"/>
+    <img src="../../../_static/physicskit_logo_transparent.png" class="logo__image only-light pst-js-only" alt="physicskit logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../coverage/index.html">
+    Textbook coverage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/physicskit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/physicskit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../coverage/index.html">
+    Textbook coverage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/physicskit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/physicskit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">physicskit.plasma.collisions</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for physicskit.plasma.collisions</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Collisions, resistivity and diffusion in a plasma (Chen, chapter 5).</span>
+
+<span class="sd">Every other model in :mod:`physicskit.plasma` is collisionless. This</span>
+<span class="sd">module adds the Coulomb collisions that limit them: the Coulomb logarithm</span>
+<span class="sd">(:func:`coulomb_logarithm`), the electron-ion collision frequency</span>
+<span class="sd">(:func:`electron_ion_collision_frequency`), the Spitzer resistivity of a</span>
+<span class="sd">fully ionized gas (:func:`spitzer_resistivity`), and diffusion, both along</span>
+<span class="sd">density gradients with the ambipolar field holding electrons and ions</span>
+<span class="sd">together (:func:`ambipolar_diffusion_coefficient`,</span>
+<span class="sd">:func:`simulate_ambipolar_slab_decay`) and across a magnetic field, where</span>
+<span class="sd">classical collisional diffusion (:func:`classical_cross_field_diffusion`)</span>
+<span class="sd">falls as :math:`1/B^2` but the anomalous Bohm rate</span>
+<span class="sd">(:func:`bohm_diffusion`) only as :math:`1/B`.</span>
+
+<span class="sd">Temperatures are in eV, as in Chen and the NRL Plasma Formulary; all other</span>
+<span class="sd">quantities are SI.</span>
+
+<span class="sd">References</span>
+<span class="sd">----------</span>
+<span class="sd">F. F. Chen, *Introduction to Plasma Physics and Controlled Fusion*, 2nd</span>
+<span class="sd">ed. (Plenum, 1984), chapter 5. L. Spitzer and R. Härm, "Transport</span>
+<span class="sd">phenomena in a completely ionized gas," Phys. Rev. 89, 977-981 (1953).</span>
+<span class="sd">S. I. Braginskii, "Transport processes in a plasma," Rev. Plasma Phys. 1,</span>
+<span class="sd">205 (1965). J. D. Huba, *NRL Plasma Formulary* (Naval Research</span>
+<span class="sd">Laboratory, 2019), p. 34.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">NDArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_banded</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span> <span class="k">as</span> <span class="n">_const</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"coulomb_logarithm"</span><span class="p">,</span>
+    <span class="s2">"electron_ion_collision_frequency"</span><span class="p">,</span>
+    <span class="s2">"spitzer_resistivity"</span><span class="p">,</span>
+    <span class="s2">"ambipolar_diffusion_coefficient"</span><span class="p">,</span>
+    <span class="s2">"classical_cross_field_diffusion"</span><span class="p">,</span>
+    <span class="s2">"bohm_diffusion"</span><span class="p">,</span>
+    <span class="s2">"simulate_ambipolar_slab_decay"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_E</span> <span class="o">=</span> <span class="n">_const</span><span class="o">.</span><span class="n">ELEMENTARY_CHARGE</span>
+<span class="n">_ME</span> <span class="o">=</span> <span class="n">_const</span><span class="o">.</span><span class="n">ELECTRON_MASS</span>
+<span class="n">_EPS0</span> <span class="o">=</span> <span class="n">_const</span><span class="o">.</span><span class="n">VACUUM_PERMITTIVITY</span>
+
+
+<div class="viewcode-block" id="coulomb_logarithm">
+<a class="viewcode-back" href="../../../api/plasma.html#physicskit.plasma.coulomb_logarithm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">coulomb_logarithm</span><span class="p">(</span><span class="n">n_e</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">T_e</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">Z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Electron-ion Coulomb logarithm :math:`\\ln\\Lambda` (NRL Plasma Formulary).</span>
+
+<span class="sd">    :math:`\\Lambda` is the ratio of the Debye length to the impact</span>
+<span class="sd">    parameter for a 90-degree deflection, so :math:`\\ln\\Lambda` counts how</span>
+<span class="sd">    much more the many weak, distant collisions matter than the rare close</span>
+<span class="sd">    ones. Uses the NRL forms</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \\ln\\Lambda = 23 - \\ln\\left(n_e^{1/2} Z T_e^{-3/2}\\right)</span>
+<span class="sd">        \\quad (T_e &lt; 10 Z^2\\ \\mathrm{eV}), \\qquad</span>
+<span class="sd">        \\ln\\Lambda = 24 - \\ln\\left(n_e^{1/2} T_e^{-1}\\right)</span>
+<span class="sd">        \\quad (T_e &gt; 10 Z^2\\ \\mathrm{eV}),</span>
+
+<span class="sd">    with :math:`n_e` in cm\\ :sup:`-3` and :math:`T_e` in eV.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_e : array_like</span>
+<span class="sd">        Electron density in m^-3.</span>
+<span class="sd">    T_e : array_like</span>
+<span class="sd">        Electron temperature in eV.</span>
+<span class="sd">    Z : float, optional</span>
+<span class="sd">        Ion charge number. Default 1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+<span class="sd">        :math:`\\ln\\Lambda` (dimensionless).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A tokamak core, 1e20 m^-3 at 10 keV:</span>
+
+<span class="sd">    &gt;&gt;&gt; round(float(coulomb_logarithm(1e20, 1e4)), 2)</span>
+<span class="sd">    17.09</span>
+<span class="sd">    """</span>
+    <span class="n">n_cm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n_e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-6</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">T_e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">cold</span> <span class="o">=</span> <span class="mf">23.0</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n_cm</span><span class="p">)</span> <span class="o">*</span> <span class="n">Z</span> <span class="o">*</span> <span class="n">T</span><span class="o">**-</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">hot</span> <span class="o">=</span> <span class="mf">24.0</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n_cm</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">T</span> <span class="o">&lt;</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="n">Z</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">cold</span><span class="p">,</span> <span class="n">hot</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="electron_ion_collision_frequency">
+<a class="viewcode-back" href="../../../api/plasma.html#physicskit.plasma.electron_ion_collision_frequency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">electron_ion_collision_frequency</span><span class="p">(</span><span class="n">n_e</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">T_e</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ln_lambda</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Electron-ion collision frequency :math:`\\nu_{ei} = 1/\\tau_e` (Braginskii).</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \\nu_{ei} = \\frac{\\sqrt{2}\\, n_e Z e^4 \\ln\\Lambda}</span>
+<span class="sd">        {12\\pi^{3/2}\\varepsilon_0^2 m_e^{1/2} (k T_e)^{3/2}},</span>
+
+<span class="sd">    Braginskii's electron collision time with :math:`n_i Z^2 = n_e Z`. It</span>
+<span class="sd">    falls as :math:`T_e^{-3/2}`: a hot plasma is nearly collisionless</span>
+<span class="sd">    because fast electrons are barely deflected. The parallel Spitzer</span>
+<span class="sd">    resistivity is :math:`\\eta_\\parallel = 0.51\\, m_e\\nu_{ei}/(n_e e^2)`</span>
+<span class="sd">    for :math:`Z = 1`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_e : array_like</span>
+<span class="sd">        Electron density in m^-3.</span>
+<span class="sd">    T_e : array_like</span>
+<span class="sd">        Electron temperature in eV.</span>
+<span class="sd">    ln_lambda : float</span>
+<span class="sd">        Coulomb logarithm, e.g. from :func:`coulomb_logarithm`.</span>
+<span class="sd">    Z : float, optional</span>
+<span class="sd">        Ion charge number. Default 1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+<span class="sd">        :math:`\\nu_{ei}` in s^-1.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    The NRL Formulary's :math:`2.91\\times10^{-6} n_e[\\mathrm{cm^{-3}}]\\ln\\Lambda\\, T_e^{-3/2}`:</span>
+
+<span class="sd">    &gt;&gt;&gt; nu = electron_ion_collision_frequency(1e20, 100.0, 10.0)</span>
+<span class="sd">    &gt;&gt;&gt; f"{nu:.2e}"</span>
+<span class="sd">    '2.91e+06'</span>
+<span class="sd">    """</span>
+    <span class="n">kT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">T_e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="n">_E</span>
+    <span class="n">nu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n_e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="n">Z</span> <span class="o">*</span> <span class="n">_E</span><span class="o">**</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ln_lambda</span> <span class="o">/</span> <span class="p">(</span><span class="mf">12.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">_EPS0</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">_ME</span><span class="p">)</span> <span class="o">*</span> <span class="n">kT</span><span class="o">**</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">nu</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">nu</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">nu</span></div>
+
+
+
+<div class="viewcode-block" id="spitzer_resistivity">
+<a class="viewcode-back" href="../../../api/plasma.html#physicskit.plasma.spitzer_resistivity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">spitzer_resistivity</span><span class="p">(</span><span class="n">T_e</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ln_lambda</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Spitzer parallel resistivity :math:`\\eta_\\parallel = 5.2\\times10^{-5} Z\\ln\\Lambda / T_e^{3/2}` ohm m.</span>
+
+<span class="sd">    Chen's eq. (5.76), with :math:`T_e` in eV. The resistivity of a fully</span>
+<span class="sd">    ionized gas is independent of density, because doubling the number of</span>
+<span class="sd">    carriers also doubles the number of ions they collide with, and falls</span>
+<span class="sd">    as :math:`T_e^{-3/2}`; a 10 keV fusion plasma conducts better than</span>
+<span class="sd">    copper. The coefficient is the one Spitzer and Härm (1953) computed</span>
+<span class="sd">    for :math:`Z = 1` by solving the Fokker-Planck equation; it is 0.51</span>
+<span class="sd">    times the Lorentz-gas estimate :math:`m_e\\nu_{ei}/(n_e e^2)`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_e : array_like</span>
+<span class="sd">        Electron temperature in eV.</span>
+<span class="sd">    ln_lambda : float</span>
+<span class="sd">        Coulomb logarithm.</span>
+<span class="sd">    Z : float, optional</span>
+<span class="sd">        Ion charge number. Default 1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+<span class="sd">        :math:`\\eta_\\parallel` in ohm m.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A 100 eV hydrogen plasma with ln(Lambda) = 10:</span>
+
+<span class="sd">    &gt;&gt;&gt; f"{spitzer_resistivity(100.0, 10.0):.2e}"</span>
+<span class="sd">    '5.20e-07'</span>
+<span class="sd">    """</span>
+    <span class="n">eta</span> <span class="o">=</span> <span class="mf">5.2e-5</span> <span class="o">*</span> <span class="n">Z</span> <span class="o">*</span> <span class="n">ln_lambda</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">T_e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">**</span> <span class="mf">1.5</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">eta</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">eta</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">eta</span></div>
+
+
+
+<div class="viewcode-block" id="ambipolar_diffusion_coefficient">
+<a class="viewcode-back" href="../../../api/plasma.html#physicskit.plasma.ambipolar_diffusion_coefficient">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ambipolar_diffusion_coefficient</span><span class="p">(</span><span class="n">D_e</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">D_i</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">mu_e</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">mu_i</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Ambipolar diffusion coefficient :math:`D_a = (\\mu_i D_e + \\mu_e D_i)/(\\mu_i + \\mu_e)`.</span>
+
+<span class="sd">    Electrons diffuse faster than ions, so a plasma leaving a density</span>
+<span class="sd">    peak charges up until an electric field slows the electrons and drags</span>
+<span class="sd">    the ions; the two then leave together at the common rate :math:`D_a`</span>
+<span class="sd">    (Chen, section 5.1). With the Einstein relation :math:`\\mu = eD/kT` and</span>
+<span class="sd">    :math:`T_e = T_i`, :math:`D_a \\approx 2 D_i`: the electrons double the</span>
+<span class="sd">    ions' diffusion rate.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    D_e, D_i : float</span>
+<span class="sd">        Electron and ion free diffusion coefficients in m^2/s.</span>
+<span class="sd">    mu_e, mu_i : float</span>
+<span class="sd">        Electron and ion mobility magnitudes in m^2/(V s).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        :math:`D_a` in m^2/s.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Equal temperatures (1 eV) and D_e = 1000 D_i:</span>
+
+<span class="sd">    &gt;&gt;&gt; D_i = 1e-2</span>
+<span class="sd">    &gt;&gt;&gt; D_a = ambipolar_diffusion_coefficient(1e3 * D_i, D_i, 1e3 * D_i / 1.0, D_i / 1.0)</span>
+<span class="sd">    &gt;&gt;&gt; round(D_a / D_i, 3)</span>
+<span class="sd">    1.998</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">mu_i</span> <span class="o">*</span> <span class="n">D_e</span> <span class="o">+</span> <span class="n">mu_e</span> <span class="o">*</span> <span class="n">D_i</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">mu_i</span> <span class="o">+</span> <span class="n">mu_e</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="classical_cross_field_diffusion">
+<a class="viewcode-back" href="../../../api/plasma.html#physicskit.plasma.classical_cross_field_diffusion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">classical_cross_field_diffusion</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">T_e</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">T_i</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">B</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ln_lambda</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Classical diffusion across B in a fully ionized plasma, :math:`D_\\perp = \\eta_\\perp n k(T_e + T_i)/B^2`.</span>
+
+<span class="sd">    Chen, section 5.8, with :math:`\\eta_\\perp = 2\\eta_\\parallel` from</span>
+<span class="sd">    :func:`spitzer_resistivity`. Each electron-ion collision moves both</span>
+<span class="sd">    guiding centers by about a Larmor radius, so the step shrinks as</span>
+<span class="sd">    :math:`1/B` and the coefficient as :math:`1/B^2`. Unlike ambipolar</span>
+<span class="sd">    diffusion without a field, :math:`D_\\perp` grows with density.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n : array_like</span>
+<span class="sd">        Plasma density in m^-3.</span>
+<span class="sd">    T_e, T_i : float</span>
+<span class="sd">        Electron and ion temperatures in eV.</span>
+<span class="sd">    B : array_like</span>
+<span class="sd">        Magnetic field in T.</span>
+<span class="sd">    ln_lambda : float</span>
+<span class="sd">        Coulomb logarithm.</span>
+<span class="sd">    Z : float, optional</span>
+<span class="sd">        Ion charge number. Default 1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+<span class="sd">        :math:`D_\\perp` in m^2/s.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; D1 = classical_cross_field_diffusion(1e19, 100.0, 100.0, 1.0, 10.0)</span>
+<span class="sd">    &gt;&gt;&gt; D2 = classical_cross_field_diffusion(1e19, 100.0, 100.0, 2.0, 10.0)</span>
+<span class="sd">    &gt;&gt;&gt; round(float(D1 / D2), 6)</span>
+<span class="sd">    4.0</span>
+<span class="sd">    """</span>
+    <span class="n">eta_perp</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">spitzer_resistivity</span><span class="p">(</span><span class="n">T_e</span><span class="p">,</span> <span class="n">ln_lambda</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">eta_perp</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">T_e</span> <span class="o">+</span> <span class="n">T_i</span><span class="p">)</span> <span class="o">*</span> <span class="n">_E</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">D</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">D</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">D</span></div>
+
+
+
+<div class="viewcode-block" id="bohm_diffusion">
+<a class="viewcode-back" href="../../../api/plasma.html#physicskit.plasma.bohm_diffusion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bohm_diffusion</span><span class="p">(</span><span class="n">T_e</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">B</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bohm diffusion coefficient :math:`D_B = kT_e/(16 eB)`.</span>
+
+<span class="sd">    The empirical rate Bohm (1949, with Burhop and Massey) found for plasma</span>
+<span class="sd">    escaping across the field of an arc discharge, far faster than the</span>
+<span class="sd">    classical :math:`1/B^2` value. It falls only as :math:`1/B` and does not</span>
+<span class="sd">    depend on density or collisions; Chen (section 5.10) motivates it from</span>
+<span class="sd">    turbulent :math:`\\mathbf{E}\\times\\mathbf{B}` convection. With</span>
+<span class="sd">    :math:`T_e` in eV, :math:`D_B = T_e/(16B)` m^2/s.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_e : array_like</span>
+<span class="sd">        Electron temperature in eV.</span>
+<span class="sd">    B : array_like</span>
+<span class="sd">        Magnetic field in T.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+<span class="sd">        :math:`D_B` in m^2/s.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; bohm_diffusion(100.0, 1.0)</span>
+<span class="sd">    6.25</span>
+<span class="sd">    """</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">T_e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">16.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">D</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">D</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">D</span></div>
+
+
+
+<div class="viewcode-block" id="simulate_ambipolar_slab_decay">
+<a class="viewcode-back" href="../../../api/plasma.html#physicskit.plasma.simulate_ambipolar_slab_decay">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate_ambipolar_slab_decay</span><span class="p">(</span>
+    <span class="n">profile</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]],</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]],</span>
+    <span class="n">L</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">D_e</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">D_i</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">mu_e</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">mu_i</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">nx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">201</span><span class="p">,</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
+    <span class="n">n_save</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">101</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Decay of a plasma slab by ambipolar diffusion to absorbing walls.</span>
+
+<span class="sd">    Electron and ion fluxes :math:`\\Gamma_j = \\pm\\mu_j nE - D_j\\,\\partial_x n`</span>
+<span class="sd">    are forced equal by quasineutrality; eliminating the ambipolar field</span>
+<span class="sd">    :math:`E` leaves :math:`\\partial_t n = D_a\\,\\partial_x^2 n` (Chen,</span>
+<span class="sd">    section 5.2), solved here by Crank-Nicolson on</span>
+<span class="sd">    :math:`-L/2 \\le x \\le L/2` with :math:`n = 0` at the walls. Any initial</span>
+<span class="sd">    profile relaxes to the lowest mode :math:`\\cos(\\pi x/L)`, which decays</span>
+<span class="sd">    as :math:`e^{-t/\\tau}` with :math:`\\tau = (L/\\pi)^2/D_a` (Chen, section 5.2).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    profile : callable</span>
+<span class="sd">        Initial density ``profile(x)`` in m^-3; it is set to zero at the walls.</span>
+<span class="sd">    L : float</span>
+<span class="sd">        Slab width in m.</span>
+<span class="sd">    D_e, D_i : float</span>
+<span class="sd">        Electron and ion diffusion coefficients in m^2/s.</span>
+<span class="sd">    mu_e, mu_i : float</span>
+<span class="sd">        Electron and ion mobility magnitudes in m^2/(V s).</span>
+<span class="sd">    t_end : float</span>
+<span class="sd">        Final time in s.</span>
+<span class="sd">    nx : int, optional</span>
+<span class="sd">        Number of grid points, walls included. Default 201.</span>
+<span class="sd">    steps : int, optional</span>
+<span class="sd">        Number of time steps. Default 2000.</span>
+<span class="sd">    n_save : int, optional</span>
+<span class="sd">        Number of snapshots saved, evenly spaced from 0 to ``t_end``</span>
+<span class="sd">        (``steps`` must be a multiple of ``n_save - 1``). Default 101.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    x : ndarray, shape (nx,)</span>
+<span class="sd">        Grid in m.</span>
+<span class="sd">    t : ndarray, shape (n_save,)</span>
+<span class="sd">        Snapshot times in s.</span>
+<span class="sd">    n : ndarray, shape (n_save, nx)</span>
+<span class="sd">        Density snapshots in m^-3.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; x, t, n = simulate_ambipolar_slab_decay(</span>
+<span class="sd">    ...     lambda x: np.ones_like(x), 0.1, 1.0, 1e-3, 1.0, 1e-3, 1.0, steps=1000, n_save=11)</span>
+<span class="sd">    &gt;&gt;&gt; n.shape</span>
+<span class="sd">    (11, 201)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">steps</span> <span class="o">%</span> <span class="p">(</span><span class="n">n_save</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"steps must be a multiple of n_save - 1"</span><span class="p">)</span>
+    <span class="n">D_a</span> <span class="o">=</span> <span class="n">ambipolar_diffusion_coefficient</span><span class="p">(</span><span class="n">D_e</span><span class="p">,</span> <span class="n">D_i</span><span class="p">,</span> <span class="n">mu_e</span><span class="p">,</span> <span class="n">mu_i</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">L</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">L</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">nx</span><span class="p">)</span>
+    <span class="n">dx</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">t_end</span> <span class="o">/</span> <span class="n">steps</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">D_a</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">/</span> <span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">nx</span> <span class="o">-</span> <span class="mi">2</span>
+    <span class="n">ab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+    <span class="n">ab</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="o">-</span><span class="n">r</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">ab</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">r</span>
+    <span class="n">ab</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">r</span> <span class="o">/</span> <span class="mi">2</span>
+
+    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">profile</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">every</span> <span class="o">=</span> <span class="n">steps</span> <span class="o">//</span> <span class="p">(</span><span class="n">n_save</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_save</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
+    <span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">rhs</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">*</span> <span class="n">u</span>
+        <span class="n">rhs</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+=</span> <span class="n">r</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">u</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">rhs</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">r</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">solve_banded</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ab</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">%</span> <span class="n">every</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">k</span> <span class="o">//</span> <span class="n">every</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span>
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">t_end</span><span class="p">,</span> <span class="n">n_save</span><span class="p">),</span> <span class="n">out</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, physicskit contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

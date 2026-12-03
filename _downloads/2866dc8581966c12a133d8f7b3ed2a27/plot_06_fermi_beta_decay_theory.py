@@ -19,7 +19,7 @@ line hitting zero exactly at the endpoint :math:`Q`. The *total* rate
 integrates to :math:`\Gamma\propto G_F^2 Q^5` for :math:`Q\gg m_e`,
 explaining Sargent's empirical rule that decay rates climb steeply with
 energy release. This example takes the free neutron's endpoint from
-:func:`~physicskit.particle.nuclear.q_value`, then checks both
+:func:`~physicskit.nuclear.structure.q_value`, then checks both
 predictions on the tritium spectrum (:math:`Q=18.6` keV).
 """
 
@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import trapezoid
 
-from physicskit.particle.nuclear import q_value
+from physicskit.nuclear.structure import q_value
 
 m_e = 0.51099895  # MeV
 alpha = 1 / 137.035999

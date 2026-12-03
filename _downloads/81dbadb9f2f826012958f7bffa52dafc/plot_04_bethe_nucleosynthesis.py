@@ -16,8 +16,8 @@ stars. Both fuse four hydrogen nuclei into one helium-4 nucleus,
 releasing energy because helium-4 sits far higher on the nuclear
 binding-energy-per-nucleon curve than hydrogen. This example computes
 that net energy release with
-:func:`physicskit.particle.nuclear.q_value`, and plots
-:func:`~physicskit.particle.nuclear.binding_energy_per_nucleon` across
+:func:`physicskit.nuclear.structure.q_value`, and plots
+:func:`~physicskit.nuclear.structure.binding_energy_per_nucleon` across
 the periodic table to show exactly why the reaction is so exothermic --
 and why the curve's peak near iron marks the boundary between fusion and
 fission as energy sources.
@@ -27,7 +27,7 @@ fission as energy sources.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from physicskit.particle.nuclear import binding_energy_per_nucleon, q_value
+from physicskit.nuclear.structure import binding_energy_per_nucleon, q_value
 
 # %%
 # The net energy release of hydrogen fusion

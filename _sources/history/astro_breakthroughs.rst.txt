@@ -554,10 +554,10 @@ energy -- finally supplying the energy source that Eddington's
 mass-luminosity relation and Lane, Ritter, and Emden's polytropes before
 it had been able to describe the consequences of, but not explain.
 
-*Connection:* :func:`physicskit.particle.nuclear.q_value` computes
+*Connection:* :func:`physicskit.nuclear.structure.q_value` computes
 exactly this net energy release from reactant and product rest masses,
 the same balance Bethe struck for the pp chain and CNO cycle;
-:func:`~physicskit.particle.nuclear.binding_energy_per_nucleon` shows why
+:func:`~physicskit.nuclear.structure.binding_energy_per_nucleon` shows why
 the reaction is exothermic at all -- helium-4 sits far higher on the
 binding-energy-per-nucleon curve than hydrogen, so fusing to it releases
 energy, just as fissioning from the heavy end of the curve does.
@@ -570,6 +570,50 @@ der Sterne. II," Physikalische Zeitschrift 39, 633-646 (1938)
 (independent proposal of the CNO cycle).
 
 .. minigallery:: ../../examples/astro/stellar_structure/plot_04_bethe_nucleosynthesis.py
+
+1942 -- Schönberg and Chandrasekhar's Isothermal-Core Limit
+-------------------------------------------------------------
+
+Bethe's reactions explained what a main-sequence star burns, but not what
+happens when the hydrogen at its centre runs out. Mario Schönberg and
+Subrahmanyan Chandrasekhar took up the question in 1942. The helium core
+left behind generates no energy, so it carries no heat flux and relaxes
+to the temperature of the hydrogen-burning shell around it: it becomes
+isothermal. An isothermal gas sphere, solved from Emden's equation
+:math:`\xi^{-2}(\xi^2\psi')'=e^{-\psi}`, can hold only a limited surface
+pressure for its mass, :math:`P\le 1.40\,c_s^8/(G^3M_c^2)`, while the
+envelope above presses harder as the core grows. Matching the two, they
+found that an isothermal core can support the envelope only while
+
+.. math::
+
+   \frac{M_{\rm core}}{M} \lesssim 0.37
+   \left(\frac{\mu_{\rm env}}{\mu_{\rm core}}\right)^2 \approx 0.08
+
+for a helium core (:math:`\mu_{\rm core}\approx 1.3`) beneath a
+hydrogen-rich envelope (:math:`\mu_{\rm env}\approx 0.6`). Past the
+limit the core contracts and heats, the envelope expands, and the star
+leaves the main sequence for the red-giant branch. Because a star burns
+only about a tenth of its hydrogen before reaching it, its main-sequence
+lifetime is :math:`\tau\approx 0.1\times 0.007\,Mc^2/L`, about 10 Gyr
+for the Sun, and with Eddington's :math:`L\propto M^{3.5}` it falls as
+:math:`M^{-2.5}`. Low-mass stars, whose cores are partly degenerate, do
+not obey the limit; they reach the giant branch more gently.
+
+*Connection:* :func:`~physicskit.astro.stellar_structure.isothermal_core_pressure`
+and :func:`~physicskit.astro.stellar_structure.isothermal_core_max_pressure`
+solve Emden's isothermal equation for the pressure ceiling,
+:func:`~physicskit.astro.stellar_structure.schonberg_chandrasekhar_limit`
+gives the core fraction, and
+:func:`~physicskit.astro.stellar_structure.main_sequence_lifetime` the
+nuclear time scale it sets.
+
+*References:* M. Schönberg and S. Chandrasekhar, "On the Evolution of the
+Main-Sequence Stars," Astrophys. J. 96, 161-172 (1942); B. W. Carroll and
+D. A. Ostlie, *An Introduction to Modern Astrophysics*, 2nd ed. (Pearson,
+2007), section 13.1.
+
+.. minigallery:: ../../examples/astro/stellar_structure/plot_05_schonberg_chandrasekhar_limit.py
 
 1943 -- Chandrasekhar's Dynamical Friction
 ------------------------------------------------
@@ -665,6 +709,49 @@ Two-Dimensional Motion of a Conducting Turbulent Fluid," Zh. Eksp. Teor.
 Fiz. 31, 154-156 (1956) [Sov. Phys. JETP 4, 460-462 (1957)].
 
 .. minigallery:: ../../examples/astro/stellar_dynamo/plot_convection_and_dynamo_wave.py
+
+1969 -- Larson and Penston's Collapsing Protostar
+-------------------------------------------------
+
+A cold gas cloud with no pressure collapses homologously: every shell
+falls along the same cycloid and reaches the centre at the free-fall time
+:math:`t_\mathrm{ff}=\sqrt{3\pi/(32G\rho_0)}`, whatever its starting
+radius. A real protostellar cloud has pressure, and that changes the
+outcome. In 1969 Richard Larson followed the collapse of an isothermal
+cloud numerically, and Michael Penston, in the same year, treated the
+isothermal free fall analytically. Both found that the collapse is far
+from uniform. The pressure gradient holds back the outer layers while the
+centre runs away: a small dense core shrinks ever faster, and outside it
+the gas settles into a :math:`\rho\propto r^{-2}` envelope falling inward
+at a few times the sound speed. Near the moment the central density
+diverges, the flow is self-similar in :math:`x=r/(c_s|t|)`. Only one
+solution of the similarity equations is regular at the centre and passes
+smoothly through the sonic point. Christopher Hunter (1977) computed it
+precisely: central density :math:`\alpha(0)=1.667` in units of
+:math:`1/(4\pi Gt^2)`, an envelope 4.43 times denser than the static
+singular isothermal sphere, and an infall speed of :math:`3.28\,c_s`.
+This Larson-Penston solution is the standard picture of the runaway
+collapse that precedes the birth of a protostar.
+
+*Implementation:*
+:func:`physicskit.astro.gravitational_collapse.free_fall_time` and
+:func:`~physicskit.astro.gravitational_collapse.pressure_free_collapse`
+give the homologous cycloid collapse.
+:func:`~physicskit.astro.gravitational_collapse.larson_penston_eigenvalue`
+finds the central density and sonic point by matching integrations from
+the centre and from the sonic point;
+:func:`~physicskit.astro.gravitational_collapse.larson_penston_profile`
+and :func:`~physicskit.astro.gravitational_collapse.larson_penston_asymptotes`
+return the profile and the envelope it leaves behind.
+
+*References:* R. B. Larson, "Numerical calculations of the dynamics of a
+collapsing proto-star," MNRAS 145, 271-295 (1969); M. V. Penston,
+"Dynamics of self-gravitating gaseous spheres - III. Analytical results
+in the free-fall of isothermal cases," MNRAS 144, 425-448 (1969);
+C. Hunter, "The collapse of unstable isothermal spheres," ApJ 218,
+834-845 (1977).
+
+.. minigallery:: ../../examples/astro/star_formation/plot_larson_penston_collapse.py
 
 1970s -- Rubin and Ford's Galaxy Rotation Curves
 -----------------------------------------------------

@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>physicskit.statphys.chapters.epsilon_expansion &#8212; physicskit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=67316f54" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+
+    <script src="../../../../_static/documentation_options.js?v=bd778e0b"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/physicskit/statphys/chapters/epsilon_expansion';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/physicskit/_modules/physicskit/statphys/chapters/epsilon_expansion.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4.1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../../_static/physicskit_logo_transparent.png" class="logo__image only-dark" alt="physicskit logo"/>
+    <img src="../../../../_static/physicskit_logo_transparent.png" class="logo__image only-light pst-js-only" alt="physicskit logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../coverage/index.html">
+    Textbook coverage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/physicskit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/physicskit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../coverage/index.html">
+    Textbook coverage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/physicskit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/physicskit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">physicskit.statphys.chapters.epsilon_expansion</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for physicskit.statphys.chapters.epsilon_expansion</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""Perturbative renormalization group: the Wilson-Fisher epsilon expansion.</span>
+
+<span class="sd">The Landau-Ginzburg-Wilson (LGW) Hamiltonian of an :math:`n`-component</span>
+<span class="sd">field :math:`\vec m(\mathbf x)` in :math:`d` dimensions,</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \beta H = \int d^d x \left[\frac{t}{2} m^2 + \frac{K}{2} (\nabla m)^2</span>
+<span class="sd">    + u\, m^4\right],</span>
+
+<span class="sd">is coarse-grained by integrating out the modes in the momentum shell</span>
+<span class="sd">:math:`\Lambda/b &lt; |q| &lt; \Lambda` and rescaling. To first order in</span>
+<span class="sd">:math:`u` this gives the differential recursion relations (Kardar,</span>
+<span class="sd">*Statistical Physics of Fields*, eq. 5.38, in units :math:`K = \Lambda = 1`)</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    \frac{dt}{d\ell} = 2t + \frac{4u(n+2)K_d}{1+t}, \qquad</span>
+<span class="sd">    \frac{du}{d\ell} = (4-d)\,u - \frac{4u^2(n+8)K_d}{(1+t)^2},</span>
+
+<span class="sd">with :math:`K_d = S_d/(2\pi)^d` and :math:`\ell = \ln b`. They have two</span>
+<span class="sd">fixed points: the Gaussian one, :math:`t^* = u^* = 0`, which is stable in</span>
+<span class="sd">:math:`u` only above four dimensions, and, for :math:`\epsilon = 4-d &gt; 0`,</span>
+<span class="sd">the Wilson-Fisher point</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    t^* = -\frac{n+2}{2(n+8)}\epsilon, \qquad</span>
+<span class="sd">    u^* K_d = \frac{\epsilon}{4(n+8)} \qquad (+\,O(\epsilon^2)),</span>
+
+<span class="sd">whose thermal eigenvalue :math:`y_t = 2 - \frac{n+2}{n+8}\epsilon` gives</span>
+<span class="sd">:math:`\nu = 1/y_t = \tfrac12 + \frac{n+2}{4(n+8)}\epsilon`. The anomalous</span>
+<span class="sd">dimension enters only at second order, so :math:`\eta = 0` here.</span>
+
+<span class="sd">References: K. G. Wilson and M. E. Fisher, "Critical Exponents in 3.99</span>
+<span class="sd">Dimensions," Phys. Rev. Lett. 28, 240-243 (1972); M. Kardar, *Statistical</span>
+<span class="sd">Physics of Fields* (Cambridge University Press, 2007), sections 5.4-5.5.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">gamma</span> <span class="k">as</span> <span class="n">gamma_function</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"epsilon_expansion_exponents"</span><span class="p">,</span>
+    <span class="s2">"gaussian_fixed_point"</span><span class="p">,</span>
+    <span class="s2">"lgw_angular_factor"</span><span class="p">,</span>
+    <span class="s2">"lgw_beta_functions"</span><span class="p">,</span>
+    <span class="s2">"lgw_critical_t"</span><span class="p">,</span>
+    <span class="s2">"lgw_flow"</span><span class="p">,</span>
+    <span class="s2">"lgw_scaling_eigenvalues"</span><span class="p">,</span>
+    <span class="s2">"wilson_fisher_fixed_point"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># Flows with t below this run into the pole at t = -1 (ordered side);</span>
+<span class="c1"># flows with t above _T_DISORDERED have left the critical region.</span>
+<span class="n">_T_ORDERED</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span>
+<span class="n">_T_DISORDERED</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+
+<div class="viewcode-block" id="lgw_angular_factor">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.lgw_angular_factor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lgw_angular_factor</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Angular factor :math:`K_d = S_d / (2\pi)^d` of the momentum-shell integral.</span>
+
+<span class="sd">    :math:`S_d = 2\pi^{d/2}/\Gamma(d/2)` is the area of the unit sphere in</span>
+<span class="sd">    :math:`d` dimensions, continued to non-integer :math:`d`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    d : float</span>
+<span class="sd">        Spatial dimension.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import math</span>
+<span class="sd">    &gt;&gt;&gt; abs(lgw_angular_factor(4) - 1 / (8 * math.pi**2)) &lt; 1e-15</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; abs(lgw_angular_factor(3) - 1 / (2 * math.pi**2)) &lt; 1e-15</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">S_d</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">**</span> <span class="p">(</span><span class="n">d</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">gamma_function</span><span class="p">(</span><span class="n">d</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">S_d</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">**</span> <span class="n">d</span></div>
+
+
+
+<div class="viewcode-block" id="lgw_beta_functions">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.lgw_beta_functions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lgw_beta_functions</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">3.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""One-loop recursion relations :math:`(dt/d\ell,\; du/d\ell)` of the LGW model.</span>
+
+<span class="sd">    Kardar, *Statistical Physics of Fields*, eq. 5.38, with</span>
+<span class="sd">    :math:`K = \Lambda = 1`:</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \frac{dt}{d\ell} = 2t + \frac{4u(n+2)K_d}{1+t}, \qquad</span>
+<span class="sd">        \frac{du}{d\ell} = (4-d)u - \frac{4u^2(n+8)K_d}{(1+t)^2}.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    t, u : float or ndarray</span>
+<span class="sd">        Quadratic and quartic couplings.</span>
+<span class="sd">    n : int, default=1</span>
+<span class="sd">        Number of order-parameter components (1 Ising, 2 XY, 3 Heisenberg).</span>
+<span class="sd">    d : float, default=3.0</span>
+<span class="sd">        Spatial dimension.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of (float or ndarray, float or ndarray)</span>
+<span class="sd">        :math:`dt/d\ell` and :math:`du/d\ell`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; dt, du = lgw_beta_functions(0.1, 0.0, n=1, d=3.0)</span>
+<span class="sd">    &gt;&gt;&gt; round(float(dt), 12), round(float(du), 12)</span>
+<span class="sd">    (0.2, 0.0)</span>
+<span class="sd">    """</span>
+    <span class="n">K_d</span> <span class="o">=</span> <span class="n">lgw_angular_factor</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">K_d</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">du</span> <span class="o">=</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">u</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="o">*</span> <span class="n">K_d</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">t</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">dt</span><span class="p">,</span> <span class="n">du</span></div>
+
+
+
+<div class="viewcode-block" id="gaussian_fixed_point">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.gaussian_fixed_point">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gaussian_fixed_point</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The Gaussian fixed point :math:`(t^*, u^*) = (0, 0)`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of (float, float)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span></div>
+
+
+
+<div class="viewcode-block" id="wilson_fisher_fixed_point">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.wilson_fisher_fixed_point">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">wilson_fisher_fixed_point</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">first_order</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""The Wilson-Fisher fixed point :math:`(t^*, u^*)` of the one-loop recursions.</span>
+
+<span class="sd">    Setting both lines of :func:`lgw_beta_functions` to zero with</span>
+<span class="sd">    :math:`x = 1 + t^*` gives :math:`u^* K_d = \epsilon x^2 / (4(n+8))` and</span>
+<span class="sd">    :math:`x = 1 / \bigl(1 + \frac{(n+2)\epsilon}{2(n+8)}\bigr)`, with</span>
+<span class="sd">    :math:`\epsilon = 4 - d`. To first order in :math:`\epsilon` this is</span>
+<span class="sd">    :math:`t^* = -\frac{(n+2)\epsilon}{2(n+8)}`,</span>
+<span class="sd">    :math:`u^* K_d = \frac{\epsilon}{4(n+8)}` (Kardar, eq. 5.40).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n : int, default=1</span>
+<span class="sd">        Number of order-parameter components.</span>
+<span class="sd">    d : float, default=3.0</span>
+<span class="sd">        Spatial dimension. Below four, :math:`u^* &gt; 0`.</span>
+<span class="sd">    first_order : bool, default=False</span>
+<span class="sd">        Return the :math:`O(\epsilon)` truncation instead of the exact zero</span>
+<span class="sd">        of the one-loop recursions.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of (float, float)</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; t_star, u_star = wilson_fisher_fixed_point(n=1, d=3.9)</span>
+<span class="sd">    &gt;&gt;&gt; dt, du = lgw_beta_functions(t_star, u_star, n=1, d=3.9)</span>
+<span class="sd">    &gt;&gt;&gt; abs(dt) &lt; 1e-14 and abs(du) &lt; 1e-14</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; round(wilson_fisher_fixed_point(n=1, d=3.9, first_order=True)[0], 6)</span>
+<span class="sd">    -0.016667</span>
+<span class="sd">    """</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">-</span> <span class="n">d</span>
+    <span class="n">K_d</span> <span class="o">=</span> <span class="n">lgw_angular_factor</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">first_order</span><span class="p">:</span>
+        <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)),</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="o">*</span> <span class="n">K_d</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">eps</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="o">*</span> <span class="n">K_d</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="lgw_scaling_eigenvalues">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.lgw_scaling_eigenvalues">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lgw_scaling_eigenvalues</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">3.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Eigenvalues of the recursion relations linearized at :math:`(t, u)`.</span>
+
+<span class="sd">    At a fixed point these are the scaling dimensions: positive ones are</span>
+<span class="sd">    relevant, negative ones irrelevant. At the Gaussian point they are</span>
+<span class="sd">    :math:`(2, \epsilon)`; at the Wilson-Fisher point</span>
+<span class="sd">    :math:`y_t = 2 - \frac{n+2}{n+8}\epsilon` and :math:`y_u = -\epsilon`,</span>
+<span class="sd">    up to :math:`O(\epsilon^2)`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    t, u : float</span>
+<span class="sd">        Point of linearization, usually a fixed point.</span>
+<span class="sd">    n : int, default=1</span>
+<span class="sd">        Number of order-parameter components.</span>
+<span class="sd">    d : float, default=3.0</span>
+<span class="sd">        Spatial dimension.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of shape (2,)</span>
+<span class="sd">        The two eigenvalues, largest first.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; lgw_scaling_eigenvalues(0.0, 0.0, n=1, d=3.0).round(12).tolist()</span>
+<span class="sd">    [2.0, 1.0]</span>
+<span class="sd">    """</span>
+    <span class="n">K_d</span> <span class="o">=</span> <span class="n">lgw_angular_factor</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">K_d</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span> <span class="o">*</span> <span class="n">K_d</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">t</span>
+    <span class="n">jac</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="p">[</span><span class="mf">2.0</span> <span class="o">-</span> <span class="n">A</span> <span class="o">*</span> <span class="n">u</span> <span class="o">/</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">A</span> <span class="o">/</span> <span class="n">x</span><span class="p">],</span>
+            <span class="p">[</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">x</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">u</span> <span class="o">/</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">],</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">eig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">jac</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">eig</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="epsilon_expansion_exponents">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.epsilon_expansion_exponents">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">epsilon_expansion_exponents</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Critical exponents of the :math:`O(n)` model to first order in :math:`\epsilon = 4 - d`.</span>
+
+<span class="sd">    From :math:`y_t = 2 - \frac{n+2}{n+8}\epsilon` and :math:`\eta = 0`</span>
+<span class="sd">    (Kardar, eqs. 5.43-5.45; Wilson and Fisher 1972):</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \nu = \tfrac12 + \tfrac{n+2}{4(n+8)}\epsilon,\quad</span>
+<span class="sd">        \gamma = 1 + \tfrac{n+2}{2(n+8)}\epsilon,\quad</span>
+<span class="sd">        \alpha = \tfrac{4-n}{2(n+8)}\epsilon,\quad</span>
+<span class="sd">        \beta = \tfrac12 - \tfrac{3}{2(n+8)}\epsilon,\quad</span>
+<span class="sd">        \delta = 3 + \epsilon.</span>
+
+<span class="sd">    Each satisfies the scaling relations to :math:`O(\epsilon)`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n : int, default=1</span>
+<span class="sd">        Number of order-parameter components.</span>
+<span class="sd">    epsilon : float, default=1.0</span>
+<span class="sd">        :math:`4 - d`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Keys ``"y_t"``, ``"nu"``, ``"eta"``, ``"gamma"``, ``"alpha"``,</span>
+<span class="sd">        ``"beta"``, ``"delta"``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; exps = epsilon_expansion_exponents(n=1, epsilon=1.0)</span>
+<span class="sd">    &gt;&gt;&gt; round(exps["nu"], 4), exps["eta"], round(exps["gamma"], 4)</span>
+<span class="sd">    (0.5833, 0.0, 1.1667)</span>
+<span class="sd">    """</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">epsilon</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"y_t"</span><span class="p">:</span> <span class="mf">2.0</span> <span class="o">-</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">),</span>
+        <span class="s2">"nu"</span><span class="p">:</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)),</span>
+        <span class="s2">"eta"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="s2">"gamma"</span><span class="p">:</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)),</span>
+        <span class="s2">"alpha"</span><span class="p">:</span> <span class="p">(</span><span class="mi">4</span> <span class="o">-</span> <span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)),</span>
+        <span class="s2">"beta"</span><span class="p">:</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)),</span>
+        <span class="s2">"delta"</span><span class="p">:</span> <span class="mf">3.0</span> <span class="o">+</span> <span class="n">eps</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_integrate_flow</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">l_max</span><span class="p">,</span> <span class="n">l_eval</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run :func:`scipy.integrate.solve_ivp` on the one-loop flow with exit events."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">rhs</span><span class="p">(</span><span class="n">_l</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">lgw_beta_functions</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">d</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">leaves_ordered</span><span class="p">(</span><span class="n">_l</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">_T_ORDERED</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">leaves_disordered</span><span class="p">(</span><span class="n">_l</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">_T_DISORDERED</span>
+
+    <span class="n">leaves_ordered</span><span class="o">.</span><span class="n">terminal</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># type: ignore[attr-defined]</span>
+    <span class="n">leaves_disordered</span><span class="o">.</span><span class="n">terminal</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># type: ignore[attr-defined]</span>
+    <span class="k">return</span> <span class="n">solve_ivp</span><span class="p">(</span>
+        <span class="n">rhs</span><span class="p">,</span>
+        <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">l_max</span><span class="p">),</span>
+        <span class="p">[</span><span class="n">t0</span><span class="p">,</span> <span class="n">u0</span><span class="p">],</span>
+        <span class="n">t_eval</span><span class="o">=</span><span class="n">l_eval</span><span class="p">,</span>
+        <span class="n">events</span><span class="o">=</span><span class="p">[</span><span class="n">leaves_ordered</span><span class="p">,</span> <span class="n">leaves_disordered</span><span class="p">],</span>
+        <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span>
+        <span class="n">atol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="lgw_flow">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.lgw_flow">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lgw_flow</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">l_max</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="mi">400</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Integrate the one-loop RG flow from :math:`(t_0, u_0)`.</span>
+
+<span class="sd">    Integration stops early once :math:`t` leaves the critical region,</span>
+<span class="sd">    :math:`t &lt; -0.5` (flow to the ordered phase, before the pole at</span>
+<span class="sd">    :math:`t = -1`) or :math:`t &gt; 1` (flow to the disordered phase).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    t0, u0 : float</span>
+<span class="sd">        Initial couplings.</span>
+<span class="sd">    n : int, default=1</span>
+<span class="sd">        Number of order-parameter components.</span>
+<span class="sd">    d : float, default=3.0</span>
+<span class="sd">        Spatial dimension.</span>
+<span class="sd">    l_max : float, default=20.0</span>
+<span class="sd">        Largest :math:`\ell = \ln b`.</span>
+<span class="sd">    num : int, default=400</span>
+<span class="sd">        Number of output points on :math:`[0, \ell_{\max}]`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    l, t, u : ndarray</span>
+<span class="sd">        The flow, truncated where it left the critical region.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; l, t, u = lgw_flow(0.0, 1e-3, n=1, d=4.0, l_max=5.0, num=6)</span>
+<span class="sd">    &gt;&gt;&gt; bool(u[-1] &lt; u[0])  # u is marginally irrelevant in d = 4</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+
+    <span class="n">sol</span> <span class="o">=</span> <span class="n">_integrate_flow</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">l_max</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">l_max</span><span class="p">,</span> <span class="n">num</span><span class="p">))</span>
+    <span class="n">l</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">sol</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">sol</span><span class="o">.</span><span class="n">t_events</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="c1"># Append the point where the flow left the critical region.</span>
+            <span class="n">l</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">t_events</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">y_events</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">y_events</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">l</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">u</span></div>
+
+
+
+<div class="viewcode-block" id="lgw_critical_t">
+<a class="viewcode-back" href="../../../../api/statphys.html#physicskit.statphys.lgw_critical_t">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lgw_critical_t</span><span class="p">(</span><span class="n">u0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">l_max</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-16</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Initial :math:`t_0` that puts :math:`(t_0, u_0)` on the critical surface.</span>
+
+<span class="sd">    Bisects between initial conditions that flow to the ordered phase</span>
+<span class="sd">    (:math:`t \to -\infty`) and to the disordered one</span>
+<span class="sd">    (:math:`t \to +\infty`). From the critical value the flow runs into the</span>
+<span class="sd">    Gaussian fixed point for :math:`d \geq 4` and into the Wilson-Fisher</span>
+<span class="sd">    point for :math:`d &lt; 4`; close to four dimensions it gets there slowly,</span>
+<span class="sd">    since :math:`y_u = -\epsilon`. To first order in :math:`u_0`,</span>
+<span class="sd">    :math:`t_c \approx -4(n+2)K_d u_0 / (2 - \epsilon)`: fluctuations lower</span>
+<span class="sd">    the transition temperature below its mean-field value.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    u0 : float</span>
+<span class="sd">        Initial quartic coupling, :math:`u_0 &gt; 0`.</span>
+<span class="sd">    n : int, default=1</span>
+<span class="sd">        Number of order-parameter components.</span>
+<span class="sd">    d : float, default=3.0</span>
+<span class="sd">        Spatial dimension.</span>
+<span class="sd">    l_max : float, default=40.0</span>
+<span class="sd">        Flow length used to classify each trial.</span>
+<span class="sd">    tol : float, default=1e-16</span>
+<span class="sd">        Bisection tolerance on :math:`t_0`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; u0, d = 1e-4, 3.0</span>
+<span class="sd">    &gt;&gt;&gt; t_c = lgw_critical_t(u0, n=1, d=d)</span>
+<span class="sd">    &gt;&gt;&gt; linear = -4 * 3 * lgw_angular_factor(d) * u0 / (2 - (4 - d))</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(t_c / linear - 1) &lt; 0.01)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">side</span><span class="p">(</span><span class="n">t0</span><span class="p">):</span>
+        <span class="n">sol</span> <span class="o">=</span> <span class="n">_integrate_flow</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">l_max</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sol</span><span class="o">.</span><span class="n">t_events</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">sol</span><span class="o">.</span><span class="n">t_events</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">_T_ORDERED</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="mf">0.5</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">mid</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">side</span><span class="p">(</span><span class="n">mid</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Still critical after l_max: the bisection has converged.</span>
+            <span class="k">return</span> <span class="n">mid</span>
+        <span class="k">if</span> <span class="n">s</span><span class="p">:</span>
+            <span class="n">hi</span> <span class="o">=</span> <span class="n">mid</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lo</span> <span class="o">=</span> <span class="n">mid</span>
+    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, physicskit contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
