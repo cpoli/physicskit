@@ -3,7 +3,7 @@ Examples
 
 This gallery walks through ``physicskit.astro``'s worked examples: orbital
 mechanics, N-body dynamics, stellar structure, galactic dynamics and dark
-matter, cosmic-web structure formation, and the stellar dynamo -- one
+matter, cosmic-web structure formation, protostellar collapse, and the stellar dynamo -- one
 section per corresponding subpackage module.
 
 See also the narrative tutorials:
@@ -27,8 +27,9 @@ Sections
   the figure-eight choreography, the virial theorem, and long-term
   symplectic stability.
 - **stellar_structure** -- Lane-Emden polytropes, the Chandrasekhar mass
-  limit, the Eddington mass-luminosity relation, and the pp-chain/CNO-cycle
-  energy release behind stellar nucleosynthesis.
+  limit, the Eddington mass-luminosity relation, the pp-chain/CNO-cycle
+  energy release behind stellar nucleosynthesis, and the
+  Schönberg-Chandrasekhar limit that ends the main sequence.
 - **galactic_dynamics** -- Oort's constants, flat rotation curves and the
   dark-matter mass discrepancy, the NFW halo profile, and Chandrasekhar's
   dynamical friction.
@@ -36,6 +37,9 @@ Sections
   collapsing into the filaments, sheets, and nodes of the cosmic web.
 - **hydrodynamics** -- smoothed-particle hydrodynamics: Sod's shock tube
   with particles that follow the mass.
+- **star_formation** -- the free-fall time, homologous pressure-free
+  collapse, and Larson and Penston's self-similar collapse of an
+  isothermal protostar.
 - **stellar_atmospheres** -- grey radiative transfer: the Eddington
   approximation, the exact Hopf solution and solar limb darkening.
 - **stellar_dynamo** -- 2D Boussinesq convective rolls, and the linearized

@@ -15,7 +15,8 @@ in :mod:`physicskit.fluids.core` wherever a grid-based simulation is needed:
   dynamics via the Biot-Savart law, and the von Karman vortex street.
 - :mod:`~physicskit.fluids.systems.instabilities` -- the Kelvin-Helmholtz
   and Rayleigh-Taylor instabilities, each with its linear growth-rate law
-  and a full nonlinear simulation.
+  and a full nonlinear simulation, and the onset of Taylor vortices between
+  rotating cylinders.
 - :mod:`~physicskit.fluids.systems.compressible_flow` -- the 1D Euler
   equations, Rankine-Hugoniot shock relations, and the Sod shock tube.
 - :mod:`~physicskit.fluids.systems.navier_stokes` -- the 2D incompressible
@@ -30,6 +31,9 @@ in :mod:`physicskit.fluids.core` wherever a grid-based simulation is needed:
 - :mod:`~physicskit.fluids.systems.shallow_water` -- the Saint-Venant
   shallow-water equations: the exact and simulated dam break, and Rossby's
   geostrophic adjustment on a rotating planet.
+- :mod:`~physicskit.fluids.systems.water_waves` -- Airy's linear
+  gravity-capillary surface waves: dispersion, group velocity, the
+  spreading of a packet, and Kelvin's ship wake.
 - :mod:`~physicskit.fluids.systems.lattice_boltzmann` -- the D2Q9 BGK
   lattice Boltzmann method, a kinetic route to the same Navier-Stokes
   dynamics with walls and obstacles by bounce-back.
@@ -94,11 +98,15 @@ from physicskit.fluids.systems.heat_equation import (
     laplacian_matrix,
 )
 from physicskit.fluids.systems.instabilities import (
+    circular_couette_velocity,
     kelvin_helmholtz_growth_rate,
     kelvin_helmholtz_ic,
+    rayleigh_criterion,
     rayleigh_taylor_growth_rate,
     rayleigh_taylor_ic,
     simulate_rayleigh_taylor,
+    taylor_couette_critical,
+    taylor_couette_marginal_taylor,
 )
 from physicskit.fluids.systems.lattice_boltzmann import (
     D2Q9_VELOCITIES,
@@ -141,6 +149,16 @@ from physicskit.fluids.systems.vortex_dynamics import (
     PointVortexSystem,
     point_vortex_velocities,
     von_karman_vortex_street,
+)
+from physicskit.fluids.systems.water_waves import (
+    WATER_SURFACE_TENSION,
+    KelvinWake,
+    capillary_gravity_minimum,
+    group_velocity,
+    kelvin_wake,
+    linear_wave_evolution,
+    phase_velocity,
+    water_wave_dispersion,
 )
 from physicskit.fluids.utils.dimensionless import (
     froude_number,
@@ -241,4 +259,16 @@ __all__ = [
     "exact_riemann_solution",
     "RayleighBenardWalls2D",
     "ForcedTurbulence3D",
+    "WATER_SURFACE_TENSION",
+    "KelvinWake",
+    "capillary_gravity_minimum",
+    "group_velocity",
+    "kelvin_wake",
+    "linear_wave_evolution",
+    "phase_velocity",
+    "water_wave_dispersion",
+    "circular_couette_velocity",
+    "rayleigh_criterion",
+    "taylor_couette_critical",
+    "taylor_couette_marginal_taylor",
 ]

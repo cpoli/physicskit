@@ -12,6 +12,15 @@ physicskit.fields
 .. automodule:: physicskit.fields.magnetostatics
    :members:
 
+.. automodule:: physicskit.fields.induction
+   :members:
+
+.. automodule:: physicskit.fields.radiation
+   :members:
+
+.. automodule:: physicskit.fields.matter
+   :members:
+
 .. automodule:: physicskit.fields.electrodynamics
    :members:
 

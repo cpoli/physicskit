@@ -115,6 +115,91 @@ Colours," Phil. Trans. R. Soc. Lond. 92, 12-48 (1802).
 
 .. minigallery:: ../../examples/optics/diffraction/plot_young_double_slit.py
 
+1809 -- Malus's Law and Polarization by Reflection
+--------------------------------------------------
+
+In 1808 Étienne-Louis Malus, looking through a calcite crystal at sunlight
+reflected from the windows of the Luxembourg Palace, saw that one of the
+two doubly refracted images dimmed and brightened as he turned the
+crystal: reflection alone had polarized the light. He announced the
+effect in 1809 and gave the law for the fraction of polarized light that
+a second polarizer (the analyser) passes when its axis makes an angle
+:math:`\theta` with the plane of polarization,
+
+.. math::
+
+   I = I_0 \cos^2\theta.
+
+Two crossed polarizers therefore pass nothing, but a third one placed
+between them at 45 degrees lets :math:`1/8` of unpolarized light through,
+and many small steps turn the plane of polarization through a right angle
+with little loss.
+
+*Implementation:* :func:`physicskit.optics.linear_polarizer` is the Jones
+matrix of an ideal polarizer, and :func:`~physicskit.optics.mueller_matrix`
+turns it into the Mueller matrix that acts on the Stokes vector of
+unpolarized light (:func:`~physicskit.optics.stokes_vector` with degree 0).
+See :doc:`/api/gallery/optics/polarization/plot_malus_law`.
+
+*References:* É.-L. Malus, "Sur une propriété de la lumière réfléchie,"
+Mémoires de physique et de chimie de la Société d'Arcueil 2 (1809),
+the volume in which the discovery was first published; É.-L. Malus,
+*Théorie de la double réfraction de la lumière dans les substances
+cristallisées* (Paris, 1810). Page numbers not checked against a scan.
+
+.. minigallery:: ../../examples/optics/polarization/plot_malus_law.py
+
+1815 -- 1823 -- Brewster's Angle and Fresnel's Equations
+--------------------------------------------------------
+
+David Brewster found in 1815 that light reflected from a transparent body
+is completely polarized at one angle of incidence, the one at which the
+reflected and refracted rays are perpendicular,
+
+.. math::
+
+   \tan\theta_B = \frac{n_2}{n_1}.
+
+Augustin-Jean Fresnel explained it from his transverse-wave theory in a
+memoir read to the Académie des sciences in January 1823. The components
+polarized perpendicular (s) and parallel (p) to the plane of incidence
+reflect with different amplitudes,
+
+.. math::
+
+   r_s = \frac{n_1\cos\theta_1 - n_2\cos\theta_2}{n_1\cos\theta_1 + n_2\cos\theta_2},
+   \qquad
+   r_p = \frac{n_1\cos\theta_2 - n_2\cos\theta_1}{n_1\cos\theta_2 + n_2\cos\theta_1},
+
+and :math:`r_p` vanishes at Brewster's angle. From glass into air
+:math:`\cos\theta_2` becomes imaginary beyond the critical angle
+:math:`\sin\theta_c = n_2/n_1`: all the light is reflected, with a phase
+difference between s and p that Fresnel used in his glass rhomb to make
+circularly polarized light. For glass of :math:`n = 1.5`,
+:math:`R = 0.04` at normal incidence, :math:`\theta_B = 56.31^\circ` and
+:math:`\theta_c = 41.81^\circ`.
+
+*Implementation:* :func:`physicskit.optics.fresnel_coefficients` returns
+the amplitude and power coefficients for both polarizations, including
+complex indices and total internal reflection, and
+:func:`~physicskit.optics.brewster_angle` and
+:func:`~physicskit.optics.critical_angle` are the closed forms. Its
+:math:`r_p` uses the sign convention of the characteristic-matrix method
+(:math:`r_p = r_s` at normal incidence, minus Hecht's :math:`r_\parallel`),
+and it agrees with :func:`~physicskit.optics.multilayer_response` with no
+layers to :math:`10^{-12}`. See
+:doc:`/api/gallery/optics/polarization/plot_brewster_fresnel_equations`.
+
+*References:* D. Brewster, "On the laws which regulate the polarisation
+of light by reflexion from transparent bodies," Phil. Trans. R. Soc.
+Lond. 105, 125-159 (1815); A. Fresnel, "Mémoire sur la loi des
+modifications que la réflexion imprime à la lumière polarisée," read
+7 January 1823, Mémoires de l'Académie des sciences de l'Institut de
+France 11, 393 (1832); E. Hecht, *Optics*, 5th ed. (Pearson, 2017),
+section 4.6.
+
+.. minigallery:: ../../examples/optics/polarization/plot_brewster_fresnel_equations.py
+
 1818 -- Fresnel's Diffraction Theory
 ------------------------------------
 
@@ -238,6 +323,43 @@ Königlichen Gesellschaft der Wissenschaften zu Göttingen (read Dec. 1840;
 published 1841) -- exact volume and page not independently verified.
 
 .. minigallery:: ../../examples/optics/ray_optics/plot_abcd_system_matrix.py
+
+1852 -- Stokes Parameters
+-------------------------
+
+Natural light is rarely either fully polarized or fully unpolarized, and
+a description by field amplitudes and phases cannot say where between it
+lies. George Gabriel Stokes showed in 1852 that any beam, however
+incoherent, is fixed by four measurable intensities,
+
+.. math::
+
+   S_0 = I_{0^\circ} + I_{90^\circ}, \quad
+   S_1 = I_{0^\circ} - I_{90^\circ}, \quad
+   S_2 = I_{45^\circ} - I_{135^\circ}, \quad
+   S_3 = I_{\circlearrowleft} - I_{\circlearrowright},
+
+which add for incoherent beams and give the degree of polarization
+:math:`P = \sqrt{S_1^2 + S_2^2 + S_3^2}/S_0`, from 0 for natural light to
+1 for a pure state. Poincaré (1892) drew the normalized
+:math:`(S_1, S_2, S_3)` as a point on a sphere, and the linear
+:math:`4\times4` (Mueller) matrices acting on the Stokes vector, developed
+in the 1940s, describe optical elements on partly polarized light.
+
+*Implementation:* :func:`physicskit.optics.stokes_parameters` computes
+:math:`S` from a Jones vector, :func:`~physicskit.optics.stokes_vector`
+builds a partly polarized beam, :func:`~physicskit.optics.degree_of_polarization`
+returns :math:`P`, and :func:`~physicskit.optics.mueller_matrix` converts any
+Jones matrix to its Mueller matrix. See
+:doc:`/api/gallery/optics/polarization/plot_stokes_parameters`.
+
+*References:* G. G. Stokes, "On the composition and resolution of streams
+of polarized light from different sources," Trans. Camb. Phil. Soc. 9,
+399-416 (1852); H. Poincaré, *Théorie mathématique de la lumière*,
+vol. 2 (Paris, 1892); R. M. A. Azzam and N. M. Bashara, *Ellipsometry and
+Polarized Light* (North-Holland, 1977), chapter 2.
+
+.. minigallery:: ../../examples/optics/polarization/plot_stokes_parameters.py
 
 1865 -- Maxwell's Electromagnetic Theory of Light
 --------------------------------------------------
@@ -455,6 +577,38 @@ and for either polarization, including absorbing layers, and returns
 *Thin-Film Optical Filters*, 4th ed. (CRC, 2010).
 
 .. minigallery:: ../../examples/optics/interference/plot_thin_film_antireflection.py
+
+1941 -- The Jones Calculus
+--------------------------
+
+R. Clark Jones, at the Polaroid Corporation, wrote a fully polarized beam
+as a two-component complex vector :math:`(E_x, E_y)` and each polarizer,
+retarder and rotator as a :math:`2\times2` complex matrix, so that a train
+of elements is one matrix product. A linear retarder of retardance
+:math:`\Gamma` with its fast axis at :math:`\theta` is
+
+.. math::
+
+   W(\Gamma, \theta) = R(\theta)
+   \begin{pmatrix} 1 & 0 \\ 0 & e^{i\Gamma} \end{pmatrix} R(-\theta).
+
+A half-wave plate at :math:`\theta` turns linear light at angle 0 to
+:math:`2\theta`, and a quarter-wave plate at 45 degrees makes it circular,
+with :math:`S_3 = \pm 1`. Jones and his co-authors extended the calculus
+in a series of eight papers through 1956.
+
+*Implementation:* :func:`physicskit.optics.jones_vector`,
+:func:`~physicskit.optics.linear_polarizer`,
+:func:`~physicskit.optics.wave_plate` and :func:`~physicskit.optics.rotator`
+are the Jones vectors and matrices, in the :math:`e^{-i\omega t}`
+convention. See :doc:`/api/gallery/optics/polarization/plot_jones_calculus`.
+
+*References:* R. C. Jones, "A new calculus for the treatment of optical
+systems. I. Description and discussion of the calculus," J. Opt. Soc. Am.
+31, 488-493 (1941); H. Hurwitz Jr. and R. C. Jones, "II. Proof of three
+general equivalence theorems," J. Opt. Soc. Am. 31, 493-499 (1941).
+
+.. minigallery:: ../../examples/optics/polarization/plot_jones_calculus.py
 
 1956 -- The Hanbury Brown-Twiss Effect
 ----------------------------------------

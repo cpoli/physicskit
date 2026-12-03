@@ -31,7 +31,10 @@ Sections
   Potts model.
 - **spin_glass** -- frustration and the Edwards-Anderson order parameter.
 - **percolation** -- percolation as a purely geometric phase transition.
-- **renormalization** -- Kadanoff block-spin renormalization group flow.
+- **renormalization** -- Kadanoff block-spin renormalization group flow
+  and the Wilson-Fisher epsilon expansion.
+- **lieb_liniger** -- the Lieb-Liniger 1D Bose gas solved by Bethe ansatz,
+  from Bogoliubov's weakly interacting gas to the Tonks-Girardeau limit.
 - **quantum_statistics** -- Bose-Einstein and Fermi-Dirac distributions and
   Bose-Einstein condensation.
 - **molecular_dynamics** -- Boltzmann's H-theorem: relaxation to the

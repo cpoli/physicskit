@@ -9,6 +9,8 @@
   the Einstein relation, and the Ornstein-Uhlenbeck process.
 - :mod:`physicskit.statphys.chapters.percolation` -- site/bond percolation and cluster geometry.
 - :mod:`physicskit.statphys.chapters.renormalization` -- Kadanoff block-spin coarse-graining.
+- :mod:`physicskit.statphys.chapters.epsilon_expansion` -- the momentum-shell RG of the
+  Landau-Ginzburg-Wilson model and the Wilson-Fisher fixed point to first order in epsilon.
 - :mod:`physicskit.statphys.chapters.sandpile` -- the Bak-Tang-Wiesenfeld self-organized-critical sandpile.
 - :mod:`physicskit.statphys.chapters.ehrenfest_urn` -- the Ehrenfest urn model of statistical irreversibility.
 - :mod:`physicskit.statphys.chapters.kpz_growth` -- the Kardar-Parisi-Zhang universality class via
@@ -19,6 +21,8 @@
   Ising density of states.
 - :mod:`physicskit.statphys.chapters.path_integral` -- path-integral Monte Carlo for a quantum
   particle in a well.
+- :mod:`physicskit.statphys.chapters.lieb_liniger` -- the Lieb-Liniger 1D Bose gas by Bethe ansatz,
+  from the Bogoliubov regime to the Tonks-Girardeau limit.
 """
 
 from physicskit.statphys.chapters.ehrenfest_urn import EhrenfestUrn

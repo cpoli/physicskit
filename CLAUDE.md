@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A unified scientific toolkit for computational physics: 14 domain subpackages (`astro`, `chaos`, `classical`, `condensed`, `fields`, `fluids`, `optics`, `particle`, `plasma`, `quantum`, `relativity`, `rmt`, `semiclassical`, `statphys`) sharing common ODE integrators, physical constants, and a consistent NumPy-based API. Conventionally imported as `pk`.
+A unified scientific toolkit for computational physics: 15 domain subpackages (`astro`, `chaos`, `classical`, `condensed`, `fields`, `fluids`, `nuclear`, `optics`, `particle`, `plasma`, `quantum`, `relativity`, `rmt`, `semiclassical`, `statphys`) sharing common ODE integrators, physical constants, and a consistent NumPy-based API. Conventionally imported as `pk`.
 
 ## Commands
 

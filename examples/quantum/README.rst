@@ -39,6 +39,11 @@ Sections
   position-momentum uncertainty bound traced to its operator-algebra root,
   and two measurement/interference demonstrations propagated genuinely in
   time: the double-slit experiment and Stern-Gerlach beam splitting.
+- **angular_momentum** -- Wigner's coupling (Clebsch-Gordan)
+  coefficients, the singlet and triplet of two spins 1/2, and the hydrogen
+  hyperfine splitting behind the 21 cm line.
+- **adiabatic** -- Landau-Zener transitions at an avoided crossing and
+  Berry's geometric phase for a spin carried around a cone.
 - **perturbation** -- Stark/Zeeman splitting from perturbation theory and
   Floquet driving.
 - **atoms_molecules** -- the Hartree-Fock self-consistent field for

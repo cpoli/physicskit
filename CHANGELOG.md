@@ -9,6 +9,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `statphys`: the epsilon expansion (`chapters/epsilon_expansion.py`,
+  Kardar's *Statistical Physics of Fields*, chapter 5):
+  `lgw_beta_functions`, `lgw_angular_factor`, `gaussian_fixed_point`,
+  `wilson_fisher_fixed_point`, `lgw_scaling_eigenvalues`,
+  `epsilon_expansion_exponents`, `lgw_flow` and `lgw_critical_t`, with a
+  history entry and an example for Wilson and Fisher (1972).
+- `nuclear`: gamma decay (`gamma.py`, Krane chapter 10):
+  `weisskopf_rate` for any `EL` or `ML`, `internal_conversion_coefficient`
+  (Krane's K-shell Born estimate), `gamma_recoil_energy` and
+  `mossbauer_fraction` (Lamb-Mössbauer factor of a Debye solid), with
+  history entries and examples for Weisskopf (1951) and Mössbauer (1958).
+- `nuclear`: a new domain (Krane). Radioactivity, alpha decay, the
+  liquid-drop and shell models and Rutherford scattering move here from
+  `particle`; new `stopping` (Bethe stopping power, CSDA range, Bragg
+  curve), `forces` (Yukawa potential and range), `deuteron` (square-well
+  bound state), `reactions` (Breit-Wigner cross section) and `fission`
+  (fissility, deformation energy, Bohr-Wheeler barrier). The old
+  `physicskit.particle.nuclear`, `particle.decays`, `particle.scattering`
+  and `particle.visualizers` imports keep working. Nuclear examples move
+  to `examples/nuclear/` and their history entries to a new
+  "Breakthroughs in Nuclear Physics" page.
+- `quantum`: `clebsch_gordan`, `couple_spins` and
+  `hyperfine_splitting_hydrogen` (`chapters/angular_momentum.py`);
+  `landau_zener_probability`, `landau_zener_sweep`, `berry_phase` and
+  `spin_coherent_state` (`chapters/adiabatic.py`).
+- `classical`: `DrivenDampedOscillator` with its resonance curve, and the
+  brachistochrone in `systems/variational.py`.
+- `fluids`: capillary-gravity water waves and the Kelvin wake
+  (`systems/water_waves.py`); circular Couette flow, Rayleigh's
+  criterion and the narrow-gap Taylor-Couette onset.
+- `chaos`: `CircleMap`, `winding_number` and `mode_locking_interval`;
+  `PecoraCarrollLorenz` with conditional Lyapunov exponents, and
+  `ogy_control` for the Hénon map.
+- `rmt`: `spectral_form_factor` and `spectral_form_factor_theory`.
 - `condensed`: semiconductors (`semiconductors.py`: intrinsic and doped
   carrier densities, `pn_junction` in the depletion approximation,
   `solve_pn_poisson`, `shockley_current`); dia-, para- and
@@ -20,9 +54,76 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`josephson.py`: `rcsj_trajectory`, `rcsj_iv_curve` with hysteresis and
   Shapiro steps, `squid_critical_current`, `FLUX_QUANTUM`).
 - `chaos`: `DrivenPendulum` takes a constant `torque` (default 0).
+- `relativity`: special relativity in `c = 1` (`chapters/special.py`:
+  `lorentz_transform`, `velocity_addition`, `relativistic_doppler`,
+  `aberration_angle`, `proper_time`, `rindler_worldline`,
+  `spacetime_interval`, time dilation, length contraction and the
+  Michelson-Morley fringe shift) and `plot_minkowski_diagram`
+  (`visualizers/spacetime_diagrams.py`).
+- `fields`: Faraday induction (`induction.py`: `mutual_inductance`,
+  `coaxial_loops_mutual_inductance`, `motional_emf`, `rl_transient`);
+  radiation from point charges (`radiation.py`:
+  `lienard_wiechert_fields`, `larmor_power`, `lienard_power`,
+  `linear_acceleration_pattern`, `peak_emission_angle`); and fields in
+  matter (`matter.py`: `solve_poisson_dielectric`,
+  `bound_charge_density`, `magnetized_body_field`).
+- `particle`: the quark model (`quark_model.py`: SU(3) weight diagrams,
+  `gell_mann_okubo`, `decuplet_equal_spacing`,
+  `baryon_magnetic_moment`); the nuclear shell model and alpha decay in
+  `nuclear.py` (`shell_model_levels`, `shell_closures`,
+  `last_nucleon_spin_parity`, `gamow_factor`, `alpha_half_life`,
+  `geiger_nuttall_fit`). The Cockcroft-Walton example calls
+  `gamow_factor`.
+- History entries and gallery examples: Michelson and Morley 1887,
+  Einstein 1905, Minkowski 1908; Faraday 1831 (with Neumann 1845),
+  Faraday's dielectrics 1837 (with Mossotti 1850 and Clausius 1879),
+  Larmor 1897, Liénard and Wiechert 1898-1900; Geiger and Nuttall 1911,
+  Goeppert Mayer and Haxel, Jensen and Suess 1949, Gell-Mann and Ne'eman
+  1961, quarks and the Omega-minus 1964.
 - History entries and gallery examples: Langevin 1905, Weiss 1907, Bloch
   1930 (spin waves), Kronig and Penney 1931, Wilson 1931, Shockley 1949,
   Josephson 1962.
+- History entries and gallery examples for each: Wigner 1931, Ewen and
+  Purcell 1951, Landau and Zener 1932, Berry 1984, Euler 1739, Bernoulli
+  1696, Airy 1841, Kelvin 1887, Taylor 1923, Arnold 1961, Jensen, Bak and
+  Bohr 1983, Pecora and Carroll 1990, Ott, Grebogi and Yorke 1990, and
+  Berry 1985.
+- `plasma`: collisions, resistivity and diffusion (`collisions.py`, Chen
+  chapter 5): `coulomb_logarithm`, `electron_ion_collision_frequency`,
+  `spitzer_resistivity`, `ambipolar_diffusion_coefficient`,
+  `classical_cross_field_diffusion`, `bohm_diffusion` and
+  `simulate_ambipolar_slab_decay`. History entries and gallery examples:
+  Bohm 1949 and Spitzer and Härm 1953, plus an ambipolar slab-decay example.
+- `optics`: polarization (`polarization.py`, Hecht chapters 4 and 8):
+  `jones_vector`, `linear_polarizer`, `wave_plate`, `rotator`,
+  `stokes_parameters`, `stokes_vector`, `degree_of_polarization`,
+  `mueller_matrix`, and the closed-form `fresnel_coefficients`,
+  `brewster_angle` and `critical_angle`. History entries and gallery
+  examples: Malus 1809, Brewster and Fresnel 1815-1823, Stokes 1852 and
+  Jones 1941.
+- `astro`: `main_sequence_lifetime`, `isothermal_core_pressure`,
+  `isothermal_core_max_pressure` and `schonberg_chandrasekhar_limit` in
+  `stellar_structure.py`, and `constants.SOLAR_LUMINOSITY_W`. History
+  entry and gallery example: Schönberg and Chandrasekhar 1942.
+- Docs: a "Coverage" section (`docs/source/coverage/`) with one page per
+  domain that maps each chapter of the domain's textbook to its modules
+  and gallery examples, marked covered, partly covered, missing (with
+  the ROADMAP item that fills it) or covered by a sibling kit.
+
+### Removed
+
+- CI no longer builds or deploys the docs: the `Docs` workflow
+  (`.github/workflows/docs.yml`) and the release workflow's `gh-pages`
+  rebuild are gone. `docs/select_examples.py` stays for local builds, and
+  `gh-pages` is updated by hand.
+
+### Fixed
+
+- `optics.multilayer_response` returned the complex conjugate of the
+  reflection phase under total internal reflection (for example +95.7
+  instead of -95.7 degrees for s light at 60 degrees from glass into air):
+  the exit medium's cosine now takes the decaying branch. Reflectances
+  were not affected.
 
 ## [0.4.1] - 2026-11-02
 

@@ -1,18 +1,17 @@
-"""physicskit.particle: relativistic kinematics, decays, scattering, and nuclear physics.
+"""physicskit.particle: relativistic kinematics, decays, scattering, and the Standard Model.
 
-Works throughout in natural units with :math:`c=1` (:mod:`~physicskit.particle.nuclear`
-specifically uses MeV, the standard convention for its formulas).
+Works throughout in natural units with :math:`c=1`.
+
+Nuclear physics (radioactivity, the mass formula, the shell model, alpha
+decay, Rutherford scattering) moved to :mod:`physicskit.nuclear`; every name
+this package used to export for it is still importable from here, and from
+the old submodules, as the same object.
 
 - :mod:`physicskit.particle.kinematics` -- four-vectors, Lorentz boosts,
   invariant mass, rapidity, and center-of-momentum frames.
-- :mod:`physicskit.particle.decays` -- two-body decay kinematics,
-  radioactive decay chains (the Bateman equations), and the muon's
-  three-body Michel-spectrum decay.
-- :mod:`physicskit.particle.scattering` -- Mandelstam kinematics and
-  Rutherford scattering.
-- :mod:`physicskit.particle.nuclear` -- the semi-empirical mass formula,
-  nuclear reaction Q-values, the nuclear shell model, and alpha decay by
-  Coulomb-barrier tunnelling (the Geiger-Nuttall law).
+- :mod:`physicskit.particle.decays` -- two-body decay kinematics and the
+  muon's three-body Michel-spectrum decay.
+- :mod:`physicskit.particle.scattering` -- Mandelstam kinematics.
 - :mod:`physicskit.particle.quark_model` -- the Eightfold Way's SU(3)
   multiplets, the Gell-Mann-Okubo and decuplet mass relations, and
   baryon magnetic moments from constituent quarks.
@@ -27,8 +26,8 @@ specifically uses MeV, the standard convention for its formulas).
   breaking (Higgs mechanism), leading-order QED annihilation, and
   neutral-meson CP violation.
 - :mod:`physicskit.particle.neutrinos` -- two-flavor vacuum neutrino oscillations.
-- :mod:`physicskit.particle.visualizers` -- decay-chain and
-  differential-cross-section plots, plus animations of all of the above.
+- :mod:`physicskit.particle.visualizers` -- differential-cross-section
+  plots, plus animations of all of the above.
 """
 
 from physicskit.particle.collider import (

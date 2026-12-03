@@ -1,4 +1,6 @@
-r"""physicskit.semiclassical: WKB/EBK quantization, semiclassical propagators, trace formulas, Bogomolny's transfer operator, and quantum scarring.
+r"""physicskit.semiclassical: WKB/EBK quantization, semiclassical propagators, trace formulas,
+Bogomolny's transfer operator, Miller's classical S-matrix, dynamical tunnelling,
+and quantum scarring.
 
 - :mod:`physicskit.semiclassical.core.wkb` -- 1D WKB wavefunctions,
   classical turning points, Bohr-Sommerfeld (EBK) quantization, and
@@ -15,6 +17,12 @@ r"""physicskit.semiclassical: WKB/EBK quantization, semiclassical propagators, t
   transfer operator on the boundary of a convex billiard.
 - :mod:`physicskit.semiclassical.core.path_integral` -- Feynman's sum
   over paths and its classical limit.
+- :mod:`physicskit.semiclassical.core.classical_s_matrix` -- Miller's
+  classical S-matrix for inelastic transitions, with the exact
+  forced-oscillator result to compare against.
+- :mod:`physicskit.semiclassical.systems.dynamical_tunnelling` -- Davis
+  and Heller's dynamical tunnelling between mirror regions of phase space
+  in two coupled stretches.
 - :mod:`physicskit.semiclassical.systems.scarring` -- quantum scars on
   the stadium billiard's bouncing-ball orbit family, and a non-periodic
   Husimi phase-space projection.
@@ -28,6 +36,13 @@ from __future__ import annotations
 from physicskit.semiclassical.core.bogomolny import (
     bogomolny_quantization_function,
     bogomolny_transfer_operator,
+)
+from physicskit.semiclassical.core.classical_s_matrix import (
+    classical_s_matrix_element,
+    classical_s_matrix_probability,
+    classical_s_matrix_roots,
+    forced_oscillator_classical_map,
+    forced_oscillator_quantum_probability,
 )
 from physicskit.semiclassical.core.gutzwiller import (
     balian_bloch_counting_function,
@@ -55,6 +70,17 @@ from physicskit.semiclassical.core.wkb import (
     turning_points,
     wkb_action,
     wkb_wavefunction,
+)
+from physicskit.semiclassical.systems.dynamical_tunnelling import (
+    davis_heller_dissociation_energy,
+    davis_heller_eigenstates,
+    davis_heller_potential,
+    davis_heller_surface_of_section,
+    davis_heller_wavefunction,
+    local_mode_asymmetry,
+    symmetric_stretch_instability_energy,
+    symmetric_stretch_monodromy_trace,
+    tunnelling_doublets,
 )
 from physicskit.semiclassical.systems.scarring import (
     bouncing_ball_energies,
@@ -102,6 +128,22 @@ __all__ = [
     # core.bogomolny
     "bogomolny_transfer_operator",
     "bogomolny_quantization_function",
+    # core.classical_s_matrix
+    "forced_oscillator_classical_map",
+    "forced_oscillator_quantum_probability",
+    "classical_s_matrix_roots",
+    "classical_s_matrix_element",
+    "classical_s_matrix_probability",
+    # systems.dynamical_tunnelling
+    "davis_heller_potential",
+    "davis_heller_dissociation_energy",
+    "symmetric_stretch_instability_energy",
+    "symmetric_stretch_monodromy_trace",
+    "davis_heller_surface_of_section",
+    "davis_heller_eigenstates",
+    "tunnelling_doublets",
+    "local_mode_asymmetry",
+    "davis_heller_wavefunction",
     # systems.scarring
     "bouncing_ball_energies",
     "bouncing_ball_orbit_points",

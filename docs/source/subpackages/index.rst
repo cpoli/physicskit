@@ -16,6 +16,7 @@ examples, and full API reference, all linked from a single page.
    /_generated/subpackages/condensed
    /_generated/subpackages/fields
    /_generated/subpackages/fluids
+   /_generated/subpackages/nuclear
    /_generated/subpackages/optics
    /_generated/subpackages/particle
    /_generated/subpackages/plasma

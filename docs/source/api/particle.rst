@@ -15,7 +15,7 @@ physicskit.particle
 .. automodule:: physicskit.particle.scattering
    :members:
 
-.. automodule:: physicskit.particle.nuclear
+.. automodule:: physicskit.particle.quark_model
    :members:
 
 .. automodule:: physicskit.particle.visualizers

@@ -16,7 +16,6 @@ from physicskit.particle.electroweak import higgs_field_rollover
 from physicskit.particle.kinematics import FourVector
 from physicskit.particle.visualizers import (
     animate_cp_asymmetry,
-    animate_decay_chain_bars,
     animate_detector_event,
     animate_higgs_rollover,
     animate_michel_histogram,
@@ -118,22 +117,6 @@ def test_animate_higgs_rollover_given_ax():
     phi, _ = higgs_field_rollover(1e-3, 0.0, a=1.0, b=1.0, t_eval=t, damping=0.06)
     fig, ax = plt.subplots()
     anim = animate_higgs_rollover(phi, a=1.0, b=1.0, ax=ax)
-    assert anim._fig is fig
-
-
-@pytest.mark.slow
-def test_animate_decay_chain_bars_saves_gif(tmp_path):
-    t = np.linspace(0, 10, 15)
-    N = bateman_decay_chain(1000.0, [0.5, 0.2], t)
-    anim = animate_decay_chain_bars(t, N, labels=["Parent", "Daughter"])
-    _save(anim, tmp_path, "decay_chain_bars.gif")
-
-
-def test_animate_decay_chain_bars_given_ax():
-    t = np.linspace(0, 10, 10)
-    N = bateman_decay_chain(1000.0, [0.5, 0.2], t)
-    fig, ax = plt.subplots()
-    anim = animate_decay_chain_bars(t, N, ax=ax)
     assert anim._fig is fig
 
 

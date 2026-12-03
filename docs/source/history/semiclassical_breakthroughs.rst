@@ -238,6 +238,47 @@ in Quantum Mechanics* (Reidel, Dordrecht, 1981).
 
 .. minigallery:: ../../examples/semiclassical/propagators/plot_maslov_index_caustics.py
 
+1970 -- Miller's Classical S-Matrix
+-----------------------------------------
+
+William Miller turned the semiclassical program toward collisions. In
+an inelastic collision an atom hits a molecule and leaves it in a
+different vibrational state, and Miller showed that the quantum
+amplitude :math:`S_{n_2n_1}` for that change can be computed from
+classical trajectories alone. Write the vibration in action-angle
+variables, start it with the quantized action :math:`n_1+\tfrac12` and
+every possible initial angle :math:`q_1`, and keep the trajectories that
+end on the quantized action :math:`n_2+\tfrac12`. Each one contributes
+:math:`[2\pi i\,\partial n_2/\partial q_1]^{-1/2}e^{i\Phi}`, where
+:math:`\Phi` is its classical action. Usually two trajectories reach
+each final state, and their interference gives the oscillations of the
+quantum transition probabilities, which a purely classical treatment
+averages out. Where the two trajectories merge (a "rainbow") the simple
+sum diverges, and the uniform Airy form of Connor, Marcus and Miller
+repairs it. Where no real trajectory reaches a final state, the
+probability comes from complex-valued ones, the semiclassical
+counterpart of tunnelling.
+
+*Implementation:* :func:`physicskit.semiclassical.core.classical_s_matrix.forced_oscillator_classical_map`
+runs the trajectories of Miller's first test case, a collinear
+collision modelled as a forced harmonic oscillator, and
+:func:`~physicskit.semiclassical.core.classical_s_matrix.classical_s_matrix_probability`
+assembles the classical, primitive and uniform probabilities. The
+uniform result matches the exact quantum probabilities
+(:func:`~physicskit.semiclassical.core.classical_s_matrix.forced_oscillator_quantum_probability`)
+to better than :math:`2\times10^{-3}` everywhere in the classically
+allowed range.
+
+*References:* W. H. Miller, "Classical S Matrix: Numerical Application
+to Inelastic Collisions," J. Chem. Phys. **53**, 3578-3587 (1970);
+W. H. Miller, "Semiclassical Theory of Atom-Diatom Collisions: Path
+Integrals and the Classical S Matrix," J. Chem. Phys. **53**, 1949-1959
+(1970); J. N. L. Connor and R. A. Marcus, "Theory of Semiclassical
+Transition Probabilities for Inelastic and Reactive Collisions," J.
+Chem. Phys. **55**, 5636-5643 (1971).
+
+.. minigallery:: ../../examples/semiclassical/scattering/plot_miller_classical_s_matrix.py
+
 1971 -- The Gutzwiller Trace Formula
 ------------------------------------------
 
@@ -258,7 +299,9 @@ Poisson summation of the EBK spectrum), reconstructing the harmonic
 oscillator's Bohr-Sommerfeld levels from its classical action and period
 alone; :func:`~physicskit.semiclassical.core.gutzwiller.gutzwiller_amplitude_from_monodromy`
 gives the general isolated-unstable-orbit stability amplitude the full
-multi-dimensional formula uses.
+multi-dimensional formula uses. Berry's 1985 diagonal approximation to the squared
+trace formula, which explains the random-matrix ramp of the spectral
+form factor, is in :doc:`/history/rmt_breakthroughs`.
 
 *References:* M. C. Gutzwiller, "Periodic Orbits and Classical
 Quantization Conditions," J. Math. Phys. **12**, 343-358 (1971).
@@ -436,6 +479,44 @@ Spectroscopy," Acc. Chem. Res. **14**, 368-375 (1981); E. J. Heller,
 Phys. **68**, 2066-2075 (1978).
 
 .. minigallery:: ../../examples/semiclassical/propagators/plot_heller_franck_condon_spectroscopy.py
+
+1981 -- Davis and Heller's Dynamical Tunnelling
+-----------------------------------------------------
+
+Michael Davis and Eric Heller found tunnelling where there is no
+potential barrier at all. Their model is a symmetric triatomic reduced
+to two coupled stretches, :math:`H=\tfrac12(p_s^2+p_u^2)+\tfrac12
+(\omega_s^2s^2+\omega_u^2u^2)+\lambda su^2`, symmetric under
+:math:`u\to-u`. At low energy the normal-mode motion is regular and
+crosses freely between the two sides. Above an energy where the
+symmetric-stretch orbit turns unstable, the surface of section splits
+into two mirror islands, one for each local bond stretch, and no
+classical trajectory leaves its island. The quantum eigenstates still
+have definite parity, so the states built on the two islands pair into
+near-degenerate even/odd doublets. A state localized in one island
+tunnels to the other in the time :math:`\pi\hbar/\Delta E`, through a
+barrier made by the dynamics in phase space, not by the potential.
+Davis and Heller called this dynamical tunnelling. It later became the
+starting point of chaos-assisted and resonance-assisted tunnelling.
+
+*Implementation:* :func:`physicskit.semiclassical.systems.dynamical_tunnelling.symmetric_stretch_instability_energy`
+finds the instability threshold (:math:`E\approx6.72`) from a Mathieu
+equation, checked against the monodromy trace of
+:func:`~physicskit.semiclassical.systems.dynamical_tunnelling.symmetric_stretch_monodromy_trace`;
+:func:`~physicskit.semiclassical.systems.dynamical_tunnelling.davis_heller_surface_of_section`
+draws the islands; and
+:func:`~physicskit.semiclassical.systems.dynamical_tunnelling.davis_heller_eigenstates`
+with :func:`~physicskit.semiclassical.systems.dynamical_tunnelling.tunnelling_doublets`
+recovers the paper's doublet 37/38 (splitting 0.021) and the
+splittings that fall off ever faster above the threshold.
+
+*References:* M. J. Davis and E. J. Heller, "Quantum Dynamical Tunneling
+in Bound States," J. Chem. Phys. **75**, 246-254 (1981); S. Keshavamurthy,
+"Dynamical tunneling and control," in *Dynamical Tunneling: Theory and
+Experiment*, edited by S. Keshavamurthy and P. Schlagheck (CRC Press,
+2011), arXiv:1107.4920.
+
+.. minigallery:: ../../examples/semiclassical/tunnelling/plot_davis_heller_dynamical_tunnelling.py
 
 1984 -- Herman and Kluk's Frozen Gaussians
 ------------------------------------------------

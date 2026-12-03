@@ -2,6 +2,13 @@ from physicskit.semiclassical.core.bogomolny import (
     bogomolny_quantization_function,
     bogomolny_transfer_operator,
 )
+from physicskit.semiclassical.core.classical_s_matrix import (
+    classical_s_matrix_element,
+    classical_s_matrix_probability,
+    classical_s_matrix_roots,
+    forced_oscillator_classical_map,
+    forced_oscillator_quantum_probability,
+)
 from physicskit.semiclassical.core.gutzwiller import (
     balian_bloch_counting_function,
     balian_bloch_level_density,
@@ -54,4 +61,9 @@ __all__ = [
     "balian_bloch_level_density",
     "bogomolny_transfer_operator",
     "bogomolny_quantization_function",
+    "forced_oscillator_classical_map",
+    "forced_oscillator_quantum_probability",
+    "classical_s_matrix_roots",
+    "classical_s_matrix_element",
+    "classical_s_matrix_probability",
 ]

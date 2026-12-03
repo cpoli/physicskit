@@ -13,6 +13,7 @@ from .correlations import (
 )
 from .density import empirical_density, semicircle_cdf, semicircle_pdf
 from .entanglement import page_curve_average_entropy, von_neumann_entropy
+from .form_factor import spectral_form_factor, spectral_form_factor_theory
 from .free_probability import (
     invert_stieltjes_transform_numerical,
     r_transform_marchenko_pastur,
@@ -129,6 +130,8 @@ __all__ = [
     "spectral_rigidity_empirical",
     "spectral_rigidity_poisson",
     "spectral_rigidity_theory",
+    "spectral_form_factor",
+    "spectral_form_factor_theory",
     "von_neumann_entropy",
     "page_curve_average_entropy",
     "inverse_participation_ratio",

@@ -9,4 +9,6 @@ pendulum, a bead on a rotating hoop, coupled oscillators, and an elastic
 built entirely from scratch, outside :mod:`physicskit.classical.systems`,
 showing the raw symbolic-derivation workflow directly -- and the
 principle of least action behind it all, found by minimizing a
-discretized action directly.
+discretized action directly -- and the problem that started the
+calculus of variations, Bernoulli's brachistochrone, solved the same way
+(:mod:`physicskit.classical.systems.variational`).

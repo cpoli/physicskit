@@ -28,6 +28,10 @@ a visual, computational Python framework:
   site/bond percolation with Hoshen-Kopelman cluster labeling, Kadanoff
   block-spin renormalization group coarse-graining, and the
   self-organized-critical Bak-Tang-Wiesenfeld sandpile.
+- **Perturbative renormalization** (:mod:`physicskit.statphys.chapters.epsilon_expansion`):
+  the one-loop flow of the Landau-Ginzburg-Wilson model, its Gaussian and
+  Wilson-Fisher fixed points, and the critical exponents to first order in
+  :math:`\epsilon = 4 - d`.
 - **Irreversibility** (:mod:`physicskit.statphys.chapters.ehrenfest_urn`): the
   Ehrenfest urn model, the simplest system reconciling reversible
   microscopic dynamics with an observed thermodynamic arrow of time.
@@ -46,6 +50,9 @@ a visual, computational Python framework:
 - **Quantum Monte Carlo** (:mod:`physicskit.statphys.chapters.path_integral`):
   path-integral Monte Carlo of a particle in a harmonic or anharmonic
   well, as a classical ring polymer in imaginary time.
+- **Exactly solved quantum gases** (:mod:`physicskit.statphys.chapters.lieb_liniger`):
+  the Lieb-Liniger 1D Bose gas by Bethe ansatz, its ground-state energy
+  from weak coupling to the fermionized Tonks-Girardeau limit.
 
 Examples
 --------
@@ -76,7 +83,27 @@ from physicskit.statphys.chapters import (
     WangLandauIsing,
     XYModel2D,
 )
+from physicskit.statphys.chapters.epsilon_expansion import (
+    epsilon_expansion_exponents,
+    gaussian_fixed_point,
+    lgw_angular_factor,
+    lgw_beta_functions,
+    lgw_critical_t,
+    lgw_flow,
+    lgw_scaling_eigenvalues,
+    wilson_fisher_fixed_point,
+)
 from physicskit.statphys.chapters.langevin import einstein_diffusion_coefficient, stokes_einstein_diffusion_coefficient
+from physicskit.statphys.chapters.lieb_liniger import (
+    lieb_liniger_bethe_rapidities,
+    lieb_liniger_coupling,
+    lieb_liniger_energy,
+    lieb_liniger_pair_correlation,
+    lieb_liniger_rapidity_density,
+    lieb_liniger_strong_coupling_energy,
+    lieb_liniger_weak_coupling_energy,
+    tonks_girardeau_energy,
+)
 from physicskit.statphys.chapters.path_integral import harmonic_x2_exact, harmonic_x2_primitive
 from physicskit.statphys.chapters.wang_landau import canonical_from_density_of_states, ising_density_of_states_exact
 from physicskit.statphys.utils.fokker_planck import fokker_planck_1d, fokker_planck_operator, fokker_planck_stationary
@@ -104,12 +131,28 @@ __all__ = [
     "XYModel2D",
     "canonical_from_density_of_states",
     "einstein_diffusion_coefficient",
+    "epsilon_expansion_exponents",
     "fokker_planck_1d",
     "fokker_planck_operator",
     "fokker_planck_stationary",
+    "gaussian_fixed_point",
     "harmonic_x2_exact",
     "harmonic_x2_primitive",
     "ising_density_of_states_exact",
+    "lgw_angular_factor",
+    "lgw_beta_functions",
+    "lgw_critical_t",
+    "lgw_flow",
+    "lgw_scaling_eigenvalues",
+    "lieb_liniger_bethe_rapidities",
+    "lieb_liniger_coupling",
+    "lieb_liniger_energy",
+    "lieb_liniger_pair_correlation",
+    "lieb_liniger_rapidity_density",
+    "lieb_liniger_strong_coupling_energy",
+    "lieb_liniger_weak_coupling_energy",
     "stokes_einstein_diffusion_coefficient",
+    "tonks_girardeau_energy",
+    "wilson_fisher_fixed_point",
     "__version__",
 ]

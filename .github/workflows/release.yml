@@ -6,10 +6,10 @@ name: Release
 #
 # Run the workflow by hand (Actions → Release → Run workflow) for a dry
 # run: it builds `__version__` as X.Y.Z.dev<run id> and publishes that to
-# TestPyPI only, with no GitHub Release and no docs deploy.
+# TestPyPI only, with no GitHub Release.
 #
-# The GitHub Release and the docs deploy depend only on the build, not on
-# PyPI, so a PyPI failure still leaves a Release (and a Zenodo DOI).
+# The GitHub Release depends only on the build, not on PyPI, so a PyPI
+# failure still leaves a Release (and a Zenodo DOI).
 #
 # One-time setup on the services:
 # - PyPI: add this repository as a trusted publisher of physicskit
@@ -118,30 +118,3 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "physicskit ${GITHUB_REF_NAME#v}" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
-
-  docs:
-    name: Rebuild gh-pages
-    if: github.event_name == 'push'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    # Shared with docs.yml so two deploys never race on gh-pages.
-    concurrency:
-      group: gh-pages
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      # The animation examples save their movies with matplotlib's ffmpeg writer.
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: pip install ".[docs]"
-      - run: make -C docs html
-      - run: touch docs/build/html/.nojekyll
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ github.token }}
-          publish_dir: docs/build/html
-          commit_message: "Rebuild docs for ${{ github.ref_name }}"

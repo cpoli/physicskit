@@ -2,15 +2,16 @@ Examples
 ========
 
 This gallery walks through ``physicskit.particle``'s worked examples:
-radioactivity and decay chains, relativistic kinematics, nuclear physics,
-the quark model, detector signatures, the weak interaction, the neutral kaon system,
+relativistic kinematics, the quark model, detector signatures, the weak interaction, the neutral kaon system,
 electroweak theory, QCD confinement, flavor physics, the collider
 pipeline, and resonance discovery.
 
-See also the narrative tutorials:
+See also the narrative tutorial:
 
 - :doc:`/tutorials/relativistic_two_body_decay`
-- :doc:`/tutorials/nuclear_decay_chains_and_scattering`
+
+Nuclear physics (radioactivity, the nucleus, fission) lives in its own
+gallery, :doc:`/api/gallery/nuclear/index`.
 
 Each script in this gallery is self-contained and can be run directly with
 ``python examples/particle/<section>/<script>.py``. Every script also
@@ -22,12 +23,8 @@ truth for what you see, not a copy of it.
 Sections
 --------
 
-- **radioactivity** -- the exponential decay law and Bateman's decay chains.
 - **kinematics** -- mass-energy equivalence, Compton scattering, and
   Mandelstam variables.
-- **nuclear** -- Rutherford scattering, the neutron and the semi-empirical
-  mass formula, fusion/fission energy release, the nuclear shell model,
-  and alpha decay and the Geiger-Nuttall law.
 - **quark_model** -- the Eightfold Way, the Omega-minus prediction, and
   baryon magnetic moments from quarks.
 - **detector_signatures** -- cloud-chamber tracks and cascade showers.

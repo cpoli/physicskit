@@ -18,5 +18,8 @@ physicskit.plasma
 .. automodule:: physicskit.plasma.kinetic
    :members:
 
+.. automodule:: physicskit.plasma.collisions
+   :members:
+
 .. automodule:: physicskit.plasma.visualizers
    :members:

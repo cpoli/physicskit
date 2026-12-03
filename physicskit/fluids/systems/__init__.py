@@ -37,11 +37,15 @@ from physicskit.fluids.systems.heat_equation import (
     laplacian_matrix,
 )
 from physicskit.fluids.systems.instabilities import (
+    circular_couette_velocity,
     kelvin_helmholtz_growth_rate,
     kelvin_helmholtz_ic,
+    rayleigh_criterion,
     rayleigh_taylor_growth_rate,
     rayleigh_taylor_ic,
     simulate_rayleigh_taylor,
+    taylor_couette_critical,
+    taylor_couette_marginal_taylor,
 )
 from physicskit.fluids.systems.lattice_boltzmann import (
     D2Q9_VELOCITIES,
@@ -84,6 +88,16 @@ from physicskit.fluids.systems.vortex_dynamics import (
     PointVortexSystem,
     point_vortex_velocities,
     von_karman_vortex_street,
+)
+from physicskit.fluids.systems.water_waves import (
+    WATER_SURFACE_TENSION,
+    KelvinWake,
+    capillary_gravity_minimum,
+    group_velocity,
+    kelvin_wake,
+    linear_wave_evolution,
+    phase_velocity,
+    water_wave_dispersion,
 )
 
 __all__ = [
@@ -155,4 +169,16 @@ __all__ = [
     "exact_riemann_solution",
     "RayleighBenardWalls2D",
     "ForcedTurbulence3D",
+    "WATER_SURFACE_TENSION",
+    "KelvinWake",
+    "capillary_gravity_minimum",
+    "group_velocity",
+    "kelvin_wake",
+    "linear_wave_evolution",
+    "phase_velocity",
+    "water_wave_dispersion",
+    "circular_couette_velocity",
+    "rayleigh_criterion",
+    "taylor_couette_critical",
+    "taylor_couette_marginal_taylor",
 ]

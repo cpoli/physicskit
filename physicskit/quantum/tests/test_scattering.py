@@ -7,7 +7,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from physicskit.particle.scattering import rutherford_dsigma_domega
+from physicskit.nuclear.scattering import rutherford_dsigma_domega
 from physicskit.quantum.chapters.scattering import (
     born_amplitude,
     born_phase_shifts,

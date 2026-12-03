@@ -75,7 +75,7 @@ source_suffix = {
     ".md": "markdown",
 }
 
-# Single source of truth for the 14 physics subpackages. Every card grid
+# Single source of truth for the 15 physics subpackages. Every card grid
 # (homepage, api/index, examples/index, history/index, and the per-subpackage
 # hub pages) and the cross-link strip atop each api/examples/history page is
 # generated from this table by _generate_subpackage_docs() below, instead of
@@ -100,12 +100,12 @@ SUBPACKAGES = [
     {
         "name": "condensed",
         "category": "Quantum & Statistical",
-        "blurb": "Tight-binding models, topological band theory, superconductivity.",
+        "blurb": "Tight-binding models, topological band theory, semiconductors, magnetism, superconductivity.",
     },
     {
         "name": "fields",
         "category": "Waves & Fields",
-        "blurb": "Electrodynamics (FDTD), solitons, BEC vortex lattices.",
+        "blurb": "Electrostatics, induction, radiation, fields in matter, FDTD, solitons, BEC vortex lattices.",
     },
     {
         "name": "fluids",
@@ -116,6 +116,11 @@ SUBPACKAGES = [
         "blurb": "Potential flow, viscous flow, vortex dynamics, instabilities, compressible flow, Navier-Stokes.",
     },
     {
+        "name": "nuclear",
+        "category": "Quantum & Statistical",
+        "blurb": "Radioactivity, alpha and gamma decay, the liquid-drop and shell models, the deuteron, reactions, fission, stopping power.",
+    },
+    {
         "name": "optics",
         "category": "Waves & Fields",
         "blurb": "Ray/wave/Gaussian-beam optics and quantum optics.",
@@ -123,7 +128,7 @@ SUBPACKAGES = [
     {
         "name": "particle",
         "category": "Mechanics & Dynamics",
-        "blurb": "Relativistic kinematics, decays, scattering, nuclear physics.",
+        "blurb": "Relativistic kinematics, decays, the quark model, the weak interaction, QCD, collider physics.",
     },
     {
         "name": "plasma",
@@ -138,7 +143,7 @@ SUBPACKAGES = [
     {
         "name": "relativity",
         "category": "Mechanics & Dynamics",
-        "blurb": "Numerical general relativity: black holes, lensing, gravitational waves.",
+        "blurb": "Special and numerical general relativity: black holes, lensing, gravitational waves.",
     },
     {
         "name": "rmt",
@@ -201,12 +206,11 @@ sphinx_gallery_conf = {
     "parallel": int(os.environ.get("PHYSICSKIT_GALLERY_JOBS", os.cpu_count() or 1)),
 }
 
-# On pull requests and pushes to main, docs.yml sets this to the regex
-# from docs/select_examples.py, so only the examples a change set edits,
-# or that import a module it edits, are executed. They are re-run even when
-# their own source is unchanged, which sphinx-gallery's md5 check would
-# otherwise skip. The rest come from the cached gallery of the last main
-# build, or are rendered without output.
+# Set this to the regex from docs/select_examples.py to execute only the
+# examples a change set edits, or that import a module it edits. They are
+# re-run even when their own source is unchanged, which sphinx-gallery's
+# md5 check would otherwise skip. The rest come from the existing gallery
+# output, or are rendered without output.
 _gallery_pattern = os.environ.get("PHYSICSKIT_GALLERY_PATTERN")
 if _gallery_pattern:
     sphinx_gallery_conf["filename_pattern"] = _gallery_pattern
@@ -353,11 +357,12 @@ def _generate_subpackage_docs(app):
     # Category-grouped grids (Mechanics & Dynamics / Waves & Fields / Quantum
     # & Statistical / Fluids) reused by index.rst, api/index.rst,
     # examples/index.rst, and history/index.rst, so those five-plus listings
-    # of the same 14 subpackages -- and their grouping -- come from one
+    # of the same 15 subpackages -- and their grouping -- come from one
     # place instead of being hand-copied (and drifting) independently.
     _write(out / "grid_api.rst", _grouped_grid(lambda s: f"/api/{s['name']}"))
     _write(out / "grid_examples.rst", _grouped_grid(lambda s: f"/{s['examples_doc']}"))
     _write(out / "grid_history.rst", _grouped_grid(lambda s: f"/history/{s['history_doc']}"))
+    _write(out / "grid_coverage.rst", _grouped_grid(lambda s: f"/coverage/{s['name']}"))
 
     # Domain-first homepage grid: same grouping, linking to each
     # subpackage's own hub page rather than straight into a single
@@ -389,6 +394,11 @@ def _generate_subpackage_docs(app):
                     "Every public class and function.",
                     "API reference",
                 ),
+                _card(
+                    f"/coverage/{name}",
+                    "The domain's standard textbook, chapter by chapter, mapped to modules and examples.",
+                    "Textbook coverage",
+                ),
             ]
         )
         _write(hub_dir / f"{name}.rst", f"{title}\n{'=' * len(title)}\n\n{s['blurb']}\n\n{cards}")
@@ -405,6 +415,7 @@ def _generate_subpackage_docs(app):
             f":doc:`History </history/{s['history_doc']}>`",
             f":doc:`Examples </{s['examples_doc']}>`",
             f":doc:`API reference </api/{name}>`",
+            f":doc:`Textbook coverage </coverage/{name}>`",
         ]
         _write(nav_dir / f"{name}.rst", f".. container:: subpkg-nav\n\n   {' · '.join(links)}\n")
 
