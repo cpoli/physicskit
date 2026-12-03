@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cpoli.github.io/physicskit/api/fields.html" />
 <meta property="og:site_name" content="physicskit" />
-<meta property="og:description" content="physicskit.fields hub · History · Examples · API reference Classical and quantum field theory: electro- and magnetostatics, electrodynamics, solitons, and BEC vortex lattices. Typical usage: Electr..." />
+<meta property="og:description" content="physicskit.fields hub · History · Examples · API reference Classical and quantum field theory: electro- and magnetostatics, induction, radiation, fields in matter, electrodynamics, solitons, and BE..." />
 <meta property="og:image" content="https://cpoli.github.io/physicskit/_static/images/physicskit_logo.png" />
 <meta property="og:image:alt" content="physicskit" />
-<meta name="description" content="physicskit.fields hub · History · Examples · API reference Classical and quantum field theory: electro- and magnetostatics, electrodynamics, solitons, and BEC vortex lattices. Typical usage: Electr..." />
+<meta name="description" content="physicskit.fields hub · History · Examples · API reference Classical and quantum field theory: electro- and magnetostatics, induction, radiation, fields in matter, electrodynamics, solitons, and BE..." />
 
     <title>physicskit.fields &#8212; physicskit</title>
   
@@ -43,7 +43,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=67316f54" />
   
   <!-- So that users can add custom icons -->
@@ -56,7 +56,7 @@
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/fields';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -499,7 +499,8 @@
 <div class="subpkg-nav docutils container">
 <p><a class="reference internal" href="../_generated/subpackages/fields.html"><span class="doc">physicskit.fields hub</span></a> · <a class="reference internal" href="../history/fields_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="gallery/fields/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="#"><span class="doc">API reference</span></a></p>
 </div>
-<p id="module-physicskit.fields">Classical and quantum field theory: electro- and magnetostatics, electrodynamics, solitons, and BEC vortex lattices.</p>
+<p id="module-physicskit.fields">Classical and quantum field theory: electro- and magnetostatics, induction, radiation, fields in matter,
+electrodynamics, solitons, and BEC vortex lattices.</p>
 <p>Typical usage:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">physicskit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pk</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -845,6 +846,47 @@ loop by repeating the first vertex at the end (as
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.bound_charge_density">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">bound_charge_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/matter.html#bound_charge_density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.bound_charge_density" title="Link to this definition">#</a></dt>
+<dd><p>Bound (polarization) charge density <span class="math notranslate nohighlight">\(\rho_b = -\nabla\cdot\mathbf P\)</span> of a linear dielectric.</p>
+<div class="math notranslate nohighlight">
+\[\mathbf P = \varepsilon_0(\varepsilon_r - 1)\mathbf E
+= -\varepsilon_0(\varepsilon_r - 1)\nabla\phi,
+\qquad \rho_b = -\nabla\cdot\mathbf P\]</div>
+<p>(Griffiths eqs. 4.12 and 4.30), with both derivatives by second-order
+central differences (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.gradient.html#numpy.gradient" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.gradient()</span></code></a>). Surface bound charge
+<span class="math notranslate nohighlight">\(\sigma_b = \mathbf P\cdot\hat{\mathbf n}\)</span> appears as a thin layer of
+volume charge where <span class="math notranslate nohighlight">\(\varepsilon_r\)</span> jumps. Away from free charge
+the total bound charge of a neutral body sums to zero, and its first
+moment is the body’s dipole moment <span class="math notranslate nohighlight">\(\int\mathbf P\,dV\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>phi</strong> (<em>array_like</em>) – Potential on the grid, in volts (e.g. from
+<a class="reference internal" href="#physicskit.fields.solve_poisson_dielectric" title="physicskit.fields.solve_poisson_dielectric"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_poisson_dielectric()</span></code></a>).</p></li>
+<li><p><strong>eps_r</strong> (array_like, same shape as <code class="docutils literal notranslate"><span class="pre">phi</span></code>) – Relative permittivity.</p></li>
+<li><p><strong>spacing</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Grid spacing in meters.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em> – Bound charge density in C/m^3.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A uniformly polarized slab carries no bound charge inside, only on its
+faces, where the two layers are equal and opposite:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">eps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">21</span><span class="p">);</span> <span class="n">eps</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">16</span><span class="p">]</span> <span class="o">=</span> <span class="mf">4.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rho_b</span> <span class="o">=</span> <span class="n">bound_charge_density</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="n">eps</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">rho_b</span><span class="p">[</span><span class="mi">7</span><span class="p">:</span><span class="mi">14</span><span class="p">],</span> <span class="mi">0</span><span class="p">)),</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">rho_b</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">&lt;</span> <span class="mf">1e-20</span><span class="p">)</span>
+<span class="go">(True, True)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.fields.casimir_energy_1d">
 <span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">casimir_energy_1d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/quantum_fields.html#casimir_energy_1d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.casimir_energy_1d" title="Link to this definition">#</a></dt>
 <dd><p>Regularized zero-point (Casimir) energy of the discrete 1D cavity spectrum.</p>
@@ -974,6 +1016,41 @@ from a true circle’s by <span class="math notranslate nohighlight">\(O(1/n^2)\
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.coaxial_loops_mutual_inductance">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">coaxial_loops_mutual_inductance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.25663706127e-06</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/induction.html#coaxial_loops_mutual_inductance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.coaxial_loops_mutual_inductance" title="Link to this definition">#</a></dt>
+<dd><p>Maxwell’s closed form for the mutual inductance of two coaxial circles.</p>
+<div class="math notranslate nohighlight">
+\[M = \mu\sqrt{ab}\left[\left(\frac 2k - k\right)K(k) - \frac 2k E(k)\right],
+\qquad k^2 = \frac{4ab}{(a+b)^2 + d^2},\]</div>
+<p>with <span class="math notranslate nohighlight">\(K\)</span> and <span class="math notranslate nohighlight">\(E\)</span> the complete elliptic integrals of the
+first and second kind (J. C. Maxwell, <em>A Treatise on Electricity and
+Magnetism</em>, 1873, vol. 2, §701; Jackson Problem 5.33; W. R. Smythe,
+<em>Static and Dynamic Electricity</em>, 3rd ed., §8.07). For <span class="math notranslate nohighlight">\(d \gg a, b\)</span>
+it tends to <span class="math notranslate nohighlight">\(\mu\pi a^2 b^2/(2d^3)\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Loop radii in meters.</p></li>
+<li><p><strong>b</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Loop radii in meters.</p></li>
+<li><p><strong>d</strong> (<em>array_like</em>) – Axial separation of the loop planes, in meters.</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permeability of the medium.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em> – Mutual inductance in henries.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">coaxial_loops_mutual_inductance</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># nH</span>
+<span class="go">49.41</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.fields.coulomb_field">
 <span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">coulomb_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">charges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.8541878188e-12</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/electrostatics.html#coulomb_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.coulomb_field" title="Link to this definition">#</a></dt>
 <dd><p>Electric field of a set of point charges (Coulomb’s inverse-square law).</p>
@@ -984,8 +1061,8 @@ q_i \frac{\mathbf r - \mathbf r_i}{|\mathbf r - \mathbf r_i|^3}\]</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
-<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters.</p></li>
+<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
+<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters.</p></li>
 <li><p><strong>points</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>...</em><em>, </em><em>d</em><em>)</em>) – Observation points.</p></li>
 <li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity of the surrounding medium.</p></li>
 </ul>
@@ -1016,8 +1093,8 @@ q_i \frac{\mathbf r - \mathbf r_i}{|\mathbf r - \mathbf r_i|^3}\]</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
-<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters, <code class="docutils literal notranslate"><span class="pre">d</span></code> = 2 or 3 (2D positions are points
+<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
+<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters, <code class="docutils literal notranslate"><span class="pre">d</span></code> = 2 or 3 (2D positions are points
 in the plane <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span></code> of ordinary 3D space).</p></li>
 <li><p><strong>points</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>...</em><em>, </em><em>d</em><em>)</em>) – Observation points.</p></li>
 <li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity of the surrounding medium.</p></li>
@@ -2050,6 +2127,160 @@ animated frame by frame.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.larmor_power">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">larmor_power</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">299792458.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.8541878188e-12</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/radiation.html#larmor_power"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.larmor_power" title="Link to this definition">#</a></dt>
+<dd><p>Total power radiated by a slow accelerated charge (Larmor’s formula).</p>
+<div class="math notranslate nohighlight">
+\[P = \frac{q^2 a^2}{6\pi\varepsilon c^3}\]</div>
+<p>(J. Larmor, Phil. Mag. 44, 503 (1897); Griffiths eq. 11.70), valid for
+<span class="math notranslate nohighlight">\(v \ll c\)</span>; <a class="reference internal" href="#physicskit.fields.lienard_power" title="physicskit.fields.lienard_power"><code class="xref py py-func docutils literal notranslate"><span class="pre">lienard_power()</span></code></a> is the relativistic form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Charge in coulombs.</p></li>
+<li><p><strong>a</strong> (<em>array_like</em>) – Magnitude of the acceleration in m/s^2.</p></li>
+<li><p><strong>c</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Speed of light.</p></li>
+<li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em> – Power in watts.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">larmor_power</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="mi">12</span><span class="p">)</span>
+<span class="go">1.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.lienard_power">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">lienard_power</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">acceleration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">299792458.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.8541878188e-12</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/radiation.html#lienard_power"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.lienard_power" title="Link to this definition">#</a></dt>
+<dd><p>Total power radiated by a point charge at any speed (Lienard’s generalization of Larmor).</p>
+<div class="math notranslate nohighlight">
+\[P = \frac{q^2\gamma^6}{6\pi\varepsilon c^3}
+\left(a^2 - \frac{|\mathbf v\times\mathbf a|^2}{c^2}\right)\]</div>
+<p>(A. Liénard, L’Éclairage Électrique 16, 5 (1898); Griffiths eq. 11.75;
+Jackson eq. 14.26). For acceleration along the velocity this is
+<span class="math notranslate nohighlight">\(\gamma^6\)</span> times Larmor’s power, and for circular motion
+(<span class="math notranslate nohighlight">\(\mathbf a\perp\mathbf v\)</span>) <span class="math notranslate nohighlight">\(\gamma^4\)</span> times it, which is why
+synchrotron losses grow so fast with energy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Charge in coulombs.</p></li>
+<li><p><strong>velocity</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Velocity (<code class="docutils literal notranslate"><span class="pre">|v|</span> <span class="pre">&lt;</span> <span class="pre">c</span></code>) and acceleration.</p></li>
+<li><p><strong>acceleration</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>3</em><em>,</em><em>)</em>) – Velocity (<code class="docutils literal notranslate"><span class="pre">|v|</span> <span class="pre">&lt;</span> <span class="pre">c</span></code>) and acceleration.</p></li>
+<li><p><strong>c</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Speed of light.</p></li>
+<li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float</em> – Power in watts.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Circular motion at <span class="math notranslate nohighlight">\(\gamma = 2\)</span>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">lienard_power</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">v</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">P</span> <span class="o">/</span> <span class="n">larmor_power</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">v</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)),</span> <span class="mi">9</span><span class="p">)</span>
+<span class="go">16.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.lienard_wiechert_fields">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">lienard_wiechert_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trajectory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">299792458.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.8541878188e-12</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/radiation.html#lienard_wiechert_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.lienard_wiechert_fields" title="Link to this definition">#</a></dt>
+<dd><p>Electric and magnetic fields of a moving point charge, from the Lienard-Wiechert potentials.</p>
+<div class="math notranslate nohighlight">
+\[\mathbf E = \frac{q}{4\pi\varepsilon}
+\frac{\mathscr r}{(\boldsymbol{\mathscr r}\cdot\mathbf u)^3}
+\left[(c^2 - v^2)\mathbf u + \boldsymbol{\mathscr r}\times(\mathbf u\times\mathbf a)\right],
+\qquad \mathbf B = \frac 1c\,\hat{\boldsymbol{\mathscr r}}\times\mathbf E,\]</div>
+<p>with position, velocity and acceleration taken at the retarded time
+(<a class="reference internal" href="#physicskit.fields.retarded_time" title="physicskit.fields.retarded_time"><code class="xref py py-func docutils literal notranslate"><span class="pre">retarded_time()</span></code></a>) and <span class="math notranslate nohighlight">\(\mathbf u = c\hat{\boldsymbol{\mathscr r}}
+- \mathbf v\)</span> (Griffiths eqs. 10.72-10.73; Jackson, <em>Classical
+Electrodynamics</em>, 3rd ed., eq. 14.14).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trajectory</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>], <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>]</span>) – <code class="docutils literal notranslate"><span class="pre">trajectory(t_r)</span> <span class="pre">-&gt;</span> <span class="pre">(position,</span> <span class="pre">velocity,</span> <span class="pre">acceleration)</span></code>, each of
+shape (3,).</p></li>
+<li><p><strong>observer</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>...</em><em>, </em><em>3</em><em>)</em>) – Field points.</p></li>
+<li><p><strong>t</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Observation time.</p></li>
+<li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Charge in coulombs.</p></li>
+<li><p><strong>c</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Speed of light.</p></li>
+<li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>E, B</strong> (<em>ndarray, shape (…, 3)</em>) – Fields in V/m and tesla.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A charge moving at <span class="math notranslate nohighlight">\(0.8c\)</span> is seen with its field squeezed along
+the motion by <span class="math notranslate nohighlight">\(1/\gamma^2 = 0.36\)</span> and stretched across it by
+<span class="math notranslate nohighlight">\(\gamma = 5/3\)</span>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">move</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">tr</span><span class="p">:</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.8</span> <span class="o">*</span> <span class="n">tr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">E</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">lienard_wiechert_fields</span><span class="p">(</span><span class="n">move</span><span class="p">,</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">E</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">E</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="go">(np.float64(0.36), np.float64(1.666666667))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.linear_acceleration_pattern">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">linear_acceleration_pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">299792458.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.8541878188e-12</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/radiation.html#linear_acceleration_pattern"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.linear_acceleration_pattern" title="Link to this definition">#</a></dt>
+<dd><p>Angular distribution of radiation for acceleration along the velocity.</p>
+<div class="math notranslate nohighlight">
+\[\frac{dP}{d\Omega} = \frac{q^2 a^2}{16\pi^2\varepsilon c^3}
+\frac{\sin^2\theta}{(1 - \beta\cos\theta)^5},\]</div>
+<p>the power per solid angle, per unit retarded time, at angle
+<span class="math notranslate nohighlight">\(\theta\)</span> from the velocity (Griffiths eq. 11.74; Jackson eq.
+14.39). At <span class="math notranslate nohighlight">\(\beta = 0\)</span> it is Larmor’s <span class="math notranslate nohighlight">\(\sin^2\theta\)</span> doughnut;
+as <span class="math notranslate nohighlight">\(\beta \to 1\)</span> it folds forward into a cone of half-angle
+<a class="reference internal" href="#physicskit.fields.peak_emission_angle" title="physicskit.fields.peak_emission_angle"><code class="xref py py-func docutils literal notranslate"><span class="pre">peak_emission_angle()</span></code></a> <span class="math notranslate nohighlight">\(\to 1/(2\gamma)\)</span>. Integrated over the
+sphere it gives <a class="reference internal" href="#physicskit.fields.lienard_power" title="physicskit.fields.lienard_power"><code class="xref py py-func docutils literal notranslate"><span class="pre">lienard_power()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>theta</strong> (<em>array_like</em>) – Angle from the velocity, in radians.</p></li>
+<li><p><strong>beta</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Speed <span class="math notranslate nohighlight">\(v/c\)</span> in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1)</span></code>.</p></li>
+<li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Charge.</p></li>
+<li><p><strong>a</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Acceleration magnitude.</p></li>
+<li><p><strong>c</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Speed of light.</p></li>
+<li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em> – <span class="math notranslate nohighlight">\(dP/d\Omega\)</span> in watts per steradian.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>At rest the pattern is <span class="math notranslate nohighlight">\(\sin^2\theta\)</span>, largest broadside:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">linear_acceleration_pattern</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">]),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0.0, 1.0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.fields.loop_axial_field">
 <span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">loop_axial_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">current</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.25663706127e-06</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/magnetostatics.html#loop_axial_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.loop_axial_field" title="Link to this definition">#</a></dt>
 <dd><p>On-axis field of a circular current loop.</p>
@@ -2114,6 +2345,87 @@ normal, and its Biot-Savart field approaches this one far away.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.magnetized_body_field">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">magnetized_body_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">M</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.25663706127e-06</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/matter.html#magnetized_body_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.magnetized_body_field" title="Link to this definition">#</a></dt>
+<dd><p>Fields <span class="math notranslate nohighlight">\(\mathbf B\)</span> and <span class="math notranslate nohighlight">\(\mathbf H\)</span> of a permanent magnetization, via the magnetic scalar potential.</p>
+<p>With no free current <span class="math notranslate nohighlight">\(\nabla\times\mathbf H = 0\)</span>, so
+<span class="math notranslate nohighlight">\(\mathbf H = -\nabla\phi_M\)</span>, and <span class="math notranslate nohighlight">\(\nabla\cdot\mathbf B = 0\)</span>
+with <span class="math notranslate nohighlight">\(\mathbf B = \mu_0(\mathbf H + \mathbf M)\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\nabla^2\phi_M = \nabla\cdot\mathbf M,\]</div>
+<p>a Poisson equation whose source is the magnetic “pole density”
+<span class="math notranslate nohighlight">\(-\nabla\cdot\mathbf M\)</span> (Griffiths §6.3-6.4, Problem 6.26; Jackson
+§5.9). It is solved in one step by
+<a class="reference internal" href="#physicskit.fields.electrostatics.solve_poisson_fft" title="physicskit.fields.electrostatics.solve_poisson_fft"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_poisson_fft()</span></code></a> with
+<span class="math notranslate nohighlight">\(\phi_M = 0\)</span> on the box faces, so the box should be a few times
+larger than the magnet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>M</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>3</em><em>, </em><a class="reference internal" href="quantum.html#physicskit.quantum.Box2DEigenstate.nx" title="physicskit.quantum.Box2DEigenstate.nx"><em>nx</em></a><em>, </em><a class="reference internal" href="quantum.html#physicskit.quantum.Box2DEigenstate.ny" title="physicskit.quantum.Box2DEigenstate.ny"><em>ny</em></a><em>, </em><em>nz</em><em>)</em>) – Magnetization in A/m.</p></li>
+<li><p><strong>spacing</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Grid spacing in meters.</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permeability of free space.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>B</strong> (<em>ndarray, shape (3, nx, ny, nz)</em>) – Magnetic field in tesla.</p></li>
+<li><p><strong>H</strong> (<em>ndarray, shape (3, nx, ny, nz)</em>) – Auxiliary field in A/m.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Inside a uniformly magnetized sphere <span class="math notranslate nohighlight">\(\mathbf B = \tfrac23\mu_0\mathbf M\)</span>
+(Griffiths Example 6.1):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">41</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">41</span><span class="p">));</span> <span class="n">M</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">X</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Y</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Z</span><span class="o">**</span><span class="mi">2</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="o">**</span><span class="mi">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">,</span> <span class="n">H</span> <span class="o">=</span> <span class="n">magnetized_body_field</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span> <span class="o">/</span> <span class="n">MU0</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">0.7</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.motional_emf">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">motional_emf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/induction.html#motional_emf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.motional_emf" title="Link to this definition">#</a></dt>
+<dd><p>Motional emf around a moving wire, <span class="math notranslate nohighlight">\(\oint(\mathbf v\times\mathbf B)\cdot d\boldsymbol\ell\)</span>.</p>
+<p>The magnetic force on the charges in a moving wire pushes them along
+it; integrated around a closed circuit this equals <span class="math notranslate nohighlight">\(-d\Phi/dt\)</span>,
+Faraday’s flux rule (Griffiths §7.1.3, eq. 7.13). Each segment
+contributes <span class="math notranslate nohighlight">\((\mathbf v\times\mathbf B)\cdot\mathbf s\)</span> evaluated
+at its midpoint, with velocity and field averaged from its two
+vertices. For an open wire (a sliding bar) the result is the emf
+between its ends.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n_vertices</em><em>, </em><em>3</em><em>)</em>) – Wire vertices in meters, in the direction the emf is measured.</p></li>
+<li><p><strong>velocities</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n_vertices</em><em>, </em><em>3</em><em>)</em>) – Velocity of each vertex in m/s.</p></li>
+<li><p><strong>B</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n_vertices</em><em>, </em><em>3</em><em>)</em>) – A uniform magnetic field, or its value at each vertex, in tesla.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float</em> – Emf in volts.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A 1 m bar moving at 1 m/s across a 1 T field:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">motional_emf</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">-1.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.fields.multipole_moments">
 <span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">multipole_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">charges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/electrostatics.html#multipole_moments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.multipole_moments" title="Link to this definition">#</a></dt>
 <dd><p>Monopole, dipole and (traceless) quadrupole moments of a charge distribution.</p>
@@ -2128,8 +2440,8 @@ centers as <code class="docutils literal notranslate"><span class="pre">position
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges, in coulombs.</p></li>
-<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>3</em><em>) or </em><em>(</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>2</em><em>)</em>) – Positions in meters.</p></li>
+<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges, in coulombs.</p></li>
+<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>3</em><em>) or </em><em>(</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>2</em><em>)</em>) – Positions in meters.</p></li>
 <li><p><strong>origin</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>3</em><em>,</em><em>)</em><em>, </em><em>default=</em><em>(</em><em>0</em><em>, </em><em>0</em><em>, </em><em>0</em><em>)</em>) – Expansion center.</p></li>
 </ul>
 </dd>
@@ -2183,6 +2495,51 @@ off as <span class="math notranslate nohighlight">\(r^{-(\ell+2)}\)</span>.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">exact</span> <span class="o">=</span> <span class="n">coulomb_potential</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">]],</span> <span class="n">far</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">approx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">exact</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">)</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.mutual_inductance">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">mutual_inductance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.25663706127e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_quad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/induction.html#mutual_inductance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.mutual_inductance" title="Link to this definition">#</a></dt>
+<dd><p>Mutual inductance of two polyline circuits by Neumann’s formula.</p>
+<div class="math notranslate nohighlight">
+\[M = \frac{\mu}{4\pi}\oint\oint
+\frac{d\boldsymbol\ell_1\cdot d\boldsymbol\ell_2}{|\mathbf r_1 - \mathbf r_2|}\]</div>
+<p>(F. E. Neumann 1845; Griffiths eq. 7.23). Each pair of straight
+segments contributes <span class="math notranslate nohighlight">\(\mathbf s_1\cdot\mathbf s_2\,\langle 1/r\rangle\)</span>,
+with the mean inverse distance taken by <code class="docutils literal notranslate"><span class="pre">n_quad</span></code>-point Gauss-Legendre
+quadrature along both segments. The result is symmetric,
+<span class="math notranslate nohighlight">\(M_{12} = M_{21}\)</span>. The circuits must not touch: the integrand is
+singular where they do, which is why a wire’s self-inductance depends
+on its thickness and is not given by this formula.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path1</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n_vertices</em><em>, </em><em>3</em><em>)</em>) – Circuit vertices in meters, in the direction of current flow. Close
+a loop by repeating its first vertex, as
+<a class="reference internal" href="#physicskit.fields.magnetostatics.circular_loop_path" title="physicskit.fields.magnetostatics.circular_loop_path"><code class="xref py py-func docutils literal notranslate"><span class="pre">circular_loop_path()</span></code></a> does.</p></li>
+<li><p><strong>path2</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>n_vertices</em><em>, </em><em>3</em><em>)</em>) – Circuit vertices in meters, in the direction of current flow. Close
+a loop by repeating its first vertex, as
+<a class="reference internal" href="#physicskit.fields.magnetostatics.circular_loop_path" title="physicskit.fields.magnetostatics.circular_loop_path"><code class="xref py py-func docutils literal notranslate"><span class="pre">circular_loop_path()</span></code></a> does.</p></li>
+<li><p><strong>mu</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permeability of the medium.</p></li>
+<li><p><strong>n_quad</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Gauss-Legendre points per segment.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float</em> – Mutual inductance in henries.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Two coaxial loops far apart couple like two magnetic dipoles,
+<span class="math notranslate nohighlight">\(M = \mu_0\pi a^2 b^2/(2d^3)\)</span>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">physicskit.fields.magnetostatics</span><span class="w"> </span><span class="kn">import</span> <span class="n">circular_loop_path</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">mutual_inductance</span><span class="p">(</span><span class="n">circular_loop_path</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span> <span class="n">circular_loop_path</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">M</span> <span class="o">/</span> <span class="p">(</span><span class="n">MU0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">0.01</span><span class="o">**</span><span class="mi">4</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">1.0</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2383,6 +2740,33 @@ already at that cell are not clobbered).</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">source</span><span class="p">(</span><span class="n">Ez</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">Ez</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">]),</span> <span class="mi">6</span><span class="p">)</span>
 <span class="go">2.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.peak_emission_angle">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">peak_emission_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/radiation.html#peak_emission_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.peak_emission_angle" title="Link to this definition">#</a></dt>
+<dd><p>Angle of the lobes of <a class="reference internal" href="#physicskit.fields.linear_acceleration_pattern" title="physicskit.fields.linear_acceleration_pattern"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_acceleration_pattern()</span></code></a>.</p>
+<div class="math notranslate nohighlight">
+\[\theta_{\max} = \arccos\frac{\sqrt{1 + 15\beta^2} - 1}{3\beta}\]</div>
+<p>(Griffiths Problem 11.15), which is <span class="math notranslate nohighlight">\(\pi/2\)</span> at rest and tends to
+<span class="math notranslate nohighlight">\(1/(2\gamma)\)</span> as <span class="math notranslate nohighlight">\(\beta \to 1\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>beta</strong> (<em>array_like</em>) – Speed <span class="math notranslate nohighlight">\(v/c\)</span> in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1)</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em> – Angle from the velocity, in radians.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gamma</span> <span class="o">=</span> <span class="mf">1e3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">peak_emission_angle</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">gamma</span><span class="o">**-</span><span class="mi">2</span><span class="p">))),</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">0.5</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2639,6 +3023,74 @@ correct in the corners, where both the <code class="docutils literal notranslate
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Hy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">5.0</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">poynting_vector_tmz</span><span class="p">(</span><span class="n">Ez</span><span class="p">,</span> <span class="n">Hx</span><span class="p">,</span> <span class="n">Hy</span><span class="p">)</span>
 <span class="go">(array([[-10.]]), array([[6.]]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.retarded_time">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">retarded_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trajectory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">299792458.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/radiation.html#retarded_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.retarded_time" title="Link to this definition">#</a></dt>
+<dd><p>Retarded time at which a point charge’s light cone reaches each observer.</p>
+<p>Solves <span class="math notranslate nohighlight">\(c(t - t_r) = |\mathbf r - \mathbf w(t_r)|\)</span> by Brent’s
+method, after stepping back from <span class="math notranslate nohighlight">\(t_r = t\)</span> until the root is
+bracketed. For a trajectory slower than light the root is unique
+(Griffiths §10.3.1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trajectory</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>], <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>]</span>) – <code class="docutils literal notranslate"><span class="pre">trajectory(t_r)</span> <span class="pre">-&gt;</span> <span class="pre">(position,</span> <span class="pre">velocity,</span> <span class="pre">acceleration)</span></code>, each of
+shape (3,), in SI units (or units with the given <code class="docutils literal notranslate"><span class="pre">c</span></code>).</p></li>
+<li><p><strong>observer</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>...</em><em>, </em><em>3</em><em>)</em>) – Field points.</p></li>
+<li><p><strong>t</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Observation time.</p></li>
+<li><p><strong>c</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Speed of light.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray, shape (…)</em> – Retarded times.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A charge at rest at the origin, seen from 3 light-units away:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rest</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">tr</span><span class="p">:</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">retarded_time</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">]],</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[2.0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.rl_transient">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">rl_transient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/induction.html#rl_transient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.rl_transient" title="Link to this definition">#</a></dt>
+<dd><p>Current in a series RL circuit after a constant voltage is switched on at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p>
+<p>Solves <span class="math notranslate nohighlight">\(L\,di/dt + R i = V\)</span> with <span class="math notranslate nohighlight">\(i(0) = i_0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[i(t) = \frac VR + \left(i_0 - \frac VR\right) e^{-t/\tau},
+\qquad \tau = L/R\]</div>
+<p>(Griffiths Example 7.11). The back emf <span class="math notranslate nohighlight">\(-L\,di/dt\)</span> of
+self-induction is what keeps the current from jumping.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>V</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Source voltage in volts (0 for a free decay).</p></li>
+<li><p><strong>R</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Resistance in ohms.</p></li>
+<li><p><strong>L</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Inductance in henries.</p></li>
+<li><p><strong>t</strong> (<em>array_like</em>) – Times in seconds, <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>.</p></li>
+<li><p><strong>i0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Current at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code>, in amperes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em> – Current in amperes.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">rl_transient</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span> <span class="mi">6</span><span class="p">)</span>  <span class="c1"># 1 - 1/e</span>
+<span class="go">0.632121</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2901,6 +3353,63 @@ midplane.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.fields.solve_poisson_dielectric">
+<span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">solve_poisson_dielectric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rho</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/matter.html#solve_poisson_dielectric"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.solve_poisson_dielectric" title="Link to this definition">#</a></dt>
+<dd><p>Solve <span class="math notranslate nohighlight">\(\nabla\cdot(\varepsilon_r\nabla\phi) = -\rho_f/\varepsilon_0\)</span> by SOR on a 2D or 3D grid.</p>
+<p>Discretizes the flux form of Gauss’s law for <span class="math notranslate nohighlight">\(\mathbf D\)</span>
+(Griffiths eq. 4.23 with <span class="math notranslate nohighlight">\(\mathbf D = \varepsilon\mathbf E\)</span>,
+eq. 4.32),</p>
+<div class="math notranslate nohighlight">
+\[\sum_{\text{faces}} \frac{\varepsilon_f}{h^2}\,
+(\phi_{\text{nb}} - \phi_{ij}) = -\frac{\rho_{ij}}{\varepsilon_0},\]</div>
+<p>with each face permittivity the harmonic mean
+<span class="math notranslate nohighlight">\(2\varepsilon_a\varepsilon_b/(\varepsilon_a + \varepsilon_b)\)</span> of
+its two nodes, which keeps the normal component of <span class="math notranslate nohighlight">\(\mathbf D\)</span>
+continuous across a dielectric interface (the series-resistor rule;
+Patankar, <em>Numerical Heat Transfer and Fluid Flow</em>, 1980, §4.2-3). For
+<span class="math notranslate nohighlight">\(\varepsilon_r \equiv 1\)</span> it reduces to
+<a class="reference internal" href="#physicskit.fields.electrostatics.solve_poisson" title="physicskit.fields.electrostatics.solve_poisson"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve_poisson()</span></code></a>, whose boundary
+conventions it shares: the box faces and every <code class="docutils literal notranslate"><span class="pre">fixed</span></code> cell are
+Dirichlet cells held at <code class="docutils literal notranslate"><span class="pre">phi0</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rho</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.Box2DEigenstate.nx" title="physicskit.quantum.Box2DEigenstate.nx"><em>nx</em></a><em>, </em><a class="reference internal" href="quantum.html#physicskit.quantum.Box2DEigenstate.ny" title="physicskit.quantum.Box2DEigenstate.ny"><em>ny</em></a><em>) or </em><em>(</em><a class="reference internal" href="quantum.html#physicskit.quantum.Box2DEigenstate.nx" title="physicskit.quantum.Box2DEigenstate.nx"><em>nx</em></a><em>, </em><a class="reference internal" href="quantum.html#physicskit.quantum.Box2DEigenstate.ny" title="physicskit.quantum.Box2DEigenstate.ny"><em>ny</em></a><em>, </em><em>nz</em><em>)</em>) – Free charge density in C/m^3.</p></li>
+<li><p><strong>eps_r</strong> (array_like, same shape as <code class="docutils literal notranslate"><span class="pre">rho</span></code>) – Relative permittivity at each node, positive.</p></li>
+<li><p><strong>spacing</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Grid spacing in meters, one value or one per axis.</p></li>
+<li><p><strong>phi0</strong> (<em>array_like</em><em>, </em><em>optional</em>) – Initial guess and Dirichlet values. Defaults to zero.</p></li>
+<li><p><strong>fixed</strong> (<em>array_like</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Interior cells to hold at <code class="docutils literal notranslate"><span class="pre">phi0</span></code> (conductors).</p></li>
+<li><p><strong>omega</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Over-relaxation factor in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">2)</span></code>; defaults to
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">sin(pi</span> <span class="pre">/</span> <span class="pre">max(shape)))</span></code>.</p></li>
+<li><p><strong>tol</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Stop once the largest single-sweep update is below <code class="docutils literal notranslate"><span class="pre">tol</span></code> times the
+largest <code class="docutils literal notranslate"><span class="pre">|phi|</span></code>.</p></li>
+<li><p><strong>max_iter</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Maximum number of sweeps.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#physicskit.fields.electrostatics.PoissonSolution" title="physicskit.fields.electrostatics.PoissonSolution"><code class="xref py py-class docutils literal notranslate"><span class="pre">PoissonSolution</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>PoissonSolution</em> – <code class="docutils literal notranslate"><span class="pre">(phi,</span> <span class="pre">n_iter,</span> <span class="pre">converged)</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A capacitor at 1 V with its gap half filled by an <span class="math notranslate nohighlight">\(\varepsilon_r = 3\)</span>
+slab: <span class="math notranslate nohighlight">\(\mathbf D\)</span> is continuous, so the field in the slab is a
+third of the field in the vacuum half, and the slab takes a quarter of
+the voltage.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="mi">41</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">5</span><span class="p">));</span> <span class="n">eps</span><span class="p">[:</span><span class="mi">20</span><span class="p">]</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phi0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">5</span><span class="p">));</span> <span class="n">phi0</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phi0</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">phi0</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">19.5</span><span class="p">,</span> <span class="mi">40</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sol</span> <span class="o">=</span> <span class="n">solve_poisson_dielectric</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">5</span><span class="p">)),</span> <span class="n">eps</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">,</span> <span class="n">phi0</span><span class="o">=</span><span class="n">phi0</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">phi</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">phi</span><span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(0.87, 0.37)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.fields.solve_poisson_fft">
 <span class="sig-prename descclassname"><span class="pre">physicskit.fields.</span></span><span class="sig-name descname"><span class="pre">solve_poisson_fft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rho</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'periodic'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.8541878188e-12</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/fields/electrostatics.html#solve_poisson_fft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.fields.solve_poisson_fft" title="Link to this definition">#</a></dt>
 <dd><p>Solve Poisson’s equation directly with a fast Fourier or sine transform.</p>
@@ -3111,8 +3620,8 @@ q_i \frac{\mathbf r - \mathbf r_i}{|\mathbf r - \mathbf r_i|^3}\]</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
-<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters.</p></li>
+<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
+<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters.</p></li>
 <li><p><strong>points</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>...</em><em>, </em><em>d</em><em>)</em>) – Observation points.</p></li>
 <li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity of the surrounding medium.</p></li>
 </ul>
@@ -3143,8 +3652,8 @@ q_i \frac{\mathbf r - \mathbf r_i}{|\mathbf r - \mathbf r_i|^3}\]</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
-<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters, <code class="docutils literal notranslate"><span class="pre">d</span></code> = 2 or 3 (2D positions are points
+<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges in coulombs.</p></li>
+<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>d</em><em>)</em>) – Charge positions in meters, <code class="docutils literal notranslate"><span class="pre">d</span></code> = 2 or 3 (2D positions are points
 in the plane <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span></code> of ordinary 3D space).</p></li>
 <li><p><strong>points</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>...</em><em>, </em><em>d</em><em>)</em>) – Observation points.</p></li>
 <li><p><strong>eps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Permittivity of the surrounding medium.</p></li>
@@ -3389,8 +3898,8 @@ centers as <code class="docutils literal notranslate"><span class="pre">position
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges, in coulombs.</p></li>
-<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>3</em><em>) or </em><em>(</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>, </em><em>2</em><em>)</em>) – Positions in meters.</p></li>
+<li><p><strong>charges</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Point charges, in coulombs.</p></li>
+<li><p><strong>positions</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>3</em><em>) or </em><em>(</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>, </em><em>2</em><em>)</em>) – Positions in meters.</p></li>
 <li><p><strong>origin</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>3</em><em>,</em><em>)</em><em>, </em><em>default=</em><em>(</em><em>0</em><em>, </em><em>0</em><em>, </em><em>0</em><em>)</em>) – Expansion center.</p></li>
 </ul>
 </dd>
@@ -5601,9 +6110,11 @@ positions, so the confined-energy “tube” visibly stretches between them.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.animate_field_2d"><code class="docutils literal notranslate"><span class="pre">animate_field_2d()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.animate_flux_tube"><code class="docutils literal notranslate"><span class="pre">animate_flux_tube()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.biot_savart_field"><code class="docutils literal notranslate"><span class="pre">biot_savart_field()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.bound_charge_density"><code class="docutils literal notranslate"><span class="pre">bound_charge_density()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.casimir_energy_1d"><code class="docutils literal notranslate"><span class="pre">casimir_energy_1d()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.casimir_mode_frequencies"><code class="docutils literal notranslate"><span class="pre">casimir_mode_frequencies()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.circular_loop_path"><code class="docutils literal notranslate"><span class="pre">circular_loop_path()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.coaxial_loops_mutual_inductance"><code class="docutils literal notranslate"><span class="pre">coaxial_loops_mutual_inductance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.coulomb_field"><code class="docutils literal notranslate"><span class="pre">coulomb_field()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.coulomb_potential"><code class="docutils literal notranslate"><span class="pre">coulomb_potential()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.count_vortices"><code class="docutils literal notranslate"><span class="pre">count_vortices()</span></code></a></li>
@@ -5631,15 +6142,23 @@ positions, so the confined-energy “tube” visibly stretches between them.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.kdv_evolve_frames"><code class="docutils literal notranslate"><span class="pre">kdv_evolve_frames()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.kdv_soliton"><code class="docutils literal notranslate"><span class="pre">kdv_soliton()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.kdv_step"><code class="docutils literal notranslate"><span class="pre">kdv_step()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.larmor_power"><code class="docutils literal notranslate"><span class="pre">larmor_power()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.lienard_power"><code class="docutils literal notranslate"><span class="pre">lienard_power()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.lienard_wiechert_fields"><code class="docutils literal notranslate"><span class="pre">lienard_wiechert_fields()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.linear_acceleration_pattern"><code class="docutils literal notranslate"><span class="pre">linear_acceleration_pattern()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.loop_axial_field"><code class="docutils literal notranslate"><span class="pre">loop_axial_field()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.magnetic_dipole_field"><code class="docutils literal notranslate"><span class="pre">magnetic_dipole_field()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.magnetized_body_field"><code class="docutils literal notranslate"><span class="pre">magnetized_body_field()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.motional_emf"><code class="docutils literal notranslate"><span class="pre">motional_emf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.multipole_moments"><code class="docutils literal notranslate"><span class="pre">multipole_moments()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.multipole_potential"><code class="docutils literal notranslate"><span class="pre">multipole_potential()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.mutual_inductance"><code class="docutils literal notranslate"><span class="pre">mutual_inductance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.nls_bright_soliton"><code class="docutils literal notranslate"><span class="pre">nls_bright_soliton()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.nls_dark_soliton"><code class="docutils literal notranslate"><span class="pre">nls_dark_soliton()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.nls_evolve"><code class="docutils literal notranslate"><span class="pre">nls_evolve()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.nls_evolve_frames"><code class="docutils literal notranslate"><span class="pre">nls_evolve_frames()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.oscillating_dipole_source"><code class="docutils literal notranslate"><span class="pre">oscillating_dipole_source()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.peak_emission_angle"><code class="docutils literal notranslate"><span class="pre">peak_emission_angle()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.plot_bec_density"><code class="docutils literal notranslate"><span class="pre">plot_bec_density()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.plot_bec_phase"><code class="docutils literal notranslate"><span class="pre">plot_bec_phase()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.plot_field_1d"><code class="docutils literal notranslate"><span class="pre">plot_field_1d()</span></code></a></li>
@@ -5647,12 +6166,15 @@ positions, so the confined-energy “tube” visibly stretches between them.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.pml_conductivity_profile"><code class="docutils literal notranslate"><span class="pre">pml_conductivity_profile()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.pml_conductivity_profile_2d"><code class="docutils literal notranslate"><span class="pre">pml_conductivity_profile_2d()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.poynting_vector_tmz"><code class="docutils literal notranslate"><span class="pre">poynting_vector_tmz()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.retarded_time"><code class="docutils literal notranslate"><span class="pre">retarded_time()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.rl_transient"><code class="docutils literal notranslate"><span class="pre">rl_transient()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.sine_gordon_evolve"><code class="docutils literal notranslate"><span class="pre">sine_gordon_evolve()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.sine_gordon_evolve_frames"><code class="docutils literal notranslate"><span class="pre">sine_gordon_evolve_frames()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.sine_gordon_kink"><code class="docutils literal notranslate"><span class="pre">sine_gordon_kink()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.solenoid_axial_field"><code class="docutils literal notranslate"><span class="pre">solenoid_axial_field()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.solenoid_path"><code class="docutils literal notranslate"><span class="pre">solenoid_path()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.solve_poisson"><code class="docutils literal notranslate"><span class="pre">solve_poisson()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.solve_poisson_dielectric"><code class="docutils literal notranslate"><span class="pre">solve_poisson_dielectric()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.solve_poisson_fft"><code class="docutils literal notranslate"><span class="pre">solve_poisson_fft()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.tmz_cavity_mode"><code class="docutils literal notranslate"><span class="pre">tmz_cavity_mode()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.fields.electrostatics.MultipoleMoments"><code class="docutils literal notranslate"><span class="pre">MultipoleMoments</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">

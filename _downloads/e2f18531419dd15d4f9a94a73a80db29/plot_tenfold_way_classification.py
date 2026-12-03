@@ -56,10 +56,16 @@ chern = [compute_chern_number(lambda k1, k2, M=M: haldane_model(k1, k2, t=1.0, t
 # time-reversed spin copies; the extra symmetry collapses the integer
 # Chern number of each spin sector down to a two-valued (trivial/
 # topological) invariant -- any nonzero intrinsic spin-orbit coupling
-# ``lambda_so`` already opens the topological gap.
+# ``lambda_so`` already opens the topological gap. The trivial case adds a
+# sublattice mass ``lambda_v``, since with ``lambda_so = lambda_v = 0`` the
+# model is gapless graphene and the Z2 index is ill-defined.
 
 lambda_so_values = [0.0, 0.06]
-z2 = [z2_invariant(lambda k1, k2, lam=lam: kane_mele_hamiltonian(k1, k2, lambda_so=lam), grid_size=20) for lam in lambda_so_values]
+lambda_v_values = [0.3, 0.0]
+z2 = [
+    z2_invariant(lambda k1, k2, lam=lam, lv=lv: kane_mele_hamiltonian(k1, k2, lambda_so=lam, lambda_v=lv), grid_size=20)
+    for lam, lv in zip(lambda_so_values, lambda_v_values)
+]
 
 # %%
 # Class D: particle-hole symmetry alone -- a Z2 Majorana number
@@ -90,9 +96,9 @@ axes[0].set_xlabel("M")
 axes[0].set_ylabel("Chern number")
 axes[0].set_title("Class A (Haldane): Z-valued")
 
-axes[1].bar([str(lam) for lam in lambda_so_values], z2, color="firebrick")
+axes[1].bar([f"{lam}, {lv}" for lam, lv in zip(lambda_so_values, lambda_v_values)], z2, color="firebrick")
 axes[1].set_ylim(-0.2, 1.2)
-axes[1].set_xlabel(r"$\lambda_{so}$")
+axes[1].set_xlabel(r"$\lambda_{so},\ \lambda_v$")
 axes[1].set_ylabel(r"$\mathbb{Z}_2$ invariant")
 axes[1].set_title("Class AII (Kane-Mele): Z2-valued")
 

@@ -27,6 +27,15 @@ physicskit.condensed
 .. automodule:: physicskit.condensed.models
    :members:
 
+.. automodule:: physicskit.condensed.semiconductors
+   :members:
+
+.. automodule:: physicskit.condensed.magnetism
+   :members:
+
+.. automodule:: physicskit.condensed.josephson
+   :members:
+
 .. automodule:: physicskit.condensed.topological_insulator_3d
    :members:
 

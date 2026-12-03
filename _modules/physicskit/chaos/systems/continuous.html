@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=67316f54" />
   
   <!-- So that users can add custom icons -->
@@ -47,7 +47,7 @@
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/physicskit/chaos/systems/continuous';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
@@ -1946,7 +1946,7 @@
 
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_driven_pendulum_rhs</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Driven-pendulum vector field ``dx/dt = f(x, t; damping, g_over_l, A, omega_d)``.</span>
+<span class="w">    </span><span class="sd">"""Driven-pendulum vector field ``dx/dt = f(x, t; damping, g_over_l, A, omega_d, torque)``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1954,8 +1954,9 @@
 <span class="sd">        State vector ``(theta, omega)``.</span>
 <span class="sd">    t : float</span>
 <span class="sd">        Current time (the forcing term depends on `t`).</span>
-<span class="sd">    params : ndarray of float, shape (4,)</span>
-<span class="sd">        Parameters ``(damping, g_over_l, A, omega_d)``.</span>
+<span class="sd">    params : ndarray of float, shape (4,) or (5,)</span>
+<span class="sd">        Parameters ``(damping, g_over_l, A, omega_d[, torque])``; a missing</span>
+<span class="sd">        ``torque`` is zero.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1963,17 +1964,18 @@
 <span class="sd">        Time derivative ``(dtheta/dt, domega/dt)``.</span>
 <span class="sd">    """</span>
     <span class="n">damping</span><span class="p">,</span> <span class="n">g_over_l</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">omega_d</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">params</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">params</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">params</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">torque</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">4</span> <span class="k">else</span> <span class="mf">0.0</span>
     <span class="n">theta</span><span class="p">,</span> <span class="n">omega</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">omega</span>
-    <span class="n">out</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">damping</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">-</span> <span class="n">g_over_l</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">+</span> <span class="n">A</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">omega_d</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">damping</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">-</span> <span class="n">g_over_l</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">+</span> <span class="n">A</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">omega_d</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="o">+</span> <span class="n">torque</span>
     <span class="k">return</span> <span class="n">out</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">DrivenPendulum</span><span class="p">(</span><span class="n">DynamicalSystem</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The damped, sinusoidally forced pendulum.</span>
 
-<span class="sd">    Governed by ``theta'' + damping*theta' + (g/l)*sin(theta) = A*cos(omega_d*t)``</span>
+<span class="sd">    Governed by ``theta'' + damping*theta' + (g/l)*sin(theta) = A*cos(omega_d*t) + torque``</span>
 <span class="sd">    -- the classic mechanical system for the period-doubling route to chaos</span>
 <span class="sd">    (Baker &amp; Gollub, *Chaotic Dynamics: An Introduction*): for fixed</span>
 <span class="sd">    damping and forcing frequency, sweeping the forcing amplitude `A`</span>
@@ -1996,31 +1998,36 @@
 <span class="sd">        below, is deep in the chaotic regime.</span>
 <span class="sd">    omega_d : float, default 2.0/3.0</span>
 <span class="sd">        Forcing angular frequency.</span>
+<span class="sd">    torque : float, default 0.0</span>
+<span class="sd">        Constant applied torque. With it the same equation is the</span>
+<span class="sd">        resistively and capacitively shunted Josephson junction</span>
+<span class="sd">        (:func:`physicskit.condensed.josephson.rcsj_trajectory`).</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
-<span class="sd">    damping, g_over_l, A, omega_d : float</span>
+<span class="sd">    damping, g_over_l, A, omega_d, torque : float</span>
 <span class="sd">        System parameters.</span>
 <span class="sd">    """</span>
 
     <span class="c1">#: State dimension, always 2. State is ``(theta, omega)``.</span>
     <span class="n">dim</span> <span class="o">=</span> <span class="mi">2</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">g_over_l</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">omega_d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">g_over_l</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">omega_d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">torque</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">damping</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">damping</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">g_over_l</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">g_over_l</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">omega_d</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">omega_d</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">torque</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">torque</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Parameter vector ``(damping, g_over_l, A, omega_d)``.</span>
+<span class="w">        </span><span class="sd">"""Parameter vector ``(damping, g_over_l, A, omega_d, torque)``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        ndarray of float, shape (4,)</span>
+<span class="sd">        ndarray of float, shape (5,)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g_over_l</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">omega_d</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g_over_l</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">omega_d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">torque</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">rhs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Evaluate the driven-pendulum vector field.</span>

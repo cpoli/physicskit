@@ -90,7 +90,7 @@ topological regime, 0 once the sublattice mass term dominates.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-60
+.. GENERATED FROM PYTHON SOURCE LINES 53-62
 
 Class AII: time-reversal with T^2 = -1 -- a Z2 invariant
 -----------------------------------------------------------------
@@ -98,15 +98,21 @@ Kane-Mele's model is exactly Haldane's model doubled into two
 time-reversed spin copies; the extra symmetry collapses the integer
 Chern number of each spin sector down to a two-valued (trivial/
 topological) invariant -- any nonzero intrinsic spin-orbit coupling
-``lambda_so`` already opens the topological gap.
+``lambda_so`` already opens the topological gap. The trivial case adds a
+sublattice mass ``lambda_v``, since with ``lambda_so = lambda_v = 0`` the
+model is gapless graphene and the Z2 index is ill-defined.
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-64
+.. GENERATED FROM PYTHON SOURCE LINES 62-70
 
 .. code-block:: Python
 
 
     lambda_so_values = [0.0, 0.06]
-    z2 = [z2_invariant(lambda k1, k2, lam=lam: kane_mele_hamiltonian(k1, k2, lambda_so=lam), grid_size=20) for lam in lambda_so_values]
+    lambda_v_values = [0.3, 0.0]
+    z2 = [
+        z2_invariant(lambda k1, k2, lam=lam, lv=lv: kane_mele_hamiltonian(k1, k2, lambda_so=lam, lambda_v=lv), grid_size=20)
+        for lam, lv in zip(lambda_so_values, lambda_v_values)
+    ]
 
 
 
@@ -115,7 +121,7 @@ topological) invariant -- any nonzero intrinsic spin-orbit coupling
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-73
+.. GENERATED FROM PYTHON SOURCE LINES 71-79
 
 Class D: particle-hole symmetry alone -- a Z2 Majorana number
 ---------------------------------------------------------------------
@@ -126,7 +132,7 @@ into the BdG doubling itself); with no other symmetry protecting it, the
 diagnosed here by whether an end-localized state pins to exactly zero
 energy.
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-77
+.. GENERATED FROM PYTHON SOURCE LINES 79-83
 
 .. code-block:: Python
 
@@ -141,12 +147,12 @@ energy.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-80
+.. GENERATED FROM PYTHON SOURCE LINES 84-86
 
 Three rows of one table
 -----------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-109
+.. GENERATED FROM PYTHON SOURCE LINES 86-115
 
 .. code-block:: Python
 
@@ -163,9 +169,9 @@ Three rows of one table
     axes[0].set_ylabel("Chern number")
     axes[0].set_title("Class A (Haldane): Z-valued")
 
-    axes[1].bar([str(lam) for lam in lambda_so_values], z2, color="firebrick")
+    axes[1].bar([f"{lam}, {lv}" for lam, lv in zip(lambda_so_values, lambda_v_values)], z2, color="firebrick")
     axes[1].set_ylim(-0.2, 1.2)
-    axes[1].set_xlabel(r"$\lambda_{so}$")
+    axes[1].set_xlabel(r"$\lambda_{so},\ \lambda_v$")
     axes[1].set_ylabel(r"$\mathbb{Z}_2$ invariant")
     axes[1].set_title("Class AII (Kane-Mele): Z2-valued")
 
@@ -200,7 +206,7 @@ Three rows of one table
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-117
+.. GENERATED FROM PYTHON SOURCE LINES 116-123
 
 The Kitaev chain's end-mode energy dips to numerical zero throughout
 :math:`|\mu| < 2t` (the topological region) and grows outside it, exactly
@@ -210,7 +216,7 @@ unbounded integer, the other two producing only a two-valued flag,
 precisely as the tenfold way's classification predicts for their
 respective symmetry classes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-120
+.. GENERATED FROM PYTHON SOURCE LINES 123-126
 
 .. code-block:: Python
 
@@ -224,14 +230,14 @@ respective symmetry classes.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 121-125
+.. GENERATED FROM PYTHON SOURCE LINES 127-131
 
 Check
 -----
 Class A: |C| = 1 for |M| < 3 sqrt(3) t2, 0 beyond. Class AII: Z2 = 0, 1.
 Class D: an exact zero mode for |mu| < 2t, a gap for |mu| > 2t.
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-132
+.. GENERATED FROM PYTHON SOURCE LINES 131-138
 
 .. code-block:: Python
 
@@ -252,7 +258,7 @@ Class D: an exact zero mode for |mu| < 2t, a gap for |mu| > 2t.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.004 seconds)
+   **Total running time of the script:** (0 minutes 1.237 seconds)
 
 
 .. _sphx_glr_download_api_gallery_condensed_topology_plot_tenfold_way_classification.py:

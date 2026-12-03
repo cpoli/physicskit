@@ -57,6 +57,75 @@ Physics* (1976), Ch. 1.
 
 .. minigallery:: ../../examples/condensed/transport/plot_drude_model.py
 
+1905 -- Langevin and Curie: Diamagnetism and Paramagnetism
+----------------------------------------------------------
+
+Pierre Curie's 1895 measurements showed that the susceptibility of
+paramagnetic salts falls as :math:`1/T`, while that of diamagnets is
+small, negative and temperature-independent. Paul Langevin explained both.
+Permanent atomic moments :math:`\mu` aligning against thermal agitation give
+
+.. math::
+
+   M = n\mu\,L\!\left(\frac{\mu B}{k_BT}\right), \quad L(x) = \coth x - \frac{1}{x}
+   \;\Rightarrow\; \chi = \frac{\mu_0 n\mu^2}{3k_BT} = \frac{C}{T},
+
+and Larmor precession of the electrons of closed shells induces a moment
+opposing the field, :math:`\chi = -\mu_0 nZe^2\langle r^2\rangle/6m`.
+Quantized moments (Brillouin, 1927) replace :math:`L` by the Brillouin
+function :math:`B_J`; in a metal, Pauli's (1927) spin paramagnetism
+:math:`\chi_P = 3\mu_0 n\mu_B^2/2E_F` is temperature-independent and
+Landau's (1930) orbital diamagnetism is :math:`-\chi_P/3`.
+
+*Implementation:* :func:`physicskit.condensed.magnetism.langevin_function`,
+:func:`~physicskit.condensed.magnetism.brillouin_function`,
+:func:`~physicskit.condensed.magnetism.paramagnetic_magnetization`,
+:func:`~physicskit.condensed.magnetism.curie_susceptibility`,
+:func:`~physicskit.condensed.magnetism.langevin_diamagnetic_susceptibility`,
+and :func:`~physicskit.condensed.magnetism.pauli_susceptibility`; Landau's
+diamagnetism is under the 1930 entry.
+
+*References:* P. Curie, Ann. Chim. Phys. 5, 289-405 (1895); P. Langevin,
+"Magnetisme et theorie des electrons," Ann. Chim. Phys. 5, 70-127 (1905);
+L. Brillouin, J. Phys. Radium 8, 74-84 (1927); W. Pauli, Z. Phys. 41,
+81-102 (1927).
+
+.. minigallery:: ../../examples/condensed/magnetism/plot_langevin_curie_paramagnetism.py
+
+1907 -- Weiss's Molecular Field and Ferromagnetism
+--------------------------------------------------
+
+Pierre Weiss explained why iron magnetizes spontaneously by supposing that
+each moment feels, besides the applied field, an internal "molecular
+field" proportional to the magnetization itself. Self-consistency then
+requires
+
+.. math::
+
+   \sigma = B_S\!\left(\frac{3S}{S+1}\,\frac{T_c}{T}\,\sigma\right), \qquad
+   k_BT_c = \frac{2zJS(S+1)}{3},
+
+which has a nonzero solution only below the Curie temperature
+:math:`T_c`, where :math:`\sigma` rises as :math:`\sqrt{1 - T/T_c}`; above
+it the susceptibility follows the Curie-Weiss law
+:math:`C/(T - T_c)`. Heisenberg (1928) identified the molecular field
+with quantum-mechanical exchange :math:`-2J\,\mathbf S_i\cdot\mathbf S_j`
+between :math:`z` neighbours. The same mean field, applied to classical
+Ising spins and to Landau's free-energy expansion, is in
+:class:`physicskit.statphys.chapters.ising_lattice.Ising2D` and
+:func:`physicskit.statphys.utils.landau_theory.landau_equilibrium_magnetization`.
+
+*Implementation:* :func:`physicskit.condensed.magnetism.curie_temperature`
+and :func:`~physicskit.condensed.magnetism.weiss_magnetization` solve the
+mean-field equation for any spin and coordination number, with an
+optional applied field.
+
+*References:* P. Weiss, "L'hypothese du champ moleculaire et la propriete
+ferromagnetique," J. Phys. Theor. Appl. 6, 661-690 (1907); W. Heisenberg,
+Z. Phys. 49, 619-636 (1928).
+
+.. minigallery:: ../../examples/condensed/magnetism/plot_weiss_molecular_field.py
+
 1912 -- Born and von Karman: Lattice Dynamics and Phonons
 ---------------------------------------------------------
 
@@ -226,7 +295,9 @@ variable of the quantum Hall effect below.
 *Implementation:* :func:`physicskit.condensed.landau_levels.landau_level_energies`,
 :func:`~physicskit.condensed.landau_levels.landau_degeneracy`, and
 :func:`~physicskit.condensed.landau_levels.filling_factor` implement this
-continuum solution directly; the Peierls substitution in
+continuum solution directly, and
+:func:`physicskit.condensed.magnetism.landau_susceptibility` gives the
+resulting diamagnetic susceptibility :math:`-\chi_P/3` of a free electron gas; the Peierls substitution in
 :func:`physicskit.condensed.tight_binding.apply_peierls_phase` is the
 lattice (tight-binding) route to the same physics -- turning a uniform
 flux into Hofstadter-like, near-degenerate bands on a finite lattice, and
@@ -238,6 +309,104 @@ butterfly itself.
 
 .. minigallery:: ../../examples/condensed/landau_levels/plot_landau_levels.py
 .. minigallery:: ../../examples/condensed/tight_binding/plot_peierls_landau_levels.py
+
+1930 -- Bloch's Spin Waves and the T^(3/2) Law
+----------------------------------------------
+
+Felix Bloch showed that the low-lying excitations of a Heisenberg
+ferromagnet are not single reversed spins but spin waves, a reversal
+shared coherently across the lattice. On a chain they disperse as
+
+.. math::
+
+   \hbar\omega(k) = 4JS(1 - \cos ka) \;\approx\; 2JSa^2k^2,
+
+with the same quadratic form at small :math:`k` in three dimensions;
+as bosons (magnons), their thermal population lowers the
+magnetization by
+
+.. math::
+
+   \frac{\Delta M}{M(0)} = \frac{\zeta(3/2)}{8\pi^{3/2}}\,\frac{1}{SQ}\left(\frac{k_BT}{2JS}\right)^{3/2},
+
+Bloch's :math:`T^{3/2}` law, in place of Weiss's exponentially small
+deficit. The quadratic dispersion also rules out ferromagnetism in one and
+two dimensions, where the magnon sum diverges.
+
+*Implementation:* :func:`physicskit.condensed.magnetism.magnon_dispersion`
+and :func:`~physicskit.condensed.magnetism.bloch_magnetization_deficit`
+give the dispersion and the :math:`T^{3/2}` law for sc, bcc, and fcc
+lattices; :func:`~physicskit.condensed.magnetism.spin_wave_magnetization_deficit`
+sums Bose factors over the Brillouin zone directly.
+
+*References:* F. Bloch, "Zur Theorie des Ferromagnetismus," Z. Phys. 61,
+206-219 (1930); C. Kittel, *Introduction to Solid State Physics*, 8th ed.
+(2005), Ch. 12.
+
+.. minigallery:: ../../examples/condensed/magnetism/plot_bloch_spin_waves.py
+
+1931 -- The Kronig-Penney Model and Nearly Free Electrons
+---------------------------------------------------------
+
+Ralph Kronig and William Penney found a periodic potential in which
+Bloch's theorem can be solved exactly: a chain of square barriers, which
+in the limit of thin, high barriers becomes a comb of delta functions of
+strength :math:`\hbar^2P/ma`. Energies :math:`E = \hbar^2K^2/2m` are
+allowed only where
+
+.. math::
+
+   \cos ka = \cos Ka + P\,\frac{\sin Ka}{Ka}
+
+has a solution, i.e. where the right-hand side lies between -1 and 1. The
+spectrum breaks into bands separated by gaps opening at the zone
+boundaries :math:`k = n\pi/a`. For a weak potential the gaps are
+:math:`2|U_G|`, as the nearly-free-electron "central equation"
+predicts; for a strong one the bands shrink onto the
+levels of isolated wells, the tight-binding limit.
+
+*Implementation:* :func:`physicskit.condensed.models.kronig_penney_bands`
+and :func:`~physicskit.condensed.models.kronig_penney_band_edges` solve the
+delta-comb condition exactly; :func:`~physicskit.condensed.models.nearly_free_electron_bands`
+diagonalizes the central equation for any set of Fourier components
+:math:`U_G`.
+
+*References:* R. de L. Kronig and W. G. Penney, "Quantum mechanics of
+electrons in crystal lattices," Proc. R. Soc. A 130, 499-513 (1931);
+C. Kittel, *Introduction to Solid State Physics*, 8th ed. (2005), Ch. 7.
+
+.. minigallery:: ../../examples/condensed/periodic_potentials/plot_kronig_penney_bands.py
+
+1931 -- Wilson's Band Theory of Semiconductors
+----------------------------------------------
+
+Alan Wilson used Bloch's bands to explain the difference between metals,
+insulators, and semiconductors: a metal has a partly filled band, an
+insulator a full valence band separated by a gap from an empty conduction
+band, and a semiconductor is an insulator whose gap :math:`E_g` is small
+enough for thermal excitation. With effective densities of states
+:math:`N_{c,v} = 2(m^*_{e,h}k_BT/2\pi\hbar^2)^{3/2}`, the carrier densities obey
+the law of mass action
+
+.. math::
+
+   np = n_i^2 = N_cN_v\,e^{-E_g/k_BT},
+
+so that intrinsic conduction rises exponentially with temperature, and
+impurities ("donors" and "acceptors") that add electrons or holes shift
+the Fermi level without changing :math:`np`.
+
+*Implementation:* :func:`physicskit.condensed.semiconductors.effective_density_of_states`,
+:func:`~physicskit.condensed.semiconductors.intrinsic_carrier_density`,
+:func:`~physicskit.condensed.semiconductors.intrinsic_fermi_level`, and
+:func:`~physicskit.condensed.semiconductors.carrier_densities_doped` (charge
+neutrality with ionized donors and acceptors, solved for the Fermi level).
+
+*References:* A. H. Wilson, "The theory of electronic semi-conductors,"
+Proc. R. Soc. A 133, 458-491 (1931); S. M. Sze and K. K. Ng, *Physics of
+Semiconductor Devices*, 3rd ed. (2007), Ch. 1.
+
+.. minigallery:: ../../examples/condensed/semiconductors/plot_wilson_semiconductor_carriers.py
 
 1931 -- Bethe's Ansatz for the Heisenberg Chain
 -----------------------------------------------
@@ -283,6 +452,36 @@ Muller, "Introduction to the Bethe ansatz I," Computers in Physics 11,
 36-43 (1997).
 
 .. minigallery:: ../../examples/condensed/spin_chains/plot_bethe_ansatz_heisenberg_chain.py
+
+1949 -- Shockley's Theory of the p-n Junction
+---------------------------------------------
+
+William Shockley worked out the theory of the junction between p- and
+n-type regions, the device behind the transistor his group had just
+invented. Carriers diffuse across the junction until a depletion layer of
+ionized dopants builds up a built-in potential
+
+.. math::
+
+   V_{bi} = \frac{k_BT}{e}\ln\frac{N_AN_D}{n_i^2}, \qquad
+   W = \sqrt{\frac{2\varepsilon(V_{bi} - V)}{e}\left(\frac{1}{N_A} + \frac{1}{N_D}\right)},
+
+and minority carriers injected over the reduced barrier give the diode law
+:math:`I = I_s(e^{eV/k_BT} - 1)`: exponential forward conduction, a small
+saturated reverse current.
+
+*Implementation:* :func:`physicskit.condensed.semiconductors.pn_junction`
+returns a :class:`~physicskit.condensed.semiconductors.PNJunction` with
+the depletion-approximation fields and potentials;
+:func:`~physicskit.condensed.semiconductors.solve_pn_poisson` solves the
+nonlinear Poisson-Boltzmann equation without that approximation; and
+:func:`~physicskit.condensed.semiconductors.shockley_current` gives the
+ideal-diode law.
+
+*References:* W. Shockley, "The theory of p-n junctions in semiconductors
+and p-n junction transistors," Bell Syst. Tech. J. 28, 435-489 (1949).
+
+.. minigallery:: ../../examples/condensed/semiconductors/plot_shockley_pn_junction.py
 
 1950 -- Ginzburg-Landau Theory
 ------------------------------------
@@ -403,6 +602,45 @@ diagnose localization directly from its eigenstates.
 Lattices," Phys. Rev. 109, 1492-1505 (1958).
 
 .. minigallery:: ../../examples/condensed/anderson_localization/plot_anderson_localization.py
+
+1962 -- The Josephson Effect
+----------------------------
+
+Brian Josephson, then a graduate student, predicted that Cooper pairs can
+tunnel between two superconductors separated by a thin barrier, carrying
+a supercurrent set by the difference :math:`\varphi` of their phases with
+no voltage at all, while a voltage makes the phase wind:
+
+.. math::
+
+   I = I_c\sin\varphi, \qquad \frac{d\varphi}{dt} = \frac{2eV}{\hbar}.
+
+A dc voltage thus produces an alternating current at :math:`f = 2eV/h`
+(483.6 MHz per microvolt). Shapiro (1963) saw the inverse, steps at
+:math:`V_n = nhf/2e` in junctions irradiated at frequency :math:`f`, now
+the basis of the voltage standard. In the resistively and capacitively
+shunted junction (Stewart and McCumber, 1968) the phase obeys
+:math:`\beta_c\ddot\varphi + \dot\varphi + \sin\varphi = I/I_c`, a driven
+damped pendulum; two junctions in a loop (Jaklevic et al., 1964) give the
+SQUID, whose critical current oscillates with flux in units of
+:math:`\Phi_0 = h/2e`.
+
+*Implementation:* :data:`physicskit.condensed.josephson.FLUX_QUANTUM`,
+:func:`~physicskit.condensed.josephson.josephson_frequency`,
+:func:`~physicskit.condensed.josephson.rcsj_trajectory`,
+:func:`~physicskit.condensed.josephson.rcsj_iv_curve` (swept I-V curves
+with hysteresis and microwave drive), and
+:func:`~physicskit.condensed.josephson.squid_critical_current`.
+
+*References:* B. D. Josephson, "Possible new effects in superconductive
+tunnelling," Phys. Lett. 1, 251-253 (1962); S. Shapiro, Phys. Rev. Lett.
+11, 80-82 (1963); R. C. Jaklevic, J. Lambe, A. H. Silver, and J. E.
+Mercereau, Phys. Rev. Lett. 12, 159-160 (1964); W. C. Stewart, Appl.
+Phys. Lett. 12, 277-280 (1968); D. E. McCumber, J. Appl. Phys. 39,
+3113-3118 (1968).
+
+.. minigallery:: ../../examples/condensed/josephson/plot_josephson_rcsj.py
+.. minigallery:: ../../examples/condensed/josephson/plot_shapiro_steps.py
 
 1963 -- The Hubbard Model and Correlated Electrons
 --------------------------------------------------------

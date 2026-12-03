@@ -43,7 +43,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=67316f54" />
   
   <!-- So that users can add custom icons -->
@@ -56,7 +56,7 @@
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/particle';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -510,8 +510,12 @@ radioactive decay chains (the Bateman equations), and the muon’s
 three-body Michel-spectrum decay.</p></li>
 <li><p><a class="reference internal" href="#module-physicskit.particle.scattering" title="physicskit.particle.scattering"><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.particle.scattering</span></code></a> – Mandelstam kinematics and
 Rutherford scattering.</p></li>
-<li><p><a class="reference internal" href="#module-physicskit.particle.nuclear" title="physicskit.particle.nuclear"><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.particle.nuclear</span></code></a> – the semi-empirical mass formula
-and nuclear reaction Q-values.</p></li>
+<li><p><a class="reference internal" href="#module-physicskit.particle.nuclear" title="physicskit.particle.nuclear"><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.particle.nuclear</span></code></a> – the semi-empirical mass formula,
+nuclear reaction Q-values, the nuclear shell model, and alpha decay by
+Coulomb-barrier tunnelling (the Geiger-Nuttall law).</p></li>
+<li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.particle.quark_model</span></code> – the Eightfold Way’s SU(3)
+multiplets, the Gell-Mann-Okubo and decuplet mass relations, and
+baryon magnetic moments from constituent quarks.</p></li>
 <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.particle.collider</span></code> – toy branching cascades
 (particle showers, parton showers) and a schematic detector geometry.</p></li>
 <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.particle.confinement</span></code> – toy quark confinement and
@@ -587,6 +591,139 @@ noise (e.g. the sum of several on-shell four-vectors) returns
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">ndarray</span></code> of shape (3,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="physicskit.particle.Hadron">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">Hadron</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quarks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/quark_model.html#Hadron"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.Hadron" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.NamedTuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></a></p>
+<p>A member of a light-quark multiplet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>quarks</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>mass</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.Hadron.mass">
+<span class="sig-name descname"><span class="pre">mass</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#physicskit.particle.Hadron.mass" title="Link to this definition">#</a></dt>
+<dd><p>Measured mass in MeV (Particle Data Group).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.Hadron.quarks">
+<span class="sig-name descname"><span class="pre">quarks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#physicskit.particle.Hadron.quarks" title="Link to this definition">#</a></dt>
+<dd><p>Quark content; lower case for quarks, upper case for antiquarks
+(<code class="docutils literal notranslate"><span class="pre">&quot;uD&quot;</span></code> is <span class="math notranslate nohighlight">\(u\bar d\)</span>). A neutral state that is a superposition
+(<span class="math notranslate nohighlight">\(\pi^0\)</span>, <span class="math notranslate nohighlight">\(\eta\)</span>, <span class="math notranslate nohighlight">\(\eta'\)</span>) lists one representative term.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">ShellLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#ShellLevel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.ShellLevel" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.NamedTuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></a></p>
+<p>A single-particle level <span class="math notranslate nohighlight">\(n\ell_j\)</span> of the shell model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>l</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>energy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel.degeneracy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">degeneracy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#physicskit.particle.ShellLevel.degeneracy" title="Link to this definition">#</a></dt>
+<dd><p>Number of nucleons the level holds, <span class="math notranslate nohighlight">\(2j+1\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel.energy">
+<span class="sig-name descname"><span class="pre">energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#physicskit.particle.ShellLevel.energy" title="Link to this definition">#</a></dt>
+<dd><p>Single-particle energy, in MeV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel.j">
+<span class="sig-name descname"><span class="pre">j</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#physicskit.particle.ShellLevel.j" title="Link to this definition">#</a></dt>
+<dd><p>Total angular momentum, <span class="math notranslate nohighlight">\(\ell \pm 1/2\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel.l">
+<span class="sig-name descname"><span class="pre">l</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#physicskit.particle.ShellLevel.l" title="Link to this definition">#</a></dt>
+<dd><p>Orbital angular momentum.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#physicskit.particle.ShellLevel.label" title="Link to this definition">#</a></dt>
+<dd><p>Spectroscopic label, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;1d5/2&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel.n">
+<span class="sig-name descname"><span class="pre">n</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#physicskit.particle.ShellLevel.n" title="Link to this definition">#</a></dt>
+<dd><p>Radial quantum number, counting from 1 for each <span class="math notranslate nohighlight">\(\ell\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="physicskit.particle.ShellLevel.parity">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#physicskit.particle.ShellLevel.parity" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;+&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;-&quot;</span></code>, from <span class="math notranslate nohighlight">\((-1)^\ell\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -785,6 +922,40 @@ a final-state / leaf particle).</p></li>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">activity</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
 <span class="go">1.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.alpha_half_life">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">alpha_half_life</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#alpha_half_life"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.alpha_half_life" title="Link to this definition">#</a></dt>
+<dd><p>Alpha-decay half-life from the Gamow-Gurney-Condon tunnelling model.</p>
+<p><span class="math notranslate nohighlight">\(\lambda = f\,e^{-2G}\)</span>, with <span class="math notranslate nohighlight">\(G\)</span> from
+<a class="reference internal" href="#physicskit.particle.gamow_factor" title="physicskit.particle.gamow_factor"><code class="xref py py-func docutils literal notranslate"><span class="pre">gamow_factor()</span></code></a> for the daughter charge <span class="math notranslate nohighlight">\(Z-2\)</span>, the
+alpha-daughter reduced mass, and the touching-spheres radius
+<span class="math notranslate nohighlight">\(a = r_0[(A-4)^{1/3} + 4^{1/3}]\)</span>. The assault frequency
+<span class="math notranslate nohighlight">\(f = v/2a\)</span> uses the alpha’s speed inside a well of depth
+<span class="math notranslate nohighlight">\(V_0\)</span>, <span class="math notranslate nohighlight">\(\tfrac12 mv^2 = Q + V_0\)</span> (Krane section 8.4).
+The model reaches the measured half-lives to within one or two
+orders of magnitude over a range of more than twenty.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Z</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Proton and mass numbers of the parent.</p></li>
+<li><p><strong>A</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Proton and mass numbers of the parent.</p></li>
+<li><p><strong>Q</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array_like</em>) – Alpha-decay Q value, in MeV.</p></li>
+<li><p><strong>r0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Radius parameter, in fm.</p></li>
+<li><p><strong>V0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Depth of the nuclear well felt by the alpha, in MeV.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float or ndarray</em> – Half-life, in seconds.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">alpha_half_life</span><span class="p">(</span><span class="mi">92</span><span class="p">,</span> <span class="mi">238</span><span class="p">,</span> <span class="mf">4.2697</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mf">1e8</span> <span class="o">&lt;</span> <span class="n">t</span> <span class="o">/</span> <span class="mf">3.156e7</span> <span class="o">&lt;</span> <span class="mf">1e11</span>  <span class="c1"># uranium-238: measured 4.46e9 years</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1129,6 +1300,45 @@ frozen creation position.)</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.baryon_magnetic_moment">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">baryon_magnetic_moment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_u</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">336.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">336.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">509.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/quark_model.html#baryon_magnetic_moment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.baryon_magnetic_moment" title="Link to this definition">#</a></dt>
+<dd><p>Magnetic moment of a ground-state baryon from its constituent quarks.</p>
+<p>Each quark is a Dirac particle with <span class="math notranslate nohighlight">\(\mu_q = Q_q\,(m_p/m_q)\,\mu_N\)</span>.
+For an octet baryon <span class="math notranslate nohighlight">\(qqq'\)</span> with two identical quarks the SU(6)
+spin-flavour wavefunction gives <span class="math notranslate nohighlight">\(\mu = (4\mu_q - \mu_{q'})/3\)</span>;
+the <span class="math notranslate nohighlight">\(\Lambda\)</span> carries the moment of its strange quark alone,
+<span class="math notranslate nohighlight">\(\mu_\Lambda = \mu_s\)</span>, and
+<span class="math notranslate nohighlight">\(\mu_{\Sigma^0} = (2\mu_u + 2\mu_d - \mu_s)/3\)</span>. In the decuplet
+all three spins are aligned, so <span class="math notranslate nohighlight">\(\mu = \sum_q \mu_q\)</span>. With
+<span class="math notranslate nohighlight">\(m_u = m_d\)</span> this gives <span class="math notranslate nohighlight">\(\mu_n/\mu_p = -2/3\)</span>, against the
+measured <span class="math notranslate nohighlight">\(-0.685\)</span> (Beg, Lee and Pais 1964; Griffiths section 5.6).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – A key of <code class="xref py py-data docutils literal notranslate"><span class="pre">BARYON_OCTET</span></code> or <code class="xref py py-data docutils literal notranslate"><span class="pre">BARYON_DECUPLET</span></code>.</p></li>
+<li><p><strong>m_u</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Constituent quark masses, in MeV (Griffiths’ values by default).</p></li>
+<li><p><strong>m_d</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Constituent quark masses, in MeV (Griffiths’ values by default).</p></li>
+<li><p><strong>m_s</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Constituent quark masses, in MeV (Griffiths’ values by default).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float</em> – Magnetic moment, in nuclear magnetons.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">name</span></code> is not a baryon of the octet or decuplet.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">baryon_magnetic_moment</span><span class="p">(</span><span class="s2">"p"</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">baryon_magnetic_moment</span><span class="p">(</span><span class="s2">"n"</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># measured 2.79, -1.91</span>
+<span class="go">(2.79, -1.86)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.particle.bateman_decay_chain">
 <span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">bateman_decay_chain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_constants</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/decays.html#bateman_decay_chain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.bateman_decay_chain" title="Link to this definition">#</a></dt>
 <dd><p>Population of every species in a linear radioactive decay chain.</p>
@@ -1421,6 +1631,44 @@ returns), and a <code class="docutils literal notranslate"><span class="pre">(0,
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.decuplet_equal_spacing">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">decuplet_equal_spacing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m_Delta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_Sigma_star</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_Xi_star</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/quark_model.html#decuplet_equal_spacing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.decuplet_equal_spacing" title="Link to this definition">#</a></dt>
+<dd><p>Equal spacing of the decuplet and the <span class="math notranslate nohighlight">\(\Omega^-\)</span> mass it predicts.</p>
+<p>To first order in the strange-quark mass the decuplet’s mass grows by
+the same step for each unit of strangeness,
+<span class="math notranslate nohighlight">\(m_{\Sigma^*} - m_\Delta = m_{\Xi^*} - m_{\Sigma^*} = m_\Omega - m_{\Xi^*}\)</span>.
+The step is taken as half of <span class="math notranslate nohighlight">\(m_{\Xi^*} - m_\Delta\)</span>, and the prediction is
+<span class="math notranslate nohighlight">\(m_\Omega = m_{\Xi^*} + \text{step}\)</span>, which Gell-Mann gave in
+1962 before the <span class="math notranslate nohighlight">\(\Omega^-\)</span> was found at Brookhaven (Barnes et
+al., 1964).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>m_Delta</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Isospin-averaged masses of the <span class="math notranslate nohighlight">\(S=0, -1, -2\)</span> rows, in MeV.</p></li>
+<li><p><strong>m_Sigma_star</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Isospin-averaged masses of the <span class="math notranslate nohighlight">\(S=0, -1, -2\)</span> rows, in MeV.</p></li>
+<li><p><strong>m_Xi_star</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Isospin-averaged masses of the <span class="math notranslate nohighlight">\(S=0, -1, -2\)</span> rows, in MeV.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>spacing</strong> (<em>float</em>) – Mass step per unit of strangeness, in MeV.</p></li>
+<li><p><strong>m_Omega</strong> (<em>float</em>) – Predicted <span class="math notranslate nohighlight">\(\Omega^-\)</span> mass, in MeV.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spacing</span><span class="p">,</span> <span class="n">m_Omega</span> <span class="o">=</span> <span class="n">decuplet_equal_spacing</span><span class="p">(</span><span class="mf">1232.0</span><span class="p">,</span> <span class="mf">1384.57</span><span class="p">,</span> <span class="mf">1533.4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">spacing</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">m_Omega</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># measured Omega-: 1672.45</span>
+<span class="go">(150.7, 1684.1)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.particle.flatten_shower">
 <span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">flatten_shower</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/collider.html#flatten_shower"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.flatten_shower" title="Link to this definition">#</a></dt>
 <dd><p>All nodes of a shower tree (root included), in no particular order.</p>
@@ -1432,6 +1680,108 @@ returns), and a <code class="docutils literal notranslate"><span class="pre">(0,
 <dd class="field-even"><p><em>list of ShowerParticle</em></p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.gamow_factor">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">gamow_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3727.379</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#gamow_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.gamow_factor" title="Link to this definition">#</a></dt>
+<dd><p>WKB Gamow factor <span class="math notranslate nohighlight">\(G\)</span> for tunnelling through a Coulomb barrier.</p>
+<p>The transmission probability is <span class="math notranslate nohighlight">\(e^{-2G}\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[G = \sqrt{\frac{2mc^2}{Q}}\;zZ\alpha
+\left[\arccos\sqrt{x} - \sqrt{x(1-x)}\right],
+\qquad x = \frac{a}{b} = \frac{aQ}{zZ\alpha\hbar c},\]</div>
+<p>the WKB integral from the nuclear radius <span class="math notranslate nohighlight">\(a\)</span> to the outer
+turning point <span class="math notranslate nohighlight">\(b\)</span> (Krane eq. 8.17). For a point nucleus
+(<span class="math notranslate nohighlight">\(a = 0\)</span>) it is <span class="math notranslate nohighlight">\(G = \pi\eta\)</span>, with the Sommerfeld
+parameter <span class="math notranslate nohighlight">\(\eta = zZ\alpha\sqrt{mc^2/2Q}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Z</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>array_like</em>) – Charge number of the nucleus left behind (the daughter, for alpha decay).</p></li>
+<li><p><strong>Q</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array_like</em>) – Kinetic energy of relative motion, in MeV.</p></li>
+<li><p><strong>z</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Charge number of the tunnelling particle.</p></li>
+<li><p><strong>mass</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Reduced mass of the pair, in MeV.</p></li>
+<li><p><strong>radius</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Inner turning point <span class="math notranslate nohighlight">\(a\)</span>, in fm.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float or ndarray</em></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">Q</span></code> is not positive, or <code class="docutils literal notranslate"><span class="pre">radius</span></code> is at or beyond the outer
+    turning point.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">gamow_factor</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mf">4.27</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">9.3</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">44.4</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.geiger_nuttall_fit">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">geiger_nuttall_fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_life</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#geiger_nuttall_fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.geiger_nuttall_fit" title="Link to this definition">#</a></dt>
+<dd><p>Fit of the Geiger-Nuttall law, <span class="math notranslate nohighlight">\(\log_{10} t_{1/2} = a\,Z/\sqrt{Q} + b\)</span>.</p>
+<p>Geiger and Nuttall (1911) found the logarithm of an alpha emitter’s
+decay constant linear in the logarithm of the alpha’s range; in the
+form it took once tunnelling explained it, <span class="math notranslate nohighlight">\(\log_{10} t_{1/2}\)</span>
+is linear in <span class="math notranslate nohighlight">\(Z/\sqrt{Q}\)</span>, the large-barrier limit of
+<span class="math notranslate nohighlight">\(2G/\ln 10\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Z</strong> (<em>array_like</em>) – Charge numbers (the same convention for every point).</p></li>
+<li><p><strong>Q</strong> (<em>array_like</em>) – Q values, in MeV.</p></li>
+<li><p><strong>half_life</strong> (<em>array_like</em>) – Half-lives, in any one unit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>slope, intercept, r</strong> (<em>float</em>) – The least-squares line and its Pearson correlation coefficient.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Q</span> <span class="o">=</span> <span class="p">[</span><span class="mf">4.27</span><span class="p">,</span> <span class="mf">4.86</span><span class="p">,</span> <span class="mf">5.41</span><span class="p">]</span>  <span class="c1"># uranium-238, -234, -232</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="mf">4.46e9</span><span class="p">,</span> <span class="mf">2.46e5</span><span class="p">,</span> <span class="mf">68.9</span><span class="p">]</span>  <span class="c1"># years</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">geiger_nuttall_fit</span><span class="p">([</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">],</span> <span class="n">Q</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">&gt;</span> <span class="mf">0.99</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.gell_mann_okubo">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">gell_mann_okubo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m_N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_Sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m_Xi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/quark_model.html#gell_mann_okubo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.gell_mann_okubo" title="Link to this definition">#</a></dt>
+<dd><p>The <span class="math notranslate nohighlight">\(\Lambda\)</span> mass predicted by the Gell-Mann-Okubo octet relation.</p>
+<div class="math notranslate nohighlight">
+\[2\,(m_N + m_\Xi) = 3\,m_\Lambda + m_\Sigma\]</div>
+<p>follows from SU(3) breaking by the strange-quark mass to first order
+(Gell-Mann 1962; Okubo 1962). It is solved here for <span class="math notranslate nohighlight">\(m_\Lambda\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>m_N</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Isospin-averaged masses of the nucleon, <span class="math notranslate nohighlight">\(\Sigma\)</span> and
+<span class="math notranslate nohighlight">\(\Xi\)</span>, in MeV.</p></li>
+<li><p><strong>m_Sigma</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Isospin-averaged masses of the nucleon, <span class="math notranslate nohighlight">\(\Sigma\)</span> and
+<span class="math notranslate nohighlight">\(\Xi\)</span>, in MeV.</p></li>
+<li><p><strong>m_Xi</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Isospin-averaged masses of the nucleon, <span class="math notranslate nohighlight">\(\Sigma\)</span> and
+<span class="math notranslate nohighlight">\(\Xi\)</span>, in MeV.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float</em> – Predicted <span class="math notranslate nohighlight">\(m_\Lambda\)</span>, in MeV.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">gell_mann_okubo</span><span class="p">(</span><span class="mf">938.92</span><span class="p">,</span> <span class="mf">1193.15</span><span class="p">,</span> <span class="mf">1318.29</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># measured 1115.7</span>
+<span class="go">1107.1</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -1575,6 +1925,41 @@ mass of a resonance from its decay products.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span> <span class="o">=</span> <span class="n">FourVector</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.6</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">invariant_mass</span><span class="p">([</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">]),</span> <span class="mi">6</span><span class="p">)</span>
 <span class="go">2.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.last_nucleon_spin_parity">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">last_nucleon_spin_parity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">levels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_nucleons</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#last_nucleon_spin_parity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.last_nucleon_spin_parity" title="Link to this definition">#</a></dt>
+<dd><p>Ground-state <span class="math notranslate nohighlight">\(j^\pi\)</span> given by the last nucleon of an odd-<span class="math notranslate nohighlight">\(A\)</span> nucleus.</p>
+<p>Filling the levels in order of energy with <span class="math notranslate nohighlight">\(2j+1\)</span> nucleons each,
+the paired nucleons couple to zero and the odd one sets the spin and
+parity of the nucleus (the extreme single-particle model, Krane
+section 5.1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>levels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#physicskit.particle.nuclear.ShellLevel" title="physicskit.particle.nuclear.ShellLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellLevel</span></code></a>]</span>) – From <a class="reference internal" href="#physicskit.particle.shell_model_levels" title="physicskit.particle.shell_model_levels"><code class="xref py py-func docutils literal notranslate"><span class="pre">shell_model_levels()</span></code></a>.</p></li>
+<li><p><strong>n_nucleons</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of nucleons of the odd kind (neutrons for oxygen-17).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> – E.g. <code class="docutils literal notranslate"><span class="pre">&quot;5/2+&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">n_nucleons</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, if the levels hold fewer than <code class="docutils literal notranslate"><span class="pre">n_nucleons</span></code>
+    nucleons, or if the last nucleon’s level is degenerate with its
+    spin-orbit partner (levels computed without spin-orbit), so that
+    <span class="math notranslate nohighlight">\(j\)</span> is undetermined.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">last_nucleon_spin_parity</span><span class="p">(</span><span class="n">shell_model_levels</span><span class="p">(</span><span class="mi">17</span><span class="p">),</span> <span class="mi">9</span><span class="p">)</span>  <span class="c1"># oxygen-17</span>
+<span class="go">'5/2+'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1887,8 +2272,8 @@ pair rather than two gluons.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>theta</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Scattering angles (radians).</p></li>
-<li><p><strong>dsigma_domega</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Differential cross section values, e.g. from
+<li><p><strong>theta</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Scattering angles (radians).</p></li>
+<li><p><strong>dsigma_domega</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Differential cross section values, e.g. from
 <a class="reference internal" href="#physicskit.particle.scattering.rutherford_dsigma_domega" title="physicskit.particle.scattering.rutherford_dsigma_domega"><code class="xref py py-func docutils literal notranslate"><span class="pre">physicskit.particle.scattering.rutherford_dsigma_domega()</span></code></a>.</p></li>
 <li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>) – Axes to draw into; a new figure is created if omitted.</p></li>
 <li><p><strong>log_scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>default=True</em>) – Plot the cross section on a log y-axis, appropriate for the
@@ -2005,6 +2390,36 @@ solid angle; the same simplifications apply (massless fermions, no
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.quark_quantum_numbers">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">quark_quantum_numbers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quarks</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/quark_model.html#quark_quantum_numbers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.quark_quantum_numbers" title="Link to this definition">#</a></dt>
+<dd><p>Additive quantum numbers of a hadron from its quark content.</p>
+<p>Each quark contributes its charge, isospin projection <span class="math notranslate nohighlight">\(I_3\)</span>,
+strangeness <span class="math notranslate nohighlight">\(S\)</span> and baryon number <span class="math notranslate nohighlight">\(1/3\)</span>; an antiquark
+contributes the opposite. The hypercharge is <span class="math notranslate nohighlight">\(Y = B + S\)</span>, and
+the result obeys the Gell-Mann-Nishijima relation <span class="math notranslate nohighlight">\(Q = I_3 + Y/2\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>quarks</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Quark content, <code class="docutils literal notranslate"><span class="pre">u</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code> for quarks and <code class="docutils literal notranslate"><span class="pre">U</span></code>, <code class="docutils literal notranslate"><span class="pre">D</span></code>,
+<code class="docutils literal notranslate"><span class="pre">S</span></code> for antiquarks.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em> – Keys <code class="docutils literal notranslate"><span class="pre">&quot;charge&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;I3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;S&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;B&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;Y&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">quarks</span></code> contains anything other than u, d, s, U, D, S.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">quark_quantum_numbers</span><span class="p">(</span><span class="s2">"uss"</span><span class="p">)</span>  <span class="c1"># the Xi0</span>
+<span class="go">{'charge': 0.0, 'I3': 0.5, 'S': -2, 'B': 1.0, 'Y': -1.0}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="physicskit.particle.radioactive_decay_number">
 <span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">radioactive_decay_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_constant_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/decays.html#radioactive_decay_number"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.radioactive_decay_number" title="Link to this definition">#</a></dt>
 <dd><p>Surviving population, <span class="math notranslate nohighlight">\(N(t)=N_0e^{-\lambda t}\)</span>.</p>
@@ -2012,7 +2427,7 @@ solid angle; the same simplifications apply (massless fermions, no
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>N0</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Initial population.</p></li>
-<li><p><strong>decay_constant_</strong> – Decay constant <span class="math notranslate nohighlight">\(\lambda\)</span>.</p></li>
+<li><p><strong>decay_constant_</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Decay constant <span class="math notranslate nohighlight">\(\lambda\)</span>.</p></li>
 <li><p><strong>t</strong> (<em>array_like</em>) – Time(s), same units as <span class="math notranslate nohighlight">\(1/\lambda\)</span>.</p></li>
 </ul>
 </dd>
@@ -2141,6 +2556,106 @@ for odd-<span class="math notranslate nohighlight">\(A\)</span> nuclei, with <sp
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">semf_binding_energy</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span> <span class="mi">56</span><span class="p">)</span>  <span class="c1"># Iron-56</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="mf">8.0</span> <span class="o">&lt;</span> <span class="n">B</span> <span class="o">/</span> <span class="mi">56</span> <span class="o">&lt;</span> <span class="mf">9.0</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.shell_closures">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">shell_closures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">levels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_gap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#shell_closures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.shell_closures" title="Link to this definition">#</a></dt>
+<dd><p>Nucleon numbers at which a shell closes: the magic numbers.</p>
+<p>A shell closes after a level when the next one is more than
+<code class="docutils literal notranslate"><span class="pre">min_gap</span></code> times the major-shell spacing <span class="math notranslate nohighlight">\(\hbar\omega = 41A^{-1/3}\)</span>
+MeV above it. The gaps scale differently with <span class="math notranslate nohighlight">\(A\)</span> from shell to
+shell, so which closures pass the threshold depends on <code class="docutils literal notranslate"><span class="pre">A</span></code> and
+<code class="docutils literal notranslate"><span class="pre">min_gap</span></code>: the default was tuned for medium-heavy nuclei
+(<span class="math notranslate nohighlight">\(A \approx 100\)</span>-150), and a light nucleus shows extra subshell
+gaps while a heavy one can lose the weak closure at 28.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>levels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#physicskit.particle.nuclear.ShellLevel" title="physicskit.particle.nuclear.ShellLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellLevel</span></code></a>]</span>) – From <a class="reference internal" href="#physicskit.particle.shell_model_levels" title="physicskit.particle.shell_model_levels"><code class="xref py py-func docutils literal notranslate"><span class="pre">shell_model_levels()</span></code></a>.</p></li>
+<li><p><strong>A</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Mass number the levels were computed for.</p></li>
+<li><p><strong>min_gap</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Smallest gap counted as a closure, in units of <span class="math notranslate nohighlight">\(\hbar\omega\)</span>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list of int</em> – Cumulative occupation <span class="math notranslate nohighlight">\(\sum(2j+1)\)</span> at each closure.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">shell_closures</span><span class="p">(</span><span class="n">shell_model_levels</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">well</span><span class="o">=</span><span class="s2">"oscillator"</span><span class="p">),</span> <span class="mi">100</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]</span>
+<span class="go">[2, 8, 20, 40]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.shell_model_levels">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">shell_model_levels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">well</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'woods_saxon'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spin_orbit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">51.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.65</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_so</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.44</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#shell_model_levels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.shell_model_levels" title="Link to this definition">#</a></dt>
+<dd><p>Single-particle levels of a nucleon in the mean field of a nucleus.</p>
+<p>The radial equation for <span class="math notranslate nohighlight">\(u(r) = rR(r)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[-\frac{\hbar^2}{2m}u'' + \Big[V(r) + \frac{\hbar^2\ell(\ell+1)}{2mr^2}
++ V_{\ell s}(r)\,\langle\boldsymbol\ell\cdot\mathbf s\rangle\Big]u = Eu,
+\qquad u(0) = 0,\]</div>
+<p>is solved for each <span class="math notranslate nohighlight">\((\ell, j)\)</span> with
+<a class="reference internal" href="quantum.html#physicskit.quantum.NumerovSolver" title="physicskit.quantum.core.eigensolvers.NumerovSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumerovSolver</span></code></a>, where
+<span class="math notranslate nohighlight">\(\langle\boldsymbol\ell\cdot\mathbf s\rangle = [j(j+1) - \ell(\ell+1) - 3/4]/2\)</span>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;oscillator&quot;</span></code>: <span class="math notranslate nohighlight">\(V = \tfrac12 m\omega^2 r^2\)</span> with
+<span class="math notranslate nohighlight">\(\hbar\omega = 41A^{-1/3}\)</span> MeV; levels <span class="math notranslate nohighlight">\((N + 3/2)\hbar\omega\)</span>
+with <span class="math notranslate nohighlight">\(N = 2(n-1) + \ell \le\)</span> <code class="docutils literal notranslate"><span class="pre">l_max</span></code>, which close shells at
+2, 8, 20, 40, 70, 112.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;woods_saxon&quot;</span></code>: <span class="math notranslate nohighlight">\(V = -V_0 f(r)\)</span>,
+<span class="math notranslate nohighlight">\(f = 1/(1 + e^{(r-R)/a})\)</span>, <span class="math notranslate nohighlight">\(R = r_0A^{1/3}\)</span>, with the
+Thomas-form spin-orbit term
+<span class="math notranslate nohighlight">\(V_{\ell s} = \lambda V_0 r_0^2\,\frac{1}{r}\frac{df}{dr}\)</span>
+(Bohr and Mottelson, <em>Nuclear Structure</em> vol. 1, eq. 2-182). The
+surface-peaked, attractive <span class="math notranslate nohighlight">\(\ell\cdot s\)</span> force lowers
+<span class="math notranslate nohighlight">\(j = \ell + 1/2\)</span> and moves the closures to 2, 8, 20, 28, 50,
+82, 126 (Krane section 5.1). Only bound levels (<span class="math notranslate nohighlight">\(E &lt; 0\)</span>) are
+returned.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>A</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Mass number, which sets the size of the well.</p></li>
+<li><p><strong>well</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+<li><p><strong>spin_orbit</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Include the spin-orbit term. Defaults to True for the Woods-Saxon
+well; the oscillator has no surface for it to act on, and asking
+for it there raises.</p></li>
+<li><p><strong>Z</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Proton number of the nucleus, for a proton. The well is deepened
+by the symmetry term <span class="math notranslate nohighlight">\(33(N-Z)/A\)</span> MeV (Bohr and Mottelson,
+eq. 2-182) and the Coulomb potential of the other <span class="math notranslate nohighlight">\(Z-1\)</span>
+protons, a uniformly charged sphere of radius <span class="math notranslate nohighlight">\(R\)</span>, is added.
+Leave at 0 for a neutron.</p></li>
+<li><p><strong>l_max</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Largest orbital angular momentum (and, for the oscillator, the
+largest major shell <span class="math notranslate nohighlight">\(N\)</span>) included.</p></li>
+<li><p><strong>V0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Woods-Saxon depth (MeV), radius parameter (fm) and diffuseness (fm).</p></li>
+<li><p><strong>r0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Woods-Saxon depth (MeV), radius parameter (fm) and diffuseness (fm).</p></li>
+<li><p><strong>a</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Woods-Saxon depth (MeV), radius parameter (fm) and diffuseness (fm).</p></li>
+<li><p><strong>lambda_so</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spin-orbit strength <span class="math notranslate nohighlight">\(\lambda\)</span> relative to <span class="math notranslate nohighlight">\(V_0\)</span>.</p></li>
+<li><p><strong>n_grid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Radial grid points.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#physicskit.particle.nuclear.ShellLevel" title="physicskit.particle.nuclear.ShellLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellLevel</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list of ShellLevel</em> – Levels sorted by energy.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">well</span></code> is unknown or <code class="docutils literal notranslate"><span class="pre">spin_orbit=True</span></code> with the oscillator.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">levels</span> <span class="o">=</span> <span class="n">shell_model_levels</span><span class="p">(</span><span class="mi">17</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">lv</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">levels</span><span class="p">[:</span><span class="mi">4</span><span class="p">]]</span>
+<span class="go">['1s1/2', '1p3/2', '1p1/2', '1d5/2']</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2400,6 +2915,35 @@ Mod. Phys. Lett. A 5, 693 (1990)).</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">iv</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">u1_2d_wilson_loop_exact</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">iv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">iv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)))</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.weight_diagram">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.</span></span><span class="sig-name descname"><span class="pre">weight_diagram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multiplet</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/quark_model.html#weight_diagram"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.weight_diagram" title="Link to this definition">#</a></dt>
+<dd><p>The SU(3) weight diagram of a multiplet: <span class="math notranslate nohighlight">\((I_3, Y)\)</span> for each member.</p>
+<p>Plotted with <span class="math notranslate nohighlight">\(I_3\)</span> across and hypercharge <span class="math notranslate nohighlight">\(Y\)</span> up, the
+octet is a hexagon with two states at its centre, the decuplet an
+inverted triangle, and the meson nonet a hexagon with three central
+states (Gell-Mann 1961; Ne’eman 1961).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>multiplet</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em> – Member name mapped to <code class="docutils literal notranslate"><span class="pre">(I3,</span> <span class="pre">Y)</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">multiplet</span></code> is not one of the three names.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">weight_diagram</span><span class="p">(</span><span class="s2">"baryon_decuplet"</span><span class="p">)[</span><span class="s2">"Omega-"</span><span class="p">]</span>
+<span class="go">(0.0, -2.0)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2790,7 +3334,7 @@ given their sub-eV masses compared to <span class="math notranslate nohighlight"
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>N0</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Initial population.</p></li>
-<li><p><strong>decay_constant_</strong> – Decay constant <span class="math notranslate nohighlight">\(\lambda\)</span>.</p></li>
+<li><p><strong>decay_constant_</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Decay constant <span class="math notranslate nohighlight">\(\lambda\)</span>.</p></li>
 <li><p><strong>t</strong> (<em>array_like</em>) – Time(s), same units as <span class="math notranslate nohighlight">\(1/\lambda\)</span>.</p></li>
 </ul>
 </dd>
@@ -3031,7 +3575,145 @@ semi-empirical mass formula’s fitted coefficients.</p>
 <li><p><a class="reference internal" href="#physicskit.particle.nuclear.semf_binding_energy" title="physicskit.particle.nuclear.semf_binding_energy"><code class="xref py py-func docutils literal notranslate"><span class="pre">semf_binding_energy()</span></code></a>, <a class="reference internal" href="#physicskit.particle.nuclear.binding_energy_per_nucleon" title="physicskit.particle.nuclear.binding_energy_per_nucleon"><code class="xref py py-func docutils literal notranslate"><span class="pre">binding_energy_per_nucleon()</span></code></a> – the
 Weizsacker (liquid-drop) semi-empirical mass formula.</p></li>
 <li><p><a class="reference internal" href="#physicskit.particle.nuclear.q_value" title="physicskit.particle.nuclear.q_value"><code class="xref py py-func docutils literal notranslate"><span class="pre">q_value()</span></code></a> – the energy released (or absorbed) in a nuclear reaction.</p></li>
+<li><p><a class="reference internal" href="#physicskit.particle.nuclear.shell_model_levels" title="physicskit.particle.nuclear.shell_model_levels"><code class="xref py py-func docutils literal notranslate"><span class="pre">shell_model_levels()</span></code></a>, <a class="reference internal" href="#physicskit.particle.nuclear.shell_closures" title="physicskit.particle.nuclear.shell_closures"><code class="xref py py-func docutils literal notranslate"><span class="pre">shell_closures()</span></code></a>,
+<a class="reference internal" href="#physicskit.particle.nuclear.last_nucleon_spin_parity" title="physicskit.particle.nuclear.last_nucleon_spin_parity"><code class="xref py py-func docutils literal notranslate"><span class="pre">last_nucleon_spin_parity()</span></code></a> – the single-particle shell model of
+Goeppert Mayer and of Haxel, Jensen and Suess (1949), in an oscillator or
+a Woods-Saxon well with a spin-orbit term, solved with
+<a class="reference internal" href="quantum.html#physicskit.quantum.NumerovSolver" title="physicskit.quantum.core.eigensolvers.NumerovSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumerovSolver</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="#physicskit.particle.nuclear.gamow_factor" title="physicskit.particle.nuclear.gamow_factor"><code class="xref py py-func docutils literal notranslate"><span class="pre">gamow_factor()</span></code></a>, <a class="reference internal" href="#physicskit.particle.nuclear.alpha_half_life" title="physicskit.particle.nuclear.alpha_half_life"><code class="xref py py-func docutils literal notranslate"><span class="pre">alpha_half_life()</span></code></a>, <a class="reference internal" href="#physicskit.particle.nuclear.geiger_nuttall_fit" title="physicskit.particle.nuclear.geiger_nuttall_fit"><code class="xref py py-func docutils literal notranslate"><span class="pre">geiger_nuttall_fit()</span></code></a>
+– alpha decay as tunnelling through the Coulomb barrier, and the
+Geiger-Nuttall law (1911) it explains.</p></li>
 </ul>
+<p>Lengths are in fm. The shell-model and alpha-decay formulas follow K. S.
+Krane, <em>Introductory Nuclear Physics</em> (Wiley, 1988), chapters 5 and 8.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">ShellLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#ShellLevel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.NamedTuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></a></p>
+<p>A single-particle level <span class="math notranslate nohighlight">\(n\ell_j\)</span> of the shell model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>l</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>energy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel.degeneracy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">degeneracy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel.degeneracy" title="Link to this definition">#</a></dt>
+<dd><p>Number of nucleons the level holds, <span class="math notranslate nohighlight">\(2j+1\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel.energy">
+<span class="sig-name descname"><span class="pre">energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel.energy" title="Link to this definition">#</a></dt>
+<dd><p>Single-particle energy, in MeV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel.j">
+<span class="sig-name descname"><span class="pre">j</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel.j" title="Link to this definition">#</a></dt>
+<dd><p>Total angular momentum, <span class="math notranslate nohighlight">\(\ell \pm 1/2\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel.l">
+<span class="sig-name descname"><span class="pre">l</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel.l" title="Link to this definition">#</a></dt>
+<dd><p>Orbital angular momentum.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel.label" title="Link to this definition">#</a></dt>
+<dd><p>Spectroscopic label, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;1d5/2&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel.n">
+<span class="sig-name descname"><span class="pre">n</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel.n" title="Link to this definition">#</a></dt>
+<dd><p>Radial quantum number, counting from 1 for each <span class="math notranslate nohighlight">\(\ell\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.ShellLevel.parity">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#physicskit.particle.nuclear.ShellLevel.parity" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;+&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;-&quot;</span></code>, from <span class="math notranslate nohighlight">\((-1)^\ell\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.alpha_half_life">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">alpha_half_life</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#alpha_half_life"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.alpha_half_life" title="Link to this definition">#</a></dt>
+<dd><p>Alpha-decay half-life from the Gamow-Gurney-Condon tunnelling model.</p>
+<p><span class="math notranslate nohighlight">\(\lambda = f\,e^{-2G}\)</span>, with <span class="math notranslate nohighlight">\(G\)</span> from
+<a class="reference internal" href="#physicskit.particle.nuclear.gamow_factor" title="physicskit.particle.nuclear.gamow_factor"><code class="xref py py-func docutils literal notranslate"><span class="pre">gamow_factor()</span></code></a> for the daughter charge <span class="math notranslate nohighlight">\(Z-2\)</span>, the
+alpha-daughter reduced mass, and the touching-spheres radius
+<span class="math notranslate nohighlight">\(a = r_0[(A-4)^{1/3} + 4^{1/3}]\)</span>. The assault frequency
+<span class="math notranslate nohighlight">\(f = v/2a\)</span> uses the alpha’s speed inside a well of depth
+<span class="math notranslate nohighlight">\(V_0\)</span>, <span class="math notranslate nohighlight">\(\tfrac12 mv^2 = Q + V_0\)</span> (Krane section 8.4).
+The model reaches the measured half-lives to within one or two
+orders of magnitude over a range of more than twenty.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Z</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Proton and mass numbers of the parent.</p></li>
+<li><p><strong>A</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Proton and mass numbers of the parent.</p></li>
+<li><p><strong>Q</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array_like</em>) – Alpha-decay Q value, in MeV.</p></li>
+<li><p><strong>r0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Radius parameter, in fm.</p></li>
+<li><p><strong>V0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Depth of the nuclear well felt by the alpha, in MeV.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float or ndarray</em> – Half-life, in seconds.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">alpha_half_life</span><span class="p">(</span><span class="mi">92</span><span class="p">,</span> <span class="mi">238</span><span class="p">,</span> <span class="mf">4.2697</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mf">1e8</span> <span class="o">&lt;</span> <span class="n">t</span> <span class="o">/</span> <span class="mf">3.156e7</span> <span class="o">&lt;</span> <span class="mf">1e11</span>  <span class="c1"># uranium-238: measured 4.46e9 years</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="physicskit.particle.nuclear.binding_energy_per_nucleon">
 <span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">binding_energy_per_nucleon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#binding_energy_per_nucleon"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.binding_energy_per_nucleon" title="Link to this definition">#</a></dt>
@@ -3040,6 +3722,110 @@ Weizsacker (liquid-drop) semi-empirical mass formula.</p></li>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpn</span> <span class="o">=</span> <span class="n">binding_energy_per_nucleon</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span> <span class="mi">56</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="mf">8.0</span> <span class="o">&lt;</span> <span class="n">bpn</span> <span class="o">&lt;</span> <span class="mf">9.0</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.gamow_factor">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">gamow_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3727.379</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#gamow_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.gamow_factor" title="Link to this definition">#</a></dt>
+<dd><p>WKB Gamow factor <span class="math notranslate nohighlight">\(G\)</span> for tunnelling through a Coulomb barrier.</p>
+<p>The transmission probability is <span class="math notranslate nohighlight">\(e^{-2G}\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[G = \sqrt{\frac{2mc^2}{Q}}\;zZ\alpha
+\left[\arccos\sqrt{x} - \sqrt{x(1-x)}\right],
+\qquad x = \frac{a}{b} = \frac{aQ}{zZ\alpha\hbar c},\]</div>
+<p>the WKB integral from the nuclear radius <span class="math notranslate nohighlight">\(a\)</span> to the outer
+turning point <span class="math notranslate nohighlight">\(b\)</span> (Krane eq. 8.17). For a point nucleus
+(<span class="math notranslate nohighlight">\(a = 0\)</span>) it is <span class="math notranslate nohighlight">\(G = \pi\eta\)</span>, with the Sommerfeld
+parameter <span class="math notranslate nohighlight">\(\eta = zZ\alpha\sqrt{mc^2/2Q}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Z</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>array_like</em>) – Charge number of the nucleus left behind (the daughter, for alpha decay).</p></li>
+<li><p><strong>Q</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>array_like</em>) – Kinetic energy of relative motion, in MeV.</p></li>
+<li><p><strong>z</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Charge number of the tunnelling particle.</p></li>
+<li><p><strong>mass</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Reduced mass of the pair, in MeV.</p></li>
+<li><p><strong>radius</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Inner turning point <span class="math notranslate nohighlight">\(a\)</span>, in fm.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float or ndarray</em></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">Q</span></code> is not positive, or <code class="docutils literal notranslate"><span class="pre">radius</span></code> is at or beyond the outer
+    turning point.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">gamow_factor</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mf">4.27</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">9.3</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">44.4</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.geiger_nuttall_fit">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">geiger_nuttall_fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_life</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#geiger_nuttall_fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.geiger_nuttall_fit" title="Link to this definition">#</a></dt>
+<dd><p>Fit of the Geiger-Nuttall law, <span class="math notranslate nohighlight">\(\log_{10} t_{1/2} = a\,Z/\sqrt{Q} + b\)</span>.</p>
+<p>Geiger and Nuttall (1911) found the logarithm of an alpha emitter’s
+decay constant linear in the logarithm of the alpha’s range; in the
+form it took once tunnelling explained it, <span class="math notranslate nohighlight">\(\log_{10} t_{1/2}\)</span>
+is linear in <span class="math notranslate nohighlight">\(Z/\sqrt{Q}\)</span>, the large-barrier limit of
+<span class="math notranslate nohighlight">\(2G/\ln 10\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Z</strong> (<em>array_like</em>) – Charge numbers (the same convention for every point).</p></li>
+<li><p><strong>Q</strong> (<em>array_like</em>) – Q values, in MeV.</p></li>
+<li><p><strong>half_life</strong> (<em>array_like</em>) – Half-lives, in any one unit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>slope, intercept, r</strong> (<em>float</em>) – The least-squares line and its Pearson correlation coefficient.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Q</span> <span class="o">=</span> <span class="p">[</span><span class="mf">4.27</span><span class="p">,</span> <span class="mf">4.86</span><span class="p">,</span> <span class="mf">5.41</span><span class="p">]</span>  <span class="c1"># uranium-238, -234, -232</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="mf">4.46e9</span><span class="p">,</span> <span class="mf">2.46e5</span><span class="p">,</span> <span class="mf">68.9</span><span class="p">]</span>  <span class="c1"># years</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">geiger_nuttall_fit</span><span class="p">([</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">],</span> <span class="n">Q</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">&gt;</span> <span class="mf">0.99</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.last_nucleon_spin_parity">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">last_nucleon_spin_parity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">levels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_nucleons</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#last_nucleon_spin_parity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.last_nucleon_spin_parity" title="Link to this definition">#</a></dt>
+<dd><p>Ground-state <span class="math notranslate nohighlight">\(j^\pi\)</span> given by the last nucleon of an odd-<span class="math notranslate nohighlight">\(A\)</span> nucleus.</p>
+<p>Filling the levels in order of energy with <span class="math notranslate nohighlight">\(2j+1\)</span> nucleons each,
+the paired nucleons couple to zero and the odd one sets the spin and
+parity of the nucleus (the extreme single-particle model, Krane
+section 5.1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>levels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#physicskit.particle.nuclear.ShellLevel" title="physicskit.particle.nuclear.ShellLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellLevel</span></code></a>]</span>) – From <a class="reference internal" href="#physicskit.particle.nuclear.shell_model_levels" title="physicskit.particle.nuclear.shell_model_levels"><code class="xref py py-func docutils literal notranslate"><span class="pre">shell_model_levels()</span></code></a>.</p></li>
+<li><p><strong>n_nucleons</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of nucleons of the odd kind (neutrons for oxygen-17).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> – E.g. <code class="docutils literal notranslate"><span class="pre">&quot;5/2+&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">n_nucleons</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, if the levels hold fewer than <code class="docutils literal notranslate"><span class="pre">n_nucleons</span></code>
+    nucleons, or if the last nucleon’s level is degenerate with its
+    spin-orbit partner (levels computed without spin-orbit), so that
+    <span class="math notranslate nohighlight">\(j\)</span> is undetermined.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">last_nucleon_spin_parity</span><span class="p">(</span><span class="n">shell_model_levels</span><span class="p">(</span><span class="mi">17</span><span class="p">),</span> <span class="mi">9</span><span class="p">)</span>  <span class="c1"># oxygen-17</span>
+<span class="go">'5/2+'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -3097,6 +3883,106 @@ for odd-<span class="math notranslate nohighlight">\(A\)</span> nuclei, with <sp
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">semf_binding_energy</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span> <span class="mi">56</span><span class="p">)</span>  <span class="c1"># Iron-56</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="mf">8.0</span> <span class="o">&lt;</span> <span class="n">B</span> <span class="o">/</span> <span class="mi">56</span> <span class="o">&lt;</span> <span class="mf">9.0</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.shell_closures">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">shell_closures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">levels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_gap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#shell_closures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.shell_closures" title="Link to this definition">#</a></dt>
+<dd><p>Nucleon numbers at which a shell closes: the magic numbers.</p>
+<p>A shell closes after a level when the next one is more than
+<code class="docutils literal notranslate"><span class="pre">min_gap</span></code> times the major-shell spacing <span class="math notranslate nohighlight">\(\hbar\omega = 41A^{-1/3}\)</span>
+MeV above it. The gaps scale differently with <span class="math notranslate nohighlight">\(A\)</span> from shell to
+shell, so which closures pass the threshold depends on <code class="docutils literal notranslate"><span class="pre">A</span></code> and
+<code class="docutils literal notranslate"><span class="pre">min_gap</span></code>: the default was tuned for medium-heavy nuclei
+(<span class="math notranslate nohighlight">\(A \approx 100\)</span>-150), and a light nucleus shows extra subshell
+gaps while a heavy one can lose the weak closure at 28.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>levels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#physicskit.particle.nuclear.ShellLevel" title="physicskit.particle.nuclear.ShellLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellLevel</span></code></a>]</span>) – From <a class="reference internal" href="#physicskit.particle.nuclear.shell_model_levels" title="physicskit.particle.nuclear.shell_model_levels"><code class="xref py py-func docutils literal notranslate"><span class="pre">shell_model_levels()</span></code></a>.</p></li>
+<li><p><strong>A</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Mass number the levels were computed for.</p></li>
+<li><p><strong>min_gap</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Smallest gap counted as a closure, in units of <span class="math notranslate nohighlight">\(\hbar\omega\)</span>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list of int</em> – Cumulative occupation <span class="math notranslate nohighlight">\(\sum(2j+1)\)</span> at each closure.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">shell_closures</span><span class="p">(</span><span class="n">shell_model_levels</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">well</span><span class="o">=</span><span class="s2">"oscillator"</span><span class="p">),</span> <span class="mi">100</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]</span>
+<span class="go">[2, 8, 20, 40]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="physicskit.particle.nuclear.shell_model_levels">
+<span class="sig-prename descclassname"><span class="pre">physicskit.particle.nuclear.</span></span><span class="sig-name descname"><span class="pre">shell_model_levels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">well</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'woods_saxon'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spin_orbit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">51.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.65</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_so</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.44</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/physicskit/particle/nuclear.html#shell_model_levels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#physicskit.particle.nuclear.shell_model_levels" title="Link to this definition">#</a></dt>
+<dd><p>Single-particle levels of a nucleon in the mean field of a nucleus.</p>
+<p>The radial equation for <span class="math notranslate nohighlight">\(u(r) = rR(r)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[-\frac{\hbar^2}{2m}u'' + \Big[V(r) + \frac{\hbar^2\ell(\ell+1)}{2mr^2}
++ V_{\ell s}(r)\,\langle\boldsymbol\ell\cdot\mathbf s\rangle\Big]u = Eu,
+\qquad u(0) = 0,\]</div>
+<p>is solved for each <span class="math notranslate nohighlight">\((\ell, j)\)</span> with
+<a class="reference internal" href="quantum.html#physicskit.quantum.NumerovSolver" title="physicskit.quantum.core.eigensolvers.NumerovSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumerovSolver</span></code></a>, where
+<span class="math notranslate nohighlight">\(\langle\boldsymbol\ell\cdot\mathbf s\rangle = [j(j+1) - \ell(\ell+1) - 3/4]/2\)</span>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;oscillator&quot;</span></code>: <span class="math notranslate nohighlight">\(V = \tfrac12 m\omega^2 r^2\)</span> with
+<span class="math notranslate nohighlight">\(\hbar\omega = 41A^{-1/3}\)</span> MeV; levels <span class="math notranslate nohighlight">\((N + 3/2)\hbar\omega\)</span>
+with <span class="math notranslate nohighlight">\(N = 2(n-1) + \ell \le\)</span> <code class="docutils literal notranslate"><span class="pre">l_max</span></code>, which close shells at
+2, 8, 20, 40, 70, 112.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;woods_saxon&quot;</span></code>: <span class="math notranslate nohighlight">\(V = -V_0 f(r)\)</span>,
+<span class="math notranslate nohighlight">\(f = 1/(1 + e^{(r-R)/a})\)</span>, <span class="math notranslate nohighlight">\(R = r_0A^{1/3}\)</span>, with the
+Thomas-form spin-orbit term
+<span class="math notranslate nohighlight">\(V_{\ell s} = \lambda V_0 r_0^2\,\frac{1}{r}\frac{df}{dr}\)</span>
+(Bohr and Mottelson, <em>Nuclear Structure</em> vol. 1, eq. 2-182). The
+surface-peaked, attractive <span class="math notranslate nohighlight">\(\ell\cdot s\)</span> force lowers
+<span class="math notranslate nohighlight">\(j = \ell + 1/2\)</span> and moves the closures to 2, 8, 20, 28, 50,
+82, 126 (Krane section 5.1). Only bound levels (<span class="math notranslate nohighlight">\(E &lt; 0\)</span>) are
+returned.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>A</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Mass number, which sets the size of the well.</p></li>
+<li><p><strong>well</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+<li><p><strong>spin_orbit</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Include the spin-orbit term. Defaults to True for the Woods-Saxon
+well; the oscillator has no surface for it to act on, and asking
+for it there raises.</p></li>
+<li><p><strong>Z</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Proton number of the nucleus, for a proton. The well is deepened
+by the symmetry term <span class="math notranslate nohighlight">\(33(N-Z)/A\)</span> MeV (Bohr and Mottelson,
+eq. 2-182) and the Coulomb potential of the other <span class="math notranslate nohighlight">\(Z-1\)</span>
+protons, a uniformly charged sphere of radius <span class="math notranslate nohighlight">\(R\)</span>, is added.
+Leave at 0 for a neutron.</p></li>
+<li><p><strong>l_max</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Largest orbital angular momentum (and, for the oscillator, the
+largest major shell <span class="math notranslate nohighlight">\(N\)</span>) included.</p></li>
+<li><p><strong>V0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Woods-Saxon depth (MeV), radius parameter (fm) and diffuseness (fm).</p></li>
+<li><p><strong>r0</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Woods-Saxon depth (MeV), radius parameter (fm) and diffuseness (fm).</p></li>
+<li><p><strong>a</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Woods-Saxon depth (MeV), radius parameter (fm) and diffuseness (fm).</p></li>
+<li><p><strong>lambda_so</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Spin-orbit strength <span class="math notranslate nohighlight">\(\lambda\)</span> relative to <span class="math notranslate nohighlight">\(V_0\)</span>.</p></li>
+<li><p><strong>n_grid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Radial grid points.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#physicskit.particle.nuclear.ShellLevel" title="physicskit.particle.nuclear.ShellLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellLevel</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list of ShellLevel</em> – Levels sorted by energy.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">well</span></code> is unknown or <code class="docutils literal notranslate"><span class="pre">spin_orbit=True</span></code> with the oscillator.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">levels</span> <span class="o">=</span> <span class="n">shell_model_levels</span><span class="p">(</span><span class="mi">17</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">lv</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">levels</span><span class="p">[:</span><span class="mi">4</span><span class="p">]]</span>
+<span class="go">['1s1/2', '1p3/2', '1p1/2', '1d5/2']</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -3490,8 +4376,8 @@ frozen creation position.)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>theta</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Scattering angles (radians).</p></li>
-<li><p><strong>dsigma_domega</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="quantum.html#physicskit.quantum.CircularEigenstate.n" title="physicskit.quantum.CircularEigenstate.n"><em>n</em></a><em>,</em><em>)</em>) – Differential cross section values, e.g. from
+<li><p><strong>theta</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Scattering angles (radians).</p></li>
+<li><p><strong>dsigma_domega</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><a class="reference internal" href="condensed.html#physicskit.condensed.PNPoissonSolution.n" title="physicskit.condensed.PNPoissonSolution.n"><em>n</em></a><em>,</em><em>)</em>) – Differential cross section values, e.g. from
 <a class="reference internal" href="#physicskit.particle.scattering.rutherford_dsigma_domega" title="physicskit.particle.scattering.rutherford_dsigma_domega"><code class="xref py py-func docutils literal notranslate"><span class="pre">physicskit.particle.scattering.rutherford_dsigma_domega()</span></code></a>.</p></li>
 <li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>) – Axes to draw into; a new figure is created if omitted.</p></li>
 <li><p><strong>log_scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>default=True</em>) – Plot the cross section on a log y-axis, appropriate for the
@@ -3575,6 +4461,21 @@ Rutherford formula’s steep small-angle divergence.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.FourVector.p_vec"><code class="docutils literal notranslate"><span class="pre">FourVector.p_vec</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.Hadron"><code class="docutils literal notranslate"><span class="pre">Hadron</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.Hadron.mass"><code class="docutils literal notranslate"><span class="pre">Hadron.mass</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.Hadron.quarks"><code class="docutils literal notranslate"><span class="pre">Hadron.quarks</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel"><code class="docutils literal notranslate"><span class="pre">ShellLevel</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel.degeneracy"><code class="docutils literal notranslate"><span class="pre">ShellLevel.degeneracy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel.energy"><code class="docutils literal notranslate"><span class="pre">ShellLevel.energy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel.j"><code class="docutils literal notranslate"><span class="pre">ShellLevel.j</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel.l"><code class="docutils literal notranslate"><span class="pre">ShellLevel.l</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel.label"><code class="docutils literal notranslate"><span class="pre">ShellLevel.label</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel.n"><code class="docutils literal notranslate"><span class="pre">ShellLevel.n</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShellLevel.parity"><code class="docutils literal notranslate"><span class="pre">ShellLevel.parity</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShowerParticle"><code class="docutils literal notranslate"><span class="pre">ShowerParticle</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShowerParticle.children"><code class="docutils literal notranslate"><span class="pre">ShowerParticle.children</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.ShowerParticle.flavor"><code class="docutils literal notranslate"><span class="pre">ShowerParticle.flavor</span></code></a></li>
@@ -3594,6 +4495,7 @@ Rutherford formula’s steep small-angle divergence.</p></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.activity"><code class="docutils literal notranslate"><span class="pre">activity()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.alpha_half_life"><code class="docutils literal notranslate"><span class="pre">alpha_half_life()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.animate_cp_asymmetry"><code class="docutils literal notranslate"><span class="pre">animate_cp_asymmetry()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.animate_decay_chain_bars"><code class="docutils literal notranslate"><span class="pre">animate_decay_chain_bars()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.animate_detector_event"><code class="docutils literal notranslate"><span class="pre">animate_detector_event()</span></code></a></li>
@@ -3604,6 +4506,7 @@ Rutherford formula’s steep small-angle divergence.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.animate_parton_shower"><code class="docutils literal notranslate"><span class="pre">animate_parton_shower()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.animate_qed_angular_distribution"><code class="docutils literal notranslate"><span class="pre">animate_qed_angular_distribution()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.animate_string_breaking"><code class="docutils literal notranslate"><span class="pre">animate_string_breaking()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.baryon_magnetic_moment"><code class="docutils literal notranslate"><span class="pre">baryon_magnetic_moment()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.bateman_decay_chain"><code class="docutils literal notranslate"><span class="pre">bateman_decay_chain()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.binding_energy_per_nucleon"><code class="docutils literal notranslate"><span class="pre">binding_energy_per_nucleon()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.boost"><code class="docutils literal notranslate"><span class="pre">boost()</span></code></a></li>
@@ -3614,13 +4517,18 @@ Rutherford formula’s steep small-angle divergence.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.cp_asymmetry"><code class="docutils literal notranslate"><span class="pre">cp_asymmetry()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.creutz_ratio"><code class="docutils literal notranslate"><span class="pre">creutz_ratio()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.decay_constant"><code class="docutils literal notranslate"><span class="pre">decay_constant()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.decuplet_equal_spacing"><code class="docutils literal notranslate"><span class="pre">decuplet_equal_spacing()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.flatten_shower"><code class="docutils literal notranslate"><span class="pre">flatten_shower()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.gamow_factor"><code class="docutils literal notranslate"><span class="pre">gamow_factor()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.geiger_nuttall_fit"><code class="docutils literal notranslate"><span class="pre">geiger_nuttall_fit()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.gell_mann_okubo"><code class="docutils literal notranslate"><span class="pre">gell_mann_okubo()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.half_life"><code class="docutils literal notranslate"><span class="pre">half_life()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.higgs_field_rollover"><code class="docutils literal notranslate"><span class="pre">higgs_field_rollover()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.higgs_potential"><code class="docutils literal notranslate"><span class="pre">higgs_potential()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.higgs_vev"><code class="docutils literal notranslate"><span class="pre">higgs_vev()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.impact_parameter"><code class="docutils literal notranslate"><span class="pre">impact_parameter()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.invariant_mass"><code class="docutils literal notranslate"><span class="pre">invariant_mass()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.last_nucleon_spin_parity"><code class="docutils literal notranslate"><span class="pre">last_nucleon_spin_parity()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.mandelstam_s"><code class="docutils literal notranslate"><span class="pre">mandelstam_s()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.mandelstam_t"><code class="docutils literal notranslate"><span class="pre">mandelstam_t()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.mandelstam_u"><code class="docutils literal notranslate"><span class="pre">mandelstam_u()</span></code></a></li>
@@ -3634,11 +4542,14 @@ Rutherford formula’s steep small-angle divergence.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.q_value"><code class="docutils literal notranslate"><span class="pre">q_value()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.qed_dsigma_domega_mumu"><code class="docutils literal notranslate"><span class="pre">qed_dsigma_domega_mumu()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.qed_total_cross_section_mumu"><code class="docutils literal notranslate"><span class="pre">qed_total_cross_section_mumu()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.quark_quantum_numbers"><code class="docutils literal notranslate"><span class="pre">quark_quantum_numbers()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.radioactive_decay_number"><code class="docutils literal notranslate"><span class="pre">radioactive_decay_number()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.rapidity"><code class="docutils literal notranslate"><span class="pre">rapidity()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.rutherford_dsigma_domega"><code class="docutils literal notranslate"><span class="pre">rutherford_dsigma_domega()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.sample_michel_electron_energies"><code class="docutils literal notranslate"><span class="pre">sample_michel_electron_energies()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.semf_binding_energy"><code class="docutils literal notranslate"><span class="pre">semf_binding_energy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.shell_closures"><code class="docutils literal notranslate"><span class="pre">shell_closures()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.shell_model_levels"><code class="docutils literal notranslate"><span class="pre">shell_model_levels()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.shower_leaves"><code class="docutils literal notranslate"><span class="pre">shower_leaves()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.simple_shower"><code class="docutils literal notranslate"><span class="pre">simple_shower()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.string_break_chain"><code class="docutils literal notranslate"><span class="pre">string_break_chain()</span></code></a></li>
@@ -3648,6 +4559,7 @@ Rutherford formula’s steep small-angle divergence.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.two_body_decay_momentum"><code class="docutils literal notranslate"><span class="pre">two_body_decay_momentum()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.u1_2d_string_tension"><code class="docutils literal notranslate"><span class="pre">u1_2d_string_tension()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.u1_2d_wilson_loop_exact"><code class="docutils literal notranslate"><span class="pre">u1_2d_wilson_loop_exact()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.weight_diagram"><code class="docutils literal notranslate"><span class="pre">weight_diagram()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.kinematics.FourVector"><code class="docutils literal notranslate"><span class="pre">FourVector</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.kinematics.FourVector.beta"><code class="docutils literal notranslate"><span class="pre">FourVector.beta</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.kinematics.FourVector.gamma"><code class="docutils literal notranslate"><span class="pre">FourVector.gamma</span></code></a></li>
@@ -3677,9 +4589,25 @@ Rutherford formula’s steep small-angle divergence.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.scattering.mandelstam_t"><code class="docutils literal notranslate"><span class="pre">mandelstam_t()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.scattering.mandelstam_u"><code class="docutils literal notranslate"><span class="pre">mandelstam_u()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.scattering.rutherford_dsigma_domega"><code class="docutils literal notranslate"><span class="pre">rutherford_dsigma_domega()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel"><code class="docutils literal notranslate"><span class="pre">ShellLevel</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel.degeneracy"><code class="docutils literal notranslate"><span class="pre">ShellLevel.degeneracy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel.energy"><code class="docutils literal notranslate"><span class="pre">ShellLevel.energy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel.j"><code class="docutils literal notranslate"><span class="pre">ShellLevel.j</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel.l"><code class="docutils literal notranslate"><span class="pre">ShellLevel.l</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel.label"><code class="docutils literal notranslate"><span class="pre">ShellLevel.label</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel.n"><code class="docutils literal notranslate"><span class="pre">ShellLevel.n</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.ShellLevel.parity"><code class="docutils literal notranslate"><span class="pre">ShellLevel.parity</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.alpha_half_life"><code class="docutils literal notranslate"><span class="pre">alpha_half_life()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.binding_energy_per_nucleon"><code class="docutils literal notranslate"><span class="pre">binding_energy_per_nucleon()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.gamow_factor"><code class="docutils literal notranslate"><span class="pre">gamow_factor()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.geiger_nuttall_fit"><code class="docutils literal notranslate"><span class="pre">geiger_nuttall_fit()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.last_nucleon_spin_parity"><code class="docutils literal notranslate"><span class="pre">last_nucleon_spin_parity()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.q_value"><code class="docutils literal notranslate"><span class="pre">q_value()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.semf_binding_energy"><code class="docutils literal notranslate"><span class="pre">semf_binding_energy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.shell_closures"><code class="docutils literal notranslate"><span class="pre">shell_closures()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.nuclear.shell_model_levels"><code class="docutils literal notranslate"><span class="pre">shell_model_levels()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.visualizers.animate_cp_asymmetry"><code class="docutils literal notranslate"><span class="pre">animate_cp_asymmetry()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.visualizers.animate_decay_chain_bars"><code class="docutils literal notranslate"><span class="pre">animate_decay_chain_bars()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physicskit.particle.visualizers.animate_detector_event"><code class="docutils literal notranslate"><span class="pre">animate_detector_event()</span></code></a></li>

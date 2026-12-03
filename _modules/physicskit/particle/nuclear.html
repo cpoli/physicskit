@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=67316f54" />
   
   <!-- So that users can add custom icons -->
@@ -47,7 +47,7 @@
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/physicskit/particle/nuclear';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
@@ -456,11 +456,52 @@
 <span class="sd">- :func:`semf_binding_energy`, :func:`binding_energy_per_nucleon` -- the</span>
 <span class="sd">  Weizsacker (liquid-drop) semi-empirical mass formula.</span>
 <span class="sd">- :func:`q_value` -- the energy released (or absorbed) in a nuclear reaction.</span>
+<span class="sd">- :func:`shell_model_levels`, :func:`shell_closures`,</span>
+<span class="sd">  :func:`last_nucleon_spin_parity` -- the single-particle shell model of</span>
+<span class="sd">  Goeppert Mayer and of Haxel, Jensen and Suess (1949), in an oscillator or</span>
+<span class="sd">  a Woods-Saxon well with a spin-orbit term, solved with</span>
+<span class="sd">  :class:`~physicskit.quantum.core.eigensolvers.NumerovSolver`.</span>
+<span class="sd">- :func:`gamow_factor`, :func:`alpha_half_life`, :func:`geiger_nuttall_fit`</span>
+<span class="sd">  -- alpha decay as tunnelling through the Coulomb barrier, and the</span>
+<span class="sd">  Geiger-Nuttall law (1911) it explains.</span>
+
+<span class="sd">Lengths are in fm. The shell-model and alpha-decay formulas follow K. S.</span>
+<span class="sd">Krane, *Introductory Nuclear Physics* (Wiley, 1988), chapters 5 and 8.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"semf_binding_energy"</span><span class="p">,</span> <span class="s2">"binding_energy_per_nucleon"</span><span class="p">,</span> <span class="s2">"q_value"</span><span class="p">]</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">physicskit.particle.scattering</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALPHA_FS</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"semf_binding_energy"</span><span class="p">,</span>
+    <span class="s2">"binding_energy_per_nucleon"</span><span class="p">,</span>
+    <span class="s2">"q_value"</span><span class="p">,</span>
+    <span class="s2">"ShellLevel"</span><span class="p">,</span>
+    <span class="s2">"shell_model_levels"</span><span class="p">,</span>
+    <span class="s2">"shell_closures"</span><span class="p">,</span>
+    <span class="s2">"last_nucleon_spin_parity"</span><span class="p">,</span>
+    <span class="s2">"gamow_factor"</span><span class="p">,</span>
+    <span class="s2">"alpha_half_life"</span><span class="p">,</span>
+    <span class="s2">"geiger_nuttall_fit"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">HBARC</span> <span class="o">=</span> <span class="mf">197.3269804</span>
+<span class="sd">"""float: :math:`\\hbar c` in MeV fm."""</span>
+<span class="n">E2</span> <span class="o">=</span> <span class="n">ALPHA_FS</span> <span class="o">*</span> <span class="n">HBARC</span>
+<span class="sd">"""float: :math:`e^2/4\\pi\\varepsilon_0 = \\alpha\\hbar c` in MeV fm (1.44)."""</span>
+<span class="n">M_NUCLEON</span> <span class="o">=</span> <span class="mf">938.919</span>
+<span class="sd">"""float: Mean nucleon mass in MeV."""</span>
+<span class="n">M_ALPHA</span> <span class="o">=</span> <span class="mf">3727.379</span>
+<span class="sd">"""float: Alpha-particle mass in MeV."""</span>
+<span class="n">AMU</span> <span class="o">=</span> <span class="mf">931.494</span>
+<span class="sd">"""float: Atomic mass unit in MeV."""</span>
+<span class="n">_C_FM_PER_S</span> <span class="o">=</span> <span class="mf">2.99792458e23</span>
+<span class="n">_SPECTROSCOPIC</span> <span class="o">=</span> <span class="s2">"spdfghijklmno"</span>
 
 <span class="n">_A_V</span> <span class="o">=</span> <span class="mf">15.75</span>
 <span class="n">_A_S</span> <span class="o">=</span> <span class="mf">17.8</span>
@@ -556,6 +597,414 @@
 <span class="sd">    0.018884</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">reactant_masses</span><span class="p">)</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">product_masses</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --- the nuclear shell model --------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="ShellLevel">
+<a class="viewcode-back" href="../../../api/particle.html#physicskit.particle.ShellLevel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ShellLevel</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A single-particle level :math:`n\\ell_j` of the shell model."""</span>
+
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""int: Radial quantum number, counting from 1 for each :math:`\\ell`."""</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""int: Orbital angular momentum."""</span>
+    <span class="n">j</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""float: Total angular momentum, :math:`\\ell \\pm 1/2`."""</span>
+    <span class="n">energy</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""float: Single-particle energy, in MeV."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">degeneracy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""int: Number of nucleons the level holds, :math:`2j+1`."""</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parity</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""str: ``"+"`` or ``"-"``, from :math:`(-1)^\\ell`."""</span>
+        <span class="k">return</span> <span class="s2">"+"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"-"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">label</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""str: Spectroscopic label, e.g. ``"1d5/2"``."""</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="si">}{</span><span class="n">_SPECTROSCOPIC</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">l</span><span class="p">]</span><span class="si">}{</span><span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">j</span><span class="p">))</span><span class="si">}</span><span class="s2">/2"</span></div>
+
+
+
+<div class="viewcode-block" id="shell_model_levels">
+<a class="viewcode-back" href="../../../api/particle.html#physicskit.particle.shell_model_levels">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shell_model_levels</span><span class="p">(</span>
+    <span class="n">A</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">well</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"woods_saxon"</span><span class="p">,</span>
+    <span class="n">spin_orbit</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">Z</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">l_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">7</span><span class="p">,</span>
+    <span class="n">V0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">51.0</span><span class="p">,</span>
+    <span class="n">r0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.25</span><span class="p">,</span>
+    <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.65</span><span class="p">,</span>
+    <span class="n">lambda_so</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.44</span><span class="p">,</span>
+    <span class="n">n_grid</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ShellLevel</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Single-particle levels of a nucleon in the mean field of a nucleus.</span>
+
+<span class="sd">    The radial equation for :math:`u(r) = rR(r)`,</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        -\frac{\hbar^2}{2m}u'' + \Big[V(r) + \frac{\hbar^2\ell(\ell+1)}{2mr^2}</span>
+<span class="sd">        + V_{\ell s}(r)\,\langle\boldsymbol\ell\cdot\mathbf s\rangle\Big]u = Eu,</span>
+<span class="sd">        \qquad u(0) = 0,</span>
+
+<span class="sd">    is solved for each :math:`(\ell, j)` with</span>
+<span class="sd">    :class:`~physicskit.quantum.core.eigensolvers.NumerovSolver`, where</span>
+<span class="sd">    :math:`\langle\boldsymbol\ell\cdot\mathbf s\rangle = [j(j+1) - \ell(\ell+1) - 3/4]/2`.</span>
+
+<span class="sd">    - ``"oscillator"``: :math:`V = \tfrac12 m\omega^2 r^2` with</span>
+<span class="sd">      :math:`\hbar\omega = 41A^{-1/3}` MeV; levels :math:`(N + 3/2)\hbar\omega`</span>
+<span class="sd">      with :math:`N = 2(n-1) + \ell \le` ``l_max``, which close shells at</span>
+<span class="sd">      2, 8, 20, 40, 70, 112.</span>
+<span class="sd">    - ``"woods_saxon"``: :math:`V = -V_0 f(r)`,</span>
+<span class="sd">      :math:`f = 1/(1 + e^{(r-R)/a})`, :math:`R = r_0A^{1/3}`, with the</span>
+<span class="sd">      Thomas-form spin-orbit term</span>
+<span class="sd">      :math:`V_{\ell s} = \lambda V_0 r_0^2\,\frac{1}{r}\frac{df}{dr}`</span>
+<span class="sd">      (Bohr and Mottelson, *Nuclear Structure* vol. 1, eq. 2-182). The</span>
+<span class="sd">      surface-peaked, attractive :math:`\ell\cdot s` force lowers</span>
+<span class="sd">      :math:`j = \ell + 1/2` and moves the closures to 2, 8, 20, 28, 50,</span>
+<span class="sd">      82, 126 (Krane section 5.1). Only bound levels (:math:`E &lt; 0`) are</span>
+<span class="sd">      returned.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    A : int</span>
+<span class="sd">        Mass number, which sets the size of the well.</span>
+<span class="sd">    well : {"woods_saxon", "oscillator"}, default="woods_saxon"</span>
+<span class="sd">    spin_orbit : bool, optional</span>
+<span class="sd">        Include the spin-orbit term. Defaults to True for the Woods-Saxon</span>
+<span class="sd">        well; the oscillator has no surface for it to act on, and asking</span>
+<span class="sd">        for it there raises.</span>
+<span class="sd">    Z : int, default=0</span>
+<span class="sd">        Proton number of the nucleus, for a proton. The well is deepened</span>
+<span class="sd">        by the symmetry term :math:`33(N-Z)/A` MeV (Bohr and Mottelson,</span>
+<span class="sd">        eq. 2-182) and the Coulomb potential of the other :math:`Z-1`</span>
+<span class="sd">        protons, a uniformly charged sphere of radius :math:`R`, is added.</span>
+<span class="sd">        Leave at 0 for a neutron.</span>
+<span class="sd">    l_max : int, default=7</span>
+<span class="sd">        Largest orbital angular momentum (and, for the oscillator, the</span>
+<span class="sd">        largest major shell :math:`N`) included.</span>
+<span class="sd">    V0, r0, a : float, optional</span>
+<span class="sd">        Woods-Saxon depth (MeV), radius parameter (fm) and diffuseness (fm).</span>
+<span class="sd">    lambda_so : float, default=0.44</span>
+<span class="sd">        Spin-orbit strength :math:`\lambda` relative to :math:`V_0`.</span>
+<span class="sd">    n_grid : int, default=500</span>
+<span class="sd">        Radial grid points.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of ShellLevel</span>
+<span class="sd">        Levels sorted by energy.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``well`` is unknown or ``spin_orbit=True`` with the oscillator.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; levels = shell_model_levels(17)</span>
+<span class="sd">    &gt;&gt;&gt; [lv.label for lv in levels[:4]]</span>
+<span class="sd">    ['1s1/2', '1p3/2', '1p1/2', '1d5/2']</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">well</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"woods_saxon"</span><span class="p">,</span> <span class="s2">"oscillator"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"well must be 'woods_saxon' or 'oscillator'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">spin_orbit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">spin_orbit</span> <span class="o">=</span> <span class="n">well</span> <span class="o">==</span> <span class="s2">"woods_saxon"</span>
+    <span class="k">if</span> <span class="n">spin_orbit</span> <span class="ow">and</span> <span class="n">well</span> <span class="o">==</span> <span class="s2">"oscillator"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the spin-orbit term needs the Woods-Saxon surface; use well='woods_saxon'"</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">physicskit.quantum.core.eigensolvers</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumerovSolver</span>
+
+    <span class="n">R</span> <span class="o">=</span> <span class="n">r0</span> <span class="o">*</span> <span class="n">A</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">hw</span> <span class="o">=</span> <span class="mf">41.0</span> <span class="o">*</span> <span class="n">A</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">well</span> <span class="o">==</span> <span class="s2">"oscillator"</span><span class="p">:</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">HBARC</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">M_NUCLEON</span> <span class="o">*</span> <span class="n">hw</span><span class="p">)</span>  <span class="c1"># oscillator length</span>
+        <span class="n">r_max</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">l_max</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">r_max</span> <span class="o">=</span> <span class="n">R</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">a</span> <span class="o">/</span> <span class="mf">0.65</span> <span class="o">+</span> <span class="mi">4</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">r_max</span><span class="p">,</span> <span class="n">n_grid</span><span class="p">)</span>
+    <span class="n">rr</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># r = 0 is the u(0) = 0 boundary and never enters the matrix</span>
+
+    <span class="k">if</span> <span class="n">well</span> <span class="o">==</span> <span class="s2">"oscillator"</span><span class="p">:</span>
+        <span class="n">V_central</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">M_NUCLEON</span> <span class="o">*</span> <span class="p">(</span><span class="n">hw</span> <span class="o">/</span> <span class="n">HBARC</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">rr</span><span class="o">**</span><span class="mi">2</span>
+        <span class="n">V_so</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">rr</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">((</span><span class="n">rr</span> <span class="o">-</span> <span class="n">R</span><span class="p">)</span> <span class="o">/</span> <span class="n">a</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">Z</span><span class="p">:</span>  <span class="c1"># protons see a deeper well: the symmetry term (Bohr-Mottelson eq. 2-182)</span>
+            <span class="n">V0</span> <span class="o">=</span> <span class="n">V0</span> <span class="o">+</span> <span class="mf">33.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">Z</span><span class="p">)</span> <span class="o">/</span> <span class="n">A</span>
+        <span class="n">V_central</span> <span class="o">=</span> <span class="o">-</span><span class="n">V0</span> <span class="o">*</span> <span class="n">f</span>
+        <span class="n">V_so</span> <span class="o">=</span> <span class="n">lambda_so</span> <span class="o">*</span> <span class="n">V0</span> <span class="o">*</span> <span class="n">r0</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">f</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">f</span><span class="p">)</span> <span class="o">/</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">rr</span> <span class="k">if</span> <span class="n">spin_orbit</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">rr</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">Z</span><span class="p">:</span>  <span class="c1"># the other Z - 1 protons, a uniformly charged sphere of radius R</span>
+        <span class="n">Zc</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">V_central</span> <span class="o">=</span> <span class="n">V_central</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rr</span> <span class="o">&lt;</span> <span class="n">R</span><span class="p">,</span> <span class="n">Zc</span> <span class="o">*</span> <span class="n">E2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">R</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span> <span class="o">-</span> <span class="p">(</span><span class="n">rr</span> <span class="o">/</span> <span class="n">R</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Zc</span> <span class="o">*</span> <span class="n">E2</span> <span class="o">/</span> <span class="n">rr</span><span class="p">)</span>
+
+    <span class="n">levels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">l_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">js</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">l</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">]</span> <span class="k">if</span> <span class="p">(</span><span class="n">spin_orbit</span> <span class="ow">and</span> <span class="n">l</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="n">l</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">js</span><span class="p">:</span>
+            <span class="n">ls</span> <span class="o">=</span> <span class="p">(</span><span class="n">j</span> <span class="o">*</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">l</span> <span class="o">*</span> <span class="p">(</span><span class="n">l</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.75</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">spin_orbit</span> <span class="k">else</span> <span class="mf">0.0</span>
+            <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+            <span class="n">V</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">V</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">V_central</span> <span class="o">+</span> <span class="n">ls</span> <span class="o">*</span> <span class="n">V_so</span> <span class="o">+</span> <span class="n">HBARC</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">l</span> <span class="o">*</span> <span class="p">(</span><span class="n">l</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">M_NUCLEON</span> <span class="o">*</span> <span class="n">rr</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">n_states</span> <span class="o">=</span> <span class="p">(</span><span class="n">l_max</span> <span class="o">-</span> <span class="n">l</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">well</span> <span class="o">==</span> <span class="s2">"oscillator"</span> <span class="k">else</span> <span class="mi">8</span>
+            <span class="n">energies</span> <span class="o">=</span> <span class="n">NumerovSolver</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">hbar</span><span class="o">=</span><span class="n">HBARC</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">M_NUCLEON</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">n_states</span><span class="p">)</span><span class="o">.</span><span class="n">energies</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">E</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">energies</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">well</span> <span class="o">==</span> <span class="s2">"woods_saxon"</span> <span class="ow">and</span> <span class="n">E</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="k">if</span> <span class="n">spin_orbit</span><span class="p">:</span>
+                    <span class="n">levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ShellLevel</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">E</span><span class="p">)))</span>
+                <span class="k">else</span><span class="p">:</span>  <span class="c1"># both j = l +- 1/2 are degenerate: one level of 2(2l+1) nucleons</span>
+                    <span class="n">levels</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">ShellLevel</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">jj</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">E</span><span class="p">))</span> <span class="k">for</span> <span class="n">jj</span> <span class="ow">in</span> <span class="p">([</span><span class="n">l</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">l</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">]</span> <span class="k">if</span> <span class="n">l</span> <span class="k">else</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">]))</span>
+    <span class="n">levels</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">lv</span><span class="p">:</span> <span class="p">(</span><span class="n">lv</span><span class="o">.</span><span class="n">energy</span><span class="p">,</span> <span class="o">-</span><span class="n">lv</span><span class="o">.</span><span class="n">j</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">levels</span></div>
+
+
+
+<div class="viewcode-block" id="shell_closures">
+<a class="viewcode-back" href="../../../api/particle.html#physicskit.particle.shell_closures">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shell_closures</span><span class="p">(</span><span class="n">levels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ShellLevel</span><span class="p">],</span> <span class="n">A</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">min_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Nucleon numbers at which a shell closes: the magic numbers.</span>
+
+<span class="sd">    A shell closes after a level when the next one is more than</span>
+<span class="sd">    ``min_gap`` times the major-shell spacing :math:`\hbar\omega = 41A^{-1/3}`</span>
+<span class="sd">    MeV above it. The gaps scale differently with :math:`A` from shell to</span>
+<span class="sd">    shell, so which closures pass the threshold depends on ``A`` and</span>
+<span class="sd">    ``min_gap``: the default was tuned for medium-heavy nuclei</span>
+<span class="sd">    (:math:`A \approx 100`-150), and a light nucleus shows extra subshell</span>
+<span class="sd">    gaps while a heavy one can lose the weak closure at 28.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    levels : list of ShellLevel</span>
+<span class="sd">        From :func:`shell_model_levels`.</span>
+<span class="sd">    A : int</span>
+<span class="sd">        Mass number the levels were computed for.</span>
+<span class="sd">    min_gap : float, default=0.3</span>
+<span class="sd">        Smallest gap counted as a closure, in units of :math:`\hbar\omega`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of int</span>
+<span class="sd">        Cumulative occupation :math:`\sum(2j+1)` at each closure.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; shell_closures(shell_model_levels(100, well="oscillator"), 100)[:4]</span>
+<span class="sd">    [2, 8, 20, 40]</span>
+<span class="sd">    """</span>
+    <span class="n">threshold</span> <span class="o">=</span> <span class="n">min_gap</span> <span class="o">*</span> <span class="mf">41.0</span> <span class="o">*</span> <span class="n">A</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">closures</span><span class="p">,</span> <span class="n">filled</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">levels</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">levels</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">filled</span> <span class="o">+=</span> <span class="n">lower</span><span class="o">.</span><span class="n">degeneracy</span>
+        <span class="k">if</span> <span class="n">upper</span><span class="o">.</span><span class="n">energy</span> <span class="o">-</span> <span class="n">lower</span><span class="o">.</span><span class="n">energy</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">:</span>
+            <span class="n">closures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">closures</span></div>
+
+
+
+<div class="viewcode-block" id="last_nucleon_spin_parity">
+<a class="viewcode-back" href="../../../api/particle.html#physicskit.particle.last_nucleon_spin_parity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">last_nucleon_spin_parity</span><span class="p">(</span><span class="n">levels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ShellLevel</span><span class="p">],</span> <span class="n">n_nucleons</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Ground-state :math:`j^\pi` given by the last nucleon of an odd-:math:`A` nucleus.</span>
+
+<span class="sd">    Filling the levels in order of energy with :math:`2j+1` nucleons each,</span>
+<span class="sd">    the paired nucleons couple to zero and the odd one sets the spin and</span>
+<span class="sd">    parity of the nucleus (the extreme single-particle model, Krane</span>
+<span class="sd">    section 5.1).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    levels : list of ShellLevel</span>
+<span class="sd">        From :func:`shell_model_levels`.</span>
+<span class="sd">    n_nucleons : int</span>
+<span class="sd">        Number of nucleons of the odd kind (neutrons for oxygen-17).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        E.g. ``"5/2+"``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``n_nucleons &lt; 1``, if the levels hold fewer than ``n_nucleons``</span>
+<span class="sd">        nucleons, or if the last nucleon's level is degenerate with its</span>
+<span class="sd">        spin-orbit partner (levels computed without spin-orbit), so that</span>
+<span class="sd">        :math:`j` is undetermined.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; last_nucleon_spin_parity(shell_model_levels(17), 9)  # oxygen-17</span>
+<span class="sd">    '5/2+'</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">n_nucleons</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n_nucleons must be at least 1"</span><span class="p">)</span>
+    <span class="n">filled</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">levels</span><span class="p">:</span>
+        <span class="n">filled</span> <span class="o">+=</span> <span class="n">lv</span><span class="o">.</span><span class="n">degeneracy</span>
+        <span class="k">if</span> <span class="n">filled</span> <span class="o">&gt;=</span> <span class="n">n_nucleons</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">n</span> <span class="o">==</span> <span class="n">lv</span><span class="o">.</span><span class="n">n</span> <span class="ow">and</span> <span class="n">o</span><span class="o">.</span><span class="n">l</span> <span class="o">==</span> <span class="n">lv</span><span class="o">.</span><span class="n">l</span> <span class="ow">and</span> <span class="n">o</span><span class="o">.</span><span class="n">j</span> <span class="o">!=</span> <span class="n">lv</span><span class="o">.</span><span class="n">j</span> <span class="ow">and</span> <span class="n">o</span><span class="o">.</span><span class="n">energy</span> <span class="o">==</span> <span class="n">lv</span><span class="o">.</span><span class="n">energy</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">levels</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"j is undetermined: the </span><span class="si">{</span><span class="n">lv</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2"> level is degenerate with its spin-orbit partner"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lv</span><span class="o">.</span><span class="n">j</span><span class="p">))</span><span class="si">}</span><span class="s2">/2</span><span class="si">{</span><span class="n">lv</span><span class="o">.</span><span class="n">parity</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the levels hold only </span><span class="si">{</span><span class="n">filled</span><span class="si">}</span><span class="s2"> nucleons; raise l_max"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --- alpha decay --------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="gamow_factor">
+<a class="viewcode-back" href="../../../api/particle.html#physicskit.particle.gamow_factor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gamow_factor</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">mass</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">M_ALPHA</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""WKB Gamow factor :math:`G` for tunnelling through a Coulomb barrier.</span>
+
+<span class="sd">    The transmission probability is :math:`e^{-2G}` with</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        G = \sqrt{\frac{2mc^2}{Q}}\;zZ\alpha</span>
+<span class="sd">        \left[\arccos\sqrt{x} - \sqrt{x(1-x)}\right],</span>
+<span class="sd">        \qquad x = \frac{a}{b} = \frac{aQ}{zZ\alpha\hbar c},</span>
+
+<span class="sd">    the WKB integral from the nuclear radius :math:`a` to the outer</span>
+<span class="sd">    turning point :math:`b` (Krane eq. 8.17). For a point nucleus</span>
+<span class="sd">    (:math:`a = 0`) it is :math:`G = \pi\eta`, with the Sommerfeld</span>
+<span class="sd">    parameter :math:`\eta = zZ\alpha\sqrt{mc^2/2Q}`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Z : int or array_like</span>
+<span class="sd">        Charge number of the nucleus left behind (the daughter, for alpha decay).</span>
+<span class="sd">    Q : float or array_like</span>
+<span class="sd">        Kinetic energy of relative motion, in MeV.</span>
+<span class="sd">    z : int, default=2</span>
+<span class="sd">        Charge number of the tunnelling particle.</span>
+<span class="sd">    mass : float, default=M_ALPHA</span>
+<span class="sd">        Reduced mass of the pair, in MeV.</span>
+<span class="sd">    radius : float, default=0.0</span>
+<span class="sd">        Inner turning point :math:`a`, in fm.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``Q`` is not positive, or ``radius`` is at or beyond the outer</span>
+<span class="sd">        turning point.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; round(float(gamow_factor(90, 4.27, radius=9.3)), 1)</span>
+<span class="sd">    44.4</span>
+<span class="sd">    """</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">Q</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Q must be positive"</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">Q</span> <span class="o">/</span> <span class="p">(</span><span class="n">z</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">*</span> <span class="n">E2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"radius must be inside the outer turning point zZ e^2 / Q"</span><span class="p">)</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">mass</span> <span class="o">/</span> <span class="n">Q</span><span class="p">)</span> <span class="o">*</span> <span class="n">z</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">*</span> <span class="n">ALPHA_FS</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">G</span> <span class="k">if</span> <span class="n">G</span><span class="o">.</span><span class="n">ndim</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">G</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="alpha_half_life">
+<a class="viewcode-back" href="../../../api/particle.html#physicskit.particle.alpha_half_life">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">alpha_half_life</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">r0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">V0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">35.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Alpha-decay half-life from the Gamow-Gurney-Condon tunnelling model.</span>
+
+<span class="sd">    :math:`\lambda = f\,e^{-2G}`, with :math:`G` from</span>
+<span class="sd">    :func:`gamow_factor` for the daughter charge :math:`Z-2`, the</span>
+<span class="sd">    alpha-daughter reduced mass, and the touching-spheres radius</span>
+<span class="sd">    :math:`a = r_0[(A-4)^{1/3} + 4^{1/3}]`. The assault frequency</span>
+<span class="sd">    :math:`f = v/2a` uses the alpha's speed inside a well of depth</span>
+<span class="sd">    :math:`V_0`, :math:`\tfrac12 mv^2 = Q + V_0` (Krane section 8.4).</span>
+<span class="sd">    The model reaches the measured half-lives to within one or two</span>
+<span class="sd">    orders of magnitude over a range of more than twenty.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Z, A : int</span>
+<span class="sd">        Proton and mass numbers of the parent.</span>
+<span class="sd">    Q : float or array_like</span>
+<span class="sd">        Alpha-decay Q value, in MeV.</span>
+<span class="sd">    r0 : float, default=1.2</span>
+<span class="sd">        Radius parameter, in fm.</span>
+<span class="sd">    V0 : float, default=35.0</span>
+<span class="sd">        Depth of the nuclear well felt by the alpha, in MeV.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or ndarray</span>
+<span class="sd">        Half-life, in seconds.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; t = alpha_half_life(92, 238, 4.2697)</span>
+<span class="sd">    &gt;&gt;&gt; 1e8 &lt; t / 3.156e7 &lt; 1e11  # uranium-238: measured 4.46e9 years</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">M_d</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="n">AMU</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">M_ALPHA</span> <span class="o">*</span> <span class="n">M_d</span> <span class="o">/</span> <span class="p">(</span><span class="n">M_ALPHA</span> <span class="o">+</span> <span class="n">M_d</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">r0</span> <span class="o">*</span> <span class="p">((</span><span class="n">A</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">Q</span> <span class="o">+</span> <span class="n">V0</span><span class="p">)</span> <span class="o">/</span> <span class="n">M_ALPHA</span><span class="p">)</span> <span class="o">*</span> <span class="n">_C_FM_PER_S</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">f</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">gamow_factor</span><span class="p">(</span><span class="n">Z</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="n">mu</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="n">a</span><span class="p">))</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">lam</span>
+    <span class="k">return</span> <span class="n">t</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="geiger_nuttall_fit">
+<a class="viewcode-back" href="../../../api/particle.html#physicskit.particle.geiger_nuttall_fit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">geiger_nuttall_fit</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">half_life</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Fit of the Geiger-Nuttall law, :math:`\log_{10} t_{1/2} = a\,Z/\sqrt{Q} + b`.</span>
+
+<span class="sd">    Geiger and Nuttall (1911) found the logarithm of an alpha emitter's</span>
+<span class="sd">    decay constant linear in the logarithm of the alpha's range; in the</span>
+<span class="sd">    form it took once tunnelling explained it, :math:`\log_{10} t_{1/2}`</span>
+<span class="sd">    is linear in :math:`Z/\sqrt{Q}`, the large-barrier limit of</span>
+<span class="sd">    :math:`2G/\ln 10`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Z : array_like</span>
+<span class="sd">        Charge numbers (the same convention for every point).</span>
+<span class="sd">    Q : array_like</span>
+<span class="sd">        Q values, in MeV.</span>
+<span class="sd">    half_life : array_like</span>
+<span class="sd">        Half-lives, in any one unit.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    slope, intercept, r : float</span>
+<span class="sd">        The least-squares line and its Pearson correlation coefficient.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; Q = [4.27, 4.86, 5.41]  # uranium-238, -234, -232</span>
+<span class="sd">    &gt;&gt;&gt; t = [4.46e9, 2.46e5, 68.9]  # years</span>
+<span class="sd">    &gt;&gt;&gt; slope, intercept, r = geiger_nuttall_fit([90, 90, 90], Q, t)</span>
+<span class="sd">    &gt;&gt;&gt; r &gt; 0.99</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">half_life</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+    <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">slope</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">intercept</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span></div>
 
 </pre></div>
 

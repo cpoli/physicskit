@@ -218,6 +218,49 @@ theory: H. Geiger and E. Marsden, Phil. Mag. 25, 604-623 (1913).
 
 .. minigallery:: ../../examples/particle/nuclear/plot_01_rutherford_scattering.py
 
+1911 -- Geiger and Nuttall: Alpha Range and Lifetime
+------------------------------------------------------
+
+Hans Geiger and John Nuttall measured the ranges in air of the alpha
+particles from the uranium, thorium and actinium series and set them
+against the emitters' decay constants. On a log-log plot each series
+fell on a straight line: the longer an alpha's range, the more energetic
+it was and the shorter-lived its parent. The effect is enormous. Across
+the even-even emitters from polonium to uranium a factor of two in alpha
+energy spans more than twenty orders of magnitude in half-life, from
+the 0.3 µs of polonium-212 to the 4.5 billion years of uranium-238.
+Written in terms of the decay energy :math:`Q` and the daughter charge
+:math:`Z`, the law reads
+
+.. math::
+
+   \log_{10} t_{1/2} = a\,\frac{Z}{\sqrt{Q}} + b .
+
+It stayed an empirical rule for seventeen years. Classically an alpha
+with 4-9 MeV cannot escape a Coulomb barrier of some 25 MeV at all; the
+explanation came in 1928, when Gamow, and Gurney and Condon, treated the
+decay as quantum tunnelling (see the quantum history). The tunnelling
+probability :math:`e^{-2G}` has a Gamow factor :math:`G` proportional to
+:math:`Z/\sqrt{Q}` for a barrier much higher than :math:`Q`, which is
+the Geiger-Nuttall line.
+
+*Implementation:* :func:`physicskit.particle.nuclear.geiger_nuttall_fit`
+fits the law to measured half-lives.
+:func:`~physicskit.particle.nuclear.gamow_factor` evaluates the WKB
+integral through the Coulomb barrier, and
+:func:`~physicskit.particle.nuclear.alpha_half_life` turns it into a
+half-life that lands within a factor of 100 of uranium-238 and
+polonium-212, 24 decades apart.
+
+*References:* H. Geiger and J. M. Nuttall, "The ranges of the α
+particles from various radioactive substances and a relation between
+range and period of transformation," Phil. Mag. Ser. 6, 22, 613-621
+(1911). G. Gamow, Z. Phys. 51, 204-212 (1928); R. W. Gurney and E. U.
+Condon, Nature 122, 439 (1928). K. S. Krane, *Introductory Nuclear
+Physics* (Wiley, 1988), section 8.4.
+
+.. minigallery:: ../../examples/particle/nuclear/plot_07_geiger_nuttall_law.py
+
 1923 -- Compton Scattering and the Photon as a Relativistic Particle
 --------------------------------------------------------------------
 
@@ -823,6 +866,45 @@ the definitive measurement is P. Kusch and H. M. Foley, Phys. Rev. 74,
 
 .. minigallery:: ../../examples/particle/electroweak/plot_01_qed_annihilation.py
 
+1949 -- Goeppert Mayer, Haxel, Jensen and Suess: The Nuclear Shell Model
+------------------------------------------------------------------------
+
+Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons stand out:
+they have more stable isotopes, larger nucleon separation energies and
+nearly spherical shapes. Maria Goeppert Mayer collected the evidence in
+1948 and read it as closed shells, but no smooth potential well gave
+those numbers. A harmonic oscillator closes shells at 2, 8, 20, 40, 70,
+112, and a flat-bottomed well only reshuffles the levels between them.
+In 1949 Mayer, and independently Otto Haxel, Hans Jensen and Hans Suess,
+found the missing ingredient: a strong spin-orbit force
+:math:`V_{\ell s}(r)\,\boldsymbol\ell\cdot\mathbf s` that splits each
+orbit into :math:`j = \ell \pm 1/2` and pushes the
+:math:`j = \ell + 1/2` member of the highest-:math:`\ell` orbit of each
+oscillator shell down into the shell below. The :math:`1f_{7/2}`,
+:math:`1g_{9/2}`, :math:`1h_{11/2}` and :math:`1i_{13/2}` intruders then
+close shells at exactly the observed magic numbers. The same level
+scheme gives the ground-state spin and parity of an odd-:math:`A`
+nucleus from its last nucleon alone: :math:`5/2^+` for oxygen-17
+(:math:`1d_{5/2}`) and :math:`9/2^+` for lead-209 (:math:`2g_{9/2}`).
+Mayer and Jensen shared the 1963 Nobel Prize for it.
+
+*Implementation:* :func:`physicskit.particle.nuclear.shell_model_levels`
+solves the radial Schrödinger equation of a nucleon in an oscillator or
+a Woods-Saxon well with a Thomas spin-orbit term, using
+:class:`~physicskit.quantum.core.eigensolvers.NumerovSolver`.
+:func:`~physicskit.particle.nuclear.shell_closures` reads off the magic
+numbers from the gaps, and
+:func:`~physicskit.particle.nuclear.last_nucleon_spin_parity` the
+:math:`j^\pi` of the odd nucleon.
+
+*References:* M. G. Mayer, "On Closed Shells in Nuclei," Phys. Rev. 74,
+235-239 (1948), and "On Closed Shells in Nuclei. II," Phys. Rev. 75,
+1969-1970 (1949). O. Haxel, J. H. D. Jensen and H. E. Suess, "On the
+'Magic Numbers' in Nuclear Structure," Phys. Rev. 75, 1766 (1949). K. S.
+Krane, *Introductory Nuclear Physics* (Wiley, 1988), section 5.1.
+
+.. minigallery:: ../../examples/particle/nuclear/plot_06_nuclear_shell_model.py
+
 1956 -- Cowan and Reines: Direct Detection of the Neutrino
 ------------------------------------------------------------
 
@@ -1015,6 +1097,77 @@ energy -- that every Mandelstam-variable calculation relies on.
 *References:* S. Mandelstam, Phys. Rev. 112, 1344-1360 (1958).
 
 .. minigallery:: ../../examples/particle/kinematics/plot_03_mandelstam_variables.py
+
+1961 -- Gell-Mann and Ne'eman: The Eightfold Way
+--------------------------------------------------
+
+By 1960 the accelerators had produced dozens of strongly interacting
+particles with no evident order. Murray Gell-Mann and, independently,
+Yuval Ne'eman sorted them by isospin projection :math:`I_3` and
+hypercharge :math:`Y = B + S` and found that they fill the
+representations of the group SU(3). The eight spin-1/2 baryons, from
+the nucleon to the :math:`\Xi`, make a hexagon with two states at its
+centre; the pseudoscalar mesons make the same hexagon with an extra
+singlet; the spin-3/2 baryons make a ten-member triangle. Gell-Mann
+named the scheme the Eightfold Way after the octets. The symmetry is
+broken, since the members of a multiplet do not share one mass, but
+breaking it to first order relates the masses. For the baryon octet it
+gives the Gell-Mann-Okubo formula,
+:math:`2(m_N + m_\Xi) = 3m_\Lambda + m_\Sigma`, which predicts the
+:math:`\Lambda` within 1%.
+
+*Implementation:* :func:`physicskit.particle.quark_model.weight_diagram`
+places each member of :data:`~physicskit.particle.quark_model.BARYON_OCTET`,
+:data:`~physicskit.particle.quark_model.BARYON_DECUPLET` or
+:data:`~physicskit.particle.quark_model.MESON_NONET` at its
+:math:`(I_3, Y)`, from the quantum numbers that
+:func:`~physicskit.particle.quark_model.quark_quantum_numbers` adds up,
+and :func:`~physicskit.particle.quark_model.gell_mann_okubo` evaluates
+the octet mass relation.
+
+*References:* M. Gell-Mann, "The Eightfold Way: A Theory of Strong
+Interaction Symmetry," Caltech Synchrotron Laboratory report CTSL-20
+(1961); Y. Ne'eman, "Derivation of strong interactions from a gauge
+invariance," Nucl. Phys. 26, 222-229 (1961). S. Okubo, Prog. Theor.
+Phys. 27, 949-966 (1962).
+
+.. minigallery:: ../../examples/particle/quark_model/plot_01_eightfold_way_octet.py
+
+1964 -- Gell-Mann and Zweig: Quarks, and the Omega-Minus at Brookhaven
+------------------------------------------------------------------------
+
+Nine spin-3/2 baryons were known in 1962, and they filled all but the
+tip of the SU(3) decuplet triangle. Their masses rose by about 150 MeV
+per unit of strangeness, so Gell-Mann predicted a tenth member with
+strangeness :math:`-3` near 1680 MeV. It would be too light to decay
+strongly, so it would leave a visible track. In 1964 Barnes and
+collaborators found it in the Brookhaven 80-inch bubble chamber: the
+:math:`\Omega^-`, at 1672 MeV. The same year Gell-Mann and George Zweig
+explained why SU(3) worked: the hadrons are built from three
+constituents, the up, down and strange quarks, with baryons as
+:math:`qqq` and mesons as :math:`q\bar q`. The :math:`\Omega^-` is
+:math:`sss`, and the decuplet's equal spacing is the strange quark's
+extra mass. Taken literally, quarks also predict magnetic moments.
+Adding the quarks' Dirac moments with the symmetric spin-flavour
+wavefunction gives :math:`\mu_n/\mu_p = -2/3`, with no free parameters,
+against the measured :math:`-0.685` (Beg, Lee and Pais, 1964).
+
+*Implementation:* :func:`physicskit.particle.quark_model.decuplet_equal_spacing`
+predicts the :math:`\Omega^-` mass from the other decuplet rows, and
+:func:`~physicskit.particle.quark_model.baryon_magnetic_moment` computes
+octet and decuplet magnetic moments from constituent quark masses.
+
+*References:* M. Gell-Mann, "A schematic model of baryons and mesons,"
+Phys. Lett. 8, 214-215 (1964); G. Zweig, CERN reports 8182/TH.401 and
+8419/TH.412 (1964). V. E. Barnes et al., "Observation of a Hyperon with
+Strangeness Minus Three," Phys. Rev. Lett. 12, 204-206 (1964). M. A. B.
+Beg, B. W. Lee and A. Pais, Phys. Rev. Lett. 13, 514-517 (1964). D.
+Griffiths, *Introduction to Elementary Particles*, 2nd ed. (Wiley-VCH,
+2008), sections 1.8 and 5.6.
+
+.. minigallery::
+   ../../examples/particle/quark_model/plot_02_omega_minus_prediction.py
+   ../../examples/particle/quark_model/plot_03_quark_magnetic_moments.py
 
 1964 -- Cronin and Fitch: Discovery of CP Violation in Neutral Kaon Decay
 ---------------------------------------------------------------------------
