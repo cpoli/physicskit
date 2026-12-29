@@ -5,21 +5,13 @@ import sys
 from importlib.metadata import version as _pkg_version
 from pathlib import Path
 
-import matplotlib
-
 sys.path.insert(0, os.path.abspath("../.."))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 
+import gallery_cache  # noqa: E402  (docs/gallery_cache.py)
 
-# The cosmic-web formation animation (a 120x120-particle scatter animated
-# over 60 frames) embeds just over Matplotlib's default 20MB HTML5-video
-# limit, silently dropping trailing frames. Sphinx-Gallery's built-in
-# "matplotlib" reset_modules entry calls plt.rcdefaults() before *every*
-# example script runs, which would immediately undo a plain module-level
-# rcParams assignment here, so the raised limit has to be reapplied as a
-# reset_modules callable of its own, ordered right after "matplotlib".
-def _raise_animation_embed_limit(gallery_conf, fname):
-    matplotlib.rcParams["animation.embed_limit"] = 50
-
+# Before anything imports numba: its own cache misses edits to a callee in another file.
+gallery_cache.use_numba_cache()
 
 project = "physicskit"
 copyright = "2026, physicskit contributors"
@@ -190,7 +182,16 @@ sphinx_gallery_conf = {
     # instead embeds every frame as its own full-resolution base64 PNG,
     # which is why two gallery pages previously reached ~50MB each.
     "matplotlib_animations": (True, "html5"),
-    "reset_modules": ("matplotlib", "seaborn", _raise_animation_embed_limit),
+    # gallery_cache.trace records what each example runs, so that only a change to it
+    # reruns the example. Named by strings, because Sphinx rebuilds every page when a
+    # value here cannot be pickled.
+    "reset_modules": (
+        "matplotlib",
+        "seaborn",
+        "gallery_reset.raise_animation_embed_limit",
+        "gallery_cache.trace",
+    ),
+    "reset_modules_order": "both",
     # Lets ".. minigallery::" (used throughout docs/source/history/) resolve
     # fully-qualified object names in addition to the file paths/globs it
     # already handles, and is required for it to not warn about falling
@@ -220,13 +221,7 @@ if _gallery_pattern:
 # means common attribute names (e.g. "dim", "ndof") are now genuinely
 # ambiguous across unrelated classes; autolinking to a single target for
 # them isn't meaningful, so treat those as non-fatal rather than broken links.
-#
-# "config.cache" is suppressed because sphinx_gallery_conf legitimately
-# contains a live callable (_raise_animation_embed_limit, above, passed
-# via reset_modules) that Sphinx's build cache cannot pickle; this only
-# disables caching for that one config value; it doesn't affect build
-# correctness.
-suppress_warnings = ["ref.python", "config.cache"]
+suppress_warnings = ["ref.python"]
 
 html_theme = "pydata_sphinx_theme"
 
@@ -334,8 +329,11 @@ def _grouped_grid(link_fn):
 
 
 def _write(path: Path, text: str):
+    # An unchanged file keeps its modification time, or Sphinx rebuilds every page using it.
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
 
 
 def _generate_subpackage_docs(app):
@@ -438,5 +436,7 @@ def _homepage_at_site_root(app, pagename, templatename, context, doctree):
 
 def setup(app):
     app.connect("builder-inited", _generate_subpackage_docs)
+    # Before sphinx-gallery (priority 500) decides which examples to skip.
+    app.connect("builder-inited", gallery_cache.refresh, priority=100)
     # After the theme and sphinxext-opengraph have set their own URLs.
     app.connect("html-page-context", _homepage_at_site_root, priority=900)

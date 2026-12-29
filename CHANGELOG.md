@@ -110,6 +110,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and gallery examples, marked covered, partly covered, missing (with
   the ROADMAP item that fills it) or covered by a sibling kit.
 
+### Changed
+
+- Building the documentation runs only the new gallery examples and those that ran code
+  changed since; the other plots are reused.
+
 ### Removed
 
 - CI no longer builds or deploys the docs: the `Docs` workflow

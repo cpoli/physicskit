@@ -33,8 +33,9 @@ MPLBACKEND=Agg pytest --doctest-modules physicskit \
 # type check (blocking in CI -- see below)
 mypy
 
-# docs (re-executes examples/*/plot_*.py via sphinx-gallery -- the only way
-# to catch a broken example; do this if you touch docs/ or examples/)
+# docs (sphinx-gallery executes the examples/*/plot_*.py that are new, or that ran
+# code changed since (docs/gallery_cache.py) -- the only way to catch a broken
+# example; do this if you touch docs/ or examples/)
 pip install -e ".[docs]"
 cd docs && make html
 ```

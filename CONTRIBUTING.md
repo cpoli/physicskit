@@ -43,15 +43,16 @@ pytest benchmarks --benchmark-compare     # on your branch
 
 If you touch anything under `docs/` or add/modify an example in
 `examples/`, also build the docs locally before opening a PR (this
-re-executes every changed `examples/*/plot_*.py` script via
-sphinx-gallery, which is the only way to catch a broken example):
+executes, via sphinx-gallery, every `examples/*/plot_*.py` script that is new
+or that ran code you have since changed, which is the only way to catch a
+broken example; delete `docs/source/api/gallery` to run them all):
 
 ```bash
 pip install -e ".[docs]"
 cd docs && make html
 ```
 
-To execute only the examples your branch affects:
+To choose the examples from a git diff instead, whatever the last build ran:
 
 ```bash
 export PHYSICSKIT_GALLERY_PATTERN="$(git diff --name-only main... | python docs/select_examples.py)"
