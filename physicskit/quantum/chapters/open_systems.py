@@ -625,7 +625,7 @@ def apply_kraus(rho: np.ndarray, kraus: Sequence[np.ndarray]) -> np.ndarray:
     True
     """
     rho = np.asarray(rho, dtype=complex)
-    return sum(E @ rho @ E.conj().T for E in _as_ops(kraus))
+    return np.sum([E @ rho @ E.conj().T for E in _as_ops(kraus)], axis=0)
 
 
 def is_trace_preserving(kraus: Sequence[np.ndarray], atol: float = 1e-12) -> bool:

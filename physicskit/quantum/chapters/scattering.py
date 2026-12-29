@@ -357,7 +357,8 @@ def partial_wave_amplitude(theta: np.ndarray, k: float, deltas: np.ndarray) -> n
     deltas = np.asarray(deltas, dtype=float)
     ells = np.arange(len(deltas))
     coeff = (2 * ells + 1) * np.exp(1j * deltas) * np.sin(deltas) / k
-    return sum(c * eval_legendre(ell, cos_t) for ell, c in zip(ells, coeff))
+    terms = (c * eval_legendre(ell, cos_t) for ell, c in zip(ells, coeff))
+    return sum(terms, start=np.zeros(cos_t.shape, dtype=complex))
 
 
 def partial_wave_cross_section(k: float, deltas: np.ndarray) -> float:
