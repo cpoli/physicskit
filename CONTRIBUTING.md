@@ -20,8 +20,8 @@ pre-commit install
 ```bash
 ruff check .                 # lint
 ruff format .                # format
-MPLBACKEND=Agg pytest -q     # unit tests
-MPLBACKEND=Agg pytest --doctest-modules physicskit \
+MPLBACKEND=Agg pytest -q -n auto --dist worksteal  # unit tests
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules physicskit \
     --ignore-glob="*/tests/*" \
     --ignore=physicskit/chaos/visualizers/viewer3d.py   # docstring examples
 mypy                         # type check (blocking)

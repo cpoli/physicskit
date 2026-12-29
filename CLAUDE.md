@@ -26,7 +26,7 @@ pytest physicskit/classical/tests/test_conservation.py::test_energy_conserved -q
 
 # docstring examples (every subpackage's doctests; pyvista's 3D viewer is
 # optional and excluded rather than installed as a hard test dependency)
-MPLBACKEND=Agg pytest --doctest-modules physicskit \
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules physicskit \
     --ignore-glob="*/tests/*" \
     --ignore=physicskit/chaos/visualizers/viewer3d.py
 

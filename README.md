@@ -164,12 +164,12 @@ subpackage computes in its field's natural units (`astro`: G = 1;
 Tests live alongside each subpackage, at `physicskit/<name>/tests/`.
 
 ```bash
-pytest                                              # everything
+pytest -n auto --dist worksteal                     # everything
 pytest physicskit/rmt/tests                         # a single subpackage
 
 # docstring examples, across every subpackage (pyvista's 3D viewer is
 # optional and skipped rather than installed as a hard test dependency):
-MPLBACKEND=Agg pytest --doctest-modules physicskit \
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules physicskit \
     --ignore-glob="*/tests/*" \
     --ignore=physicskit/chaos/visualizers/viewer3d.py
 ```
