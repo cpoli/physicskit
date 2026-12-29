@@ -21,6 +21,9 @@ ruff format .
 # unit tests -- everything (parallelized across cores via pytest-xdist,
 # ~45s vs ~250s serial on a 10-core machine; worksteal rebalances the slow tail), or a single subpackage / file / test
 MPLBACKEND=Agg pytest -q -n auto --dist worksteal
+# only the tests affected by your changes since the record was written (what CI runs on a
+# push; add the same two options to the doctest command, with another record)
+MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal
 pytest physicskit/rmt/tests
 pytest physicskit/classical/tests/test_conservation.py::test_energy_conserved -q
 
@@ -40,7 +43,7 @@ pip install -e ".[docs]"
 cd docs && make html
 ```
 
-All of lint, unit tests, doctests, and mypy run in CI (`.github/workflows/ci.yml`); tests and doctests run across Python 3.10-3.15 on Linux and macOS.
+All of lint, unit tests, doctests, and mypy run in CI (`.github/workflows/ci.yml`); tests and doctests run across Python 3.10-3.15 on Linux and macOS. A push or PR runs only the affected tests (`docs/affected_tests.py`); the full suite, with coverage, runs nightly and before a release.
 
 ## Architecture
 
