@@ -40,6 +40,8 @@ INPUTS = (
     "docs/affected_tests.py",
     "docs/gallery_cache.py",
 )
+# Their tests run them on packages made for the purpose, so only the file itself matters.
+OWN_TESTS = ("test_affected_tests.py", "test_gallery_cache.py")
 STDLIB = os.path.dirname(os.__file__)
 # These read the repository's files for their own purposes, not for the test's.
 TOOLS = ("_pytest", "coverage", "hypothesis", "numba")
@@ -307,7 +309,7 @@ class Affected:
             yield
         if item.nodeid not in self.failed:
             needs = self._needs(item, seen)
-            if not seen.untracked:
+            if not seen.untracked or item.path.name in OWN_TESTS:
                 self.tests[item.nodeid] = [self._own_hash(item), sorted(needs)]
 
     @pytest.hookimpl(hookwrapper=True)
@@ -400,8 +402,9 @@ def pytest_addoption(parser):
     parser.addoption("--affected", metavar="RECORD", help="run only the tests affected since this record was written")
 
 
-@pytest.hookimpl(trylast=True)
-def pytest_configure(config):
+@pytest.hookimpl(trylast=True)  # the recorder imports the package, which coverage must see
+def pytest_sessionstart(session):
+    config = session.config
     if not config.getoption("affected"):
         return
     record = Path(config.getoption("affected"))

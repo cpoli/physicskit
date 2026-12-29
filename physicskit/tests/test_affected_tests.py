@@ -1,5 +1,6 @@
 """docs/affected_tests.py: a test is skipped only while everything it uses is unchanged."""
 
+import json
 import os
 import re
 import subprocess
@@ -9,7 +10,7 @@ from pathlib import Path
 import pytest
 
 DOCS = Path(__file__).resolve().parents[2] / "docs"
-if not (DOCS / "affected_tests.py").is_file():
+if not (DOCS / "affected_tests.py").is_file():  # pragma: no cover - not in a wheel
     pytest.skip("needs the source tree", allow_module_level=True)
 
 FILES = {
@@ -144,6 +145,15 @@ def test_nothing_changed_runs_nothing(tree):
     assert run(tree) == (0, set())
 
 
+def test_the_plugins_own_tests_run_only_when_changed(tree):
+    own = tree / "toykit/tests/test_gallery_cache.py"
+    (tree / "toykit/tests/test_b.py").rename(own)
+    assert run(tree) == (0, A | FIXTURE | ALWAYS)
+    assert run(tree) == (0, set())
+    edit(tree, "toykit/tests/test_gallery_cache.py", '"-c", ""', '"-c", "1"')
+    assert run(tree) == (0, FIXTURE | ALWAYS)
+
+
 @pytest.mark.parametrize(
     ("name", "old", "new", "affected"),
     [
@@ -207,6 +217,15 @@ def test_workers_share_one_record(tree):
     pytest.importorskip("xdist")
     assert run(tree, "-n", "2")[0] == 0
     assert run(tree) == (0, ALWAYS)
+
+
+@pytest.mark.parametrize("workers", ["0", "2"])
+def test_coverage_sees_the_package_being_imported(tree, workers):
+    pytest.importorskip("xdist")
+    pytest.importorskip("pytest_cov")
+    assert run(tree, "-n", workers, "--cov=toykit", "--cov-report=json")[0] == 0
+    files = json.loads((tree / "coverage.json").read_text())["files"]
+    assert 2 in files["toykit/ops.py"]["executed_lines"]
 
 
 def test_doctests(tree):
