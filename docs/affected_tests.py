@@ -7,8 +7,9 @@ The first run runs everything and writes the record: for each test that passed, 
 package code and data files it used, found the way ``gallery_cache.py`` finds them for
 the documentation's examples, with a hash of each. The next run with the same record
 skips the tests for which all of these are the same, and updates the record. A test runs
-if it is new, failed last time, started another process (whose code is not seen), or if
-its own file, a ``conftest.py`` or helper module next to it, or its docstring changed.
+if it is new or failed last time, or if its own file, a ``conftest.py``, a helper module
+it uses, or its docstring changed. It always runs if it started another process, listed a
+folder of the repository or read a file outside the package, which are not tracked.
 Everything runs if the Python version, a dependency's version or one of ``INPUTS`` changed.
 
 What this cannot see is a change outside the package that these do not cover, such as a
@@ -18,8 +19,11 @@ does every night and before a release is there for that.
 
 from __future__ import annotations
 
+import ast
 import contextlib
+import importlib
 import json
+import os
 import sys
 import threading
 from collections.abc import Iterator
@@ -36,6 +40,21 @@ INPUTS = (
     "docs/affected_tests.py",
     "docs/gallery_cache.py",
 )
+STDLIB = os.path.dirname(os.__file__)
+# These read the repository's files for their own purposes, not for the test's.
+TOOLS = ("_pytest", "coverage", "hypothesis", "numba")
+
+
+def reader(frame) -> tuple[str, bool]:
+    """The file of the code that called the standard library, and if that was to import or quote code."""
+    source = False
+    while frame:
+        file = frame.f_code.co_filename
+        if not file.startswith("<frozen ") and (not file.startswith(STDLIB) or "site-packages" in file):
+            return file, source
+        source |= file.startswith("<frozen importlib") or os.path.basename(file) == "linecache.py"
+        frame = frame.f_back
+    return "", source
 
 
 class Seen:
@@ -44,12 +63,12 @@ class Seen:
     def __init__(self) -> None:
         self.calls: set[tuple[str, int]] = set()
         self.files: set[str] = set()
-        self.spawned = False
+        self.untracked = False
 
     def add(self, other: Seen) -> None:
         self.calls |= other.calls
         self.files |= other.files
-        self.spawned |= other.spawned
+        self.untracked |= other.untracked
 
 
 class Recorder(gallery_cache._Recorder):
@@ -60,13 +79,40 @@ class Recorder(gallery_cache._Recorder):
     def __init__(self, source: gallery_cache.Source) -> None:
         self.seen = Seen()
         super().__init__(source)
+        self.root = str(source.root) + os.sep
+        found = importlib.import_module(source.package).__file__ or ""
+        if not os.path.abspath(found).startswith(self.prefix):  # nothing would be seen to run
+            raise pytest.UsageError(f"--affected needs {source.package} from {self.prefix}, not {found}")
         self._modules = 0
         self._caches: list = []
 
     def _on_audit(self, event, args):
-        super()._on_audit(event, args)
-        if self.active and event in ("subprocess.Popen", "os.fork", "os.posix_spawn"):
-            self.seen.spawned = True
+        if not self.active:
+            return
+        if event in ("subprocess.Popen", "os.fork", "os.posix_spawn"):
+            self.seen.untracked = True
+        elif event in ("open", "os.listdir", "os.scandir"):
+            listing = event != "open"
+            if isinstance(args[0], int) or (not listing and isinstance(args[1], str) and set(args[1]) & set("wax")):
+                return
+            path = os.path.abspath(os.fsdecode(args[0] or "."))
+            environment = path.startswith(sys.prefix + os.sep) and sys.prefix.startswith(self.root)
+            if not (path + os.sep).startswith(self.root) or environment:
+                return
+            by, source = reader(sys._getframe(1))
+            if any(f"{os.sep}{tool}{os.sep}" in by for tool in TOOLS) or ("__pycache__" in path and not source):
+                return
+            if listing:
+                self.seen.untracked |= not source
+            elif path.startswith(self.prefix):
+                if not source:
+                    self.seen.files.add(path)
+            elif not source or not self.imported(path):
+                self.seen.untracked = True
+
+    def imported(self, path: str) -> bool:
+        """If a file outside the package is a test's helper module, which ``Affected._code`` covers."""
+        return "tests" in Path(path).relative_to(self.root).parts
 
     def _on_profile(self, frame, event, arg):
         if event == "call":
@@ -124,6 +170,8 @@ class Affected:
         self.fixtures: dict[object, Seen] = {}
         self.static: dict[object, set[str]] = {}
         self.own: dict[str, str] = {}
+        self.files: dict[Path, set[Path]] = {}
+        self.imports: dict[Path, set[Path]] = {}
         self.failed: set[str] = set()
         self.tests: dict[str, list] = {}
         self.selected: list[str] = []
@@ -142,8 +190,44 @@ class Affected:
             examples = "".join(e.source for e in item.dtest.examples)
             module = ".".join(item.path.relative_to(self.source.root).with_suffix("").parts)
             return item.nodeid, f"from {module.removesuffix('.__init__')} import *\n{examples}"
-        helpers = sorted(p for p in item.path.parent.glob("*.py") if not p.name.startswith("test_"))
-        return item.path, "\n".join(p.read_text(encoding="utf-8") for p in (*helpers, item.path))
+        return item.path, "\n".join(p.read_text(encoding="utf-8") for p in sorted(self._files(item.path)))
+
+    def _files(self, test: Path) -> set[Path]:
+        """A test file, the helpers and ``conftest.py`` files it can use, and all that these import."""
+        if test not in self.files:
+            folders = [d for d in test.parents if d.is_relative_to(self.source.root)]
+            helpers = [p for p in test.parent.glob("*.py") if not p.name.startswith("test_")]
+            self.files[test] = self._with_imports([test, *helpers, *(d / "conftest.py" for d in folders)])
+        return self.files[test]
+
+    def _with_imports(self, todo: list[Path]) -> set[Path]:
+        found: set[Path] = set()
+        while todo:
+            path = todo.pop()
+            if path not in found and path.is_file():
+                found.add(path)
+                todo += self._imports(path)
+        return found
+
+    def _imports(self, path: Path) -> Iterator[Path]:
+        """The files a test file imports that are not the package's code, which is tracked."""
+        root = self.source.root
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                names, folders = [a.name for a in node.names], [root, path.parent]
+            elif isinstance(node, ast.ImportFrom):
+                module = f"{node.module}." if node.module else ""
+                names = [module.rstrip("."), *(module + a.name for a in node.names)]
+                folders = [path.parents[node.level - 1]] if node.level else [root, path.parent]
+            else:
+                continue
+            for folder in folders:
+                for name in filter(None, names):
+                    file = folder.joinpath(*name.split(".")).with_suffix(".py")
+                    if file.is_file() and file.is_relative_to(root):
+                        parts = file.relative_to(root).parts
+                        if parts[0] != self.source.package or "tests" in parts:
+                            yield file
 
     def _own_hash(self, item: pytest.Item) -> str:
         key, code = self._code(item)
@@ -158,13 +242,21 @@ class Affected:
             for definition in definitions:
                 seen.add(self.fixtures.get(definition, Seen()))
         seen.add(self.collected.get(item.path, Seen()))
+        if not isinstance(item, pytest.DoctestItem):
+            # A file imported by several test files runs only for the first of them.
+            for path in self.collected:
+                if path not in self.imports:
+                    self.imports[path] = self._with_imports([path])
+            files = self.imports[item.path]
+            for path, imported in self.collected.items():
+                if not files.isdisjoint(self.imports[path]):
+                    seen.calls |= imported.calls
         root = self.source.root
         units = {self.source.unit_at(Path(file).relative_to(root).as_posix(), line) for file, line in seen.calls}
         key, code = self._code(item)
         if key not in self.static:
             self.static[key] = set(self.source.closure(code, []))
-        files = {Path(f).relative_to(root).as_posix() for f in seen.files}
-        data = {f for f in files if not f.endswith((".py", ".pyc")) and "__pycache__" not in f}
+        data = {Path(f).relative_to(root).as_posix() for f in seen.files}
         return self.static[key] | set(self.source.closure("", {u for u in units if u})) | data
 
     # --- Choosing the tests ---
@@ -215,7 +307,7 @@ class Affected:
             yield
         if item.nodeid not in self.failed:
             needs = self._needs(item, seen)
-            if not seen.spawned:
+            if not seen.untracked:
                 self.tests[item.nodeid] = [self._own_hash(item), sorted(needs)]
 
     @pytest.hookimpl(hookwrapper=True)

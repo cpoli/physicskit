@@ -175,8 +175,9 @@ MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules physicskit \
 ```
 
 Both commands, plus `ruff check`/`ruff format --check`, run in CI on
-every PR (`.github/workflows/ci.yml`) across Python 3.10-3.15 on Linux and
-macOS, as does `mypy` on the whole package. See [CONTRIBUTING.md](CONTRIBUTING.md) before
+every PR (`.github/workflows/ci.yml`) across Python 3.10-3.15, for the tests
+that the PR affects, as does `mypy` on the whole package. Every test runs
+nightly and before a release, on Linux and macOS. See [CONTRIBUTING.md](CONTRIBUTING.md) before
 opening a PR.
 
 Performance benchmarks for the shared integrators and three representative

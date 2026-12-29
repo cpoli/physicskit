@@ -1,8 +1,9 @@
 name: CI
 
 # A push or pull request runs only the tests that its changes affect
-# (docs/affected_tests.py). The full suite, with coverage, runs every night,
-# before a release (release.yml), and by hand (Actions → CI → Run workflow).
+# (docs/affected_tests.py), on Linux. The full suite, with coverage and on macOS
+# too, runs every night, before a release (release.yml), and by hand (Actions →
+# CI → Run workflow).
 on:
   push:
     branches: [main]
@@ -47,7 +48,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macOS only in full runs: GitHub has few Macs, and drops the jobs that
+        # wait too long for one.
+        os: ${{ fromJSON((github.event_name == 'schedule' || inputs.full) && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
     # One BLAS and numba thread per pytest-xdist worker, or the workers compete for the cores.
     env:
@@ -98,7 +101,7 @@ jobs:
       - run: MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/doctest.json -n auto --dist worksteal --doctest-modules physicskit --ignore-glob="*/tests/*" --ignore=physicskit/chaos/visualizers/viewer3d.py -q
       # Also after a failure: the failed tests are not in the record, so they run again.
       - uses: actions/cache/save@v5
-        if: always()
+        if: always() && matrix.os != 'macos-latest'
         with:
           path: .affected
           key: tests-${{ matrix.os }}-py${{ matrix.python-version }}-${{ github.run_id }}-${{ github.run_attempt }}

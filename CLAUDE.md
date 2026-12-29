@@ -43,7 +43,7 @@ pip install -e ".[docs]"
 cd docs && make html
 ```
 
-All of lint, unit tests, doctests, and mypy run in CI (`.github/workflows/ci.yml`); tests and doctests run across Python 3.10-3.15 on Linux and macOS. A push or PR runs only the affected tests (`docs/affected_tests.py`); the full suite, with coverage, runs nightly and before a release.
+All of lint, unit tests, doctests, and mypy run in CI (`.github/workflows/ci.yml`); tests and doctests run across Python 3.10-3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
 
 ## Architecture
 

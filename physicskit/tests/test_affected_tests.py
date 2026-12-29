@@ -70,6 +70,42 @@ def test_spawns():
 """,
 }
 ALWAYS = {"test_spawns"}  # what another process runs is not seen
+# More files, for the tests that reach outside their own folder.
+REACHING = {
+    "conftest.py": "",
+    "notes.txt": "1",
+    "toykit/data.txt": "1",
+    "toykit/plain.py": "X = 1\n",
+    "toykit/tests/__init__.py": "",
+    "toykit/tests/test_c.py": """from pathlib import Path
+from toykit import ops
+
+SEVEN = getattr(ops, "sha" + "red")()  # not visible in the code, and run by the first import
+ROOT = Path(__file__).parents[2]
+
+def test_c():
+    assert SEVEN == 7
+
+def test_outside():
+    assert (ROOT / "notes.txt").read_text()
+
+def test_listing():
+    assert list((ROOT / "toykit").glob("*.py"))
+
+def test_data():
+    assert (ROOT / "toykit/data.txt").read_text()
+
+def test_source():
+    assert (ROOT / "toykit/plain.py").read_text()
+""",
+    "toykit/tests/test_d.py": """from toykit.tests.test_c import SEVEN
+
+def test_d():
+    assert SEVEN == 7
+""",
+}
+C = {"test_c", "test_outside", "test_listing", "test_data", "test_source"}
+UNTRACKED = {"test_outside", "test_listing"} | ALWAYS
 FIXTURE = {"test_fixture_first", "test_fixture_again"}
 A = {"test_used", "test_cached", "test_direct"}
 
@@ -127,6 +163,33 @@ def test_an_edit_runs_the_tests_that_use_it(tree, name, old, new, affected):
     edit(tree, name, old, new)
     assert run(tree) == (0, affected | ALWAYS)
     assert run(tree) == (0, ALWAYS)
+
+
+@pytest.mark.parametrize(
+    ("name", "old", "new", "affected"),
+    [
+        ("conftest.py", "", "X = 1\n", A | FIXTURE | C | {"test_d"}),
+        ("toykit/tests/test_c.py", "== 7", "== 3 + 4", C | {"test_d"}),
+        ("toykit/ops.py", "return 7", "return 3 + 4", FIXTURE | C | {"test_d"}),
+        ("toykit/data.txt", "1", "2", {"test_data"}),
+        ("toykit/plain.py", "X = 1", "X = 2", {"test_source"}),
+    ],
+)
+def test_an_edit_is_seen_from_another_folder(tree, name, old, new, affected):
+    for file, text in REACHING.items():
+        (tree / file).write_text(text)
+    assert run(tree) == (0, A | FIXTURE | C | {"test_d"} | ALWAYS)
+    assert run(tree) == (0, UNTRACKED)
+    edit(tree, name, old, new)
+    assert run(tree) == (0, affected | UNTRACKED)
+
+
+def test_an_installed_copy_is_refused(tree):
+    (tree / "elsewhere").mkdir()
+    (tree / "toykit").rename(tree / "elsewhere/toykit")
+    (tree / "toykit").mkdir()
+    (tree / "conftest.py").write_text("import sys\nsys.path.insert(0, 'elsewhere')\n")
+    assert run(tree)[0] == 4
 
 
 def test_a_failure_is_rerun_until_it_passes(tree):
