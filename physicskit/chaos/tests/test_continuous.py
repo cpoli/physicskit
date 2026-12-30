@@ -291,3 +291,10 @@ def test_magnetic_pendulum_trajectory_is_finite():
     system = MagneticPendulum()
     _, states = system.trajectory(n_steps=5000, dt=0.02)
     assert np.all(np.isfinite(states))
+
+
+def test_driven_pendulum_constant_torque_adds_to_forcing():
+    """A constant torque shifts domega/dt by its value; the default is zero."""
+    system = DrivenPendulum(damping=0.5, g_over_l=1.0, A=0.0, omega_d=1.0, torque=0.7)
+    assert system.rhs(np.array([0.0, 0.0]), 0.0)[1] == pytest.approx(0.7)
+    assert DrivenPendulum().torque == 0.0

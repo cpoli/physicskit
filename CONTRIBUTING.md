@@ -20,16 +20,17 @@ pre-commit install
 ```bash
 ruff check .                 # lint
 ruff format .                # format
-MPLBACKEND=Agg pytest -q     # unit tests
-MPLBACKEND=Agg pytest --doctest-modules physicskit \
+MPLBACKEND=Agg pytest -q -n auto --dist worksteal  # unit tests
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules physicskit \
     --ignore-glob="*/tests/*" \
     --ignore=physicskit/chaos/visualizers/viewer3d.py   # docstring examples
 mypy                         # type check (blocking)
 ```
 
 All of these run in CI (`.github/workflows/ci.yml`) on every PR, across
-Python 3.10-3.14 on Linux and macOS — see "Type checking" below for
-what `mypy` covers.
+Python 3.10-3.15 — see "Type checking" below for what `mypy` covers. A PR
+runs only the tests that its changes affect (`docs/affected_tests.py`), on
+Linux; every test runs nightly and before a release, on macOS too.
 
 If your change could affect performance (an integrator, a hot loop, a
 solver), compare the benchmarks before and after on your own machine —
@@ -43,16 +44,16 @@ pytest benchmarks --benchmark-compare     # on your branch
 
 If you touch anything under `docs/` or add/modify an example in
 `examples/`, also build the docs locally before opening a PR (this
-re-executes every changed `examples/*/plot_*.py` script via
-sphinx-gallery, which is the only way to catch a broken example):
+executes, via sphinx-gallery, every `examples/*/plot_*.py` script that is new
+or that ran code you have since changed, which is the only way to catch a
+broken example; delete `docs/source/api/gallery` to run them all):
 
 ```bash
 pip install -e ".[docs]"
 cd docs && make html
 ```
 
-To execute only the examples your branch affects, as the `Docs`
-workflow does on a PR:
+To choose the examples from a git diff instead, whatever the last build ran:
 
 ```bash
 export PHYSICSKIT_GALLERY_PATTERN="$(git diff --name-only main... | python docs/select_examples.py)"
@@ -61,13 +62,10 @@ make -C docs html
 
 `docs/select_examples.py` selects the examples the diff changes, plus
 every example that imports a changed `physicskit` module, directly or
-through other modules. A change to `docs/source/conf.py`,
-`pyproject.toml` or the `Docs` workflow selects the whole gallery. A PR
-diffs against its base and a push to `main` against the commit of the
-last passing `main` build; the examples neither selects come from that
-build's cached gallery. The nightly run, and a run started by hand,
-execute all of them; the nightly run skips the build when a full build
-already passed on the same sources and installed package versions.
+through other modules. A change to `docs/source/conf.py` or
+`pyproject.toml` selects the whole gallery. CI does not build the docs,
+so run the full build locally before a change that touches many
+examples.
 
 Every gallery example must check the physics it shows. End the script
 with a `Check` cell (`# %%`, then `# Check` / `# -----`) holding one or
@@ -234,16 +232,16 @@ does the rest.
 The workflow fails before publishing anything if the tag, `__version__`
 and `CITATION.cff` disagree. It then publishes to PyPI (trusted
 publishing, no token), creates the GitHub Release with that CHANGELOG
-section as its notes, and rebuilds `gh-pages`. Zenodo archives each
-GitHub Release with its own DOI. The Release and the docs deploy depend
+section as its notes. Zenodo archives each
+GitHub Release with its own DOI. The Release depends
 only on the build, so a failed PyPI upload still leaves a Release and a
 DOI; rerun the failed job once it is fixed.
 
 To test the pipeline before a real tag, run the workflow by hand
 (Actions → Release → Run workflow, or `gh workflow run release.yml`). It
 builds `__version__` as `X.Y.Z.dev<run id>` and publishes that to
-TestPyPI only. Between releases, `docs.yml` redeploys
-`gh-pages` after every push to `main` whose gallery build passes.
+TestPyPI only. CI does not build or deploy the docs; `gh-pages` is
+updated by hand from a local build.
 
 ## Reporting bugs / requesting features
 

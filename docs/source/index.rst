@@ -49,13 +49,13 @@ re-deriving the plumbing every time:
      :alt: The FPUT recurrence, a Hénon-Heiles Poincaré section, and the Dzhanibekov effect
      :width: 100%
 
-- :mod:`physicskit.condensed` -- tight-binding models, topological band theory, superconductivity
+- :mod:`physicskit.condensed` -- tight-binding models, topological band theory, semiconductors, magnetism, superconductivity
 
   .. image:: _static/images/readme_condensed.png
      :alt: The Hofstadter butterfly, Haldane ribbon edge states, and SSH zero modes
      :width: 100%
 
-- :mod:`physicskit.fields` -- electrodynamics (FDTD), solitons, BEC vortex lattices
+- :mod:`physicskit.fields` -- electrostatics, induction, radiation, fields in matter, electrodynamics (FDTD), solitons, BEC vortex lattices
 
   .. image:: _static/images/readme_fields.png
      :alt: KdV soliton fission, FDTD dipole radiation, and a BEC vortex-antivortex pair
@@ -67,13 +67,15 @@ re-deriving the plumbing every time:
      :alt: Kelvin-Helmholtz roll-up, a von Kármán vortex street, and flow past a spinning cylinder
      :width: 100%
 
+- :mod:`physicskit.nuclear` -- radioactivity, alpha and gamma decay, the Mössbauer effect, the liquid-drop and shell models, the deuteron, nuclear reactions, fission, stopping power
+
 - :mod:`physicskit.optics` -- ray/wave/Gaussian-beam optics, Wigner functions, Jaynes-Cummings dynamics
 
   .. image:: _static/images/readme_optics.png
      :alt: Young's double-slit fringes, a Laguerre-Gauss vortex beam, and the Wigner function of a Fock state
      :width: 100%
 
-- :mod:`physicskit.particle` -- relativistic kinematics, two-body decays, scattering, nuclear physics
+- :mod:`physicskit.particle` -- relativistic kinematics, two-body decays, scattering, the quark model, the weak interaction
 
   .. image:: _static/images/readme_particle.png
      :alt: A Higgs diphoton bump, the semi-empirical mass formula, and the Rutherford cross section
@@ -91,7 +93,7 @@ re-deriving the plumbing every time:
      :alt: A wave packet through a double slit, barrier transmission resonances, and hydrogen radial densities
      :width: 100%
 
-- :mod:`physicskit.relativity` -- numerical general relativity: black holes, lensing, gravitational waves
+- :mod:`physicskit.relativity` -- special and numerical general relativity: black holes, lensing, gravitational waves
 
   .. image:: _static/images/readme_relativity.png
      :alt: Light bending around a black hole, a ray-traced shadow, and the GW150914 chirp
@@ -161,6 +163,13 @@ Conventionally imported as ``pk``:
    :hidden:
 
    history/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Coverage
+   :hidden:
+
+   coverage/index
 
 .. toctree::
    :maxdepth: 2

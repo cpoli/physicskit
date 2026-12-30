@@ -28,6 +28,11 @@ up a velocity-dependent Coriolis term that precesses the swing plane
 without doing any work, so energy stays exactly conserved even as the
 plane of swing rotates -- the effect Leon Foucault used in 1851 to
 demonstrate Earth's rotation mechanically.
+
+:class:`DrivenDampedOscillator` is the linear oscillator with viscous
+damping and a sinusoidal drive, ``x'' + 2 beta x' + omega0**2 x =
+(F0/m) cos(omega t)``: the resonance curve, phase lag, quality factor and
+the decaying transient, all in closed form.
 """
 
 from __future__ import annotations
@@ -39,7 +44,7 @@ from numba import njit
 
 from physicskit.classical.core.base_system import HamiltonianSystem, ODESystem
 
-__all__ = ["ProjectileMotion", "KeplerSystem", "FoucaultPendulum"]
+__all__ = ["ProjectileMotion", "KeplerSystem", "FoucaultPendulum", "DrivenDampedOscillator"]
 
 
 @lru_cache(maxsize=64)
@@ -534,3 +539,185 @@ class FoucaultPendulum(ODESystem):
         x_rot = c * x - s * y
         y_rot = s * x + c * y
         return x_rot, y_rot
+
+
+@lru_cache(maxsize=64)
+def _make_driven_oscillator_deriv(omega0: float, beta: float, f0: float, omega: float):
+    @njit(cache=True)
+    def deriv(t, state):
+        out = np.empty(2)
+        out[0] = state[1]
+        out[1] = -omega0 * omega0 * state[0] - 2.0 * beta * state[1] + f0 * np.cos(omega * t)
+        return out
+
+    return deriv
+
+
+class DrivenDampedOscillator(ODESystem):
+    r"""Damped harmonic oscillator driven by a sinusoidal force.
+
+    .. math::
+
+        \ddot x + 2\beta\,\dot x + \omega_0^2 x = \frac{F_0}{m}\cos\omega t .
+
+    After the transient dies out (as :math:`e^{-\beta t}`) the motion is
+    :math:`x = A(\omega)\cos(\omega t - \delta)` with
+
+    .. math::
+
+        A(\omega) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}},
+        \qquad \tan\delta = \frac{2\beta\omega}{\omega_0^2 - \omega^2}
+
+    (Taylor, *Classical Mechanics*, Eqs. 5.64-5.65; Thornton and Marion,
+    section 3.6). The amplitude peaks at
+    :math:`\omega_R = \sqrt{\omega_0^2 - 2\beta^2}`, the lag passes
+    :math:`\pi/2` at :math:`\omega_0`, and the mean absorbed power has a
+    full width at half maximum of exactly :math:`2\beta`, so
+    :math:`Q = \omega_0/2\beta`.
+
+    Parameters
+    ----------
+    x0, v0 : float
+        Initial displacement and velocity.
+    omega0 : float, default=1.0
+        Natural (undamped) angular frequency.
+    beta : float, default=0.1
+        Damping rate (the damping force is :math:`-2m\beta\dot x`).
+    F0 : float, default=1.0
+        Drive amplitude.
+    omega : float, default=1.0
+        Drive angular frequency.
+    m : float, default=1.0
+        Mass.
+
+    Examples
+    --------
+    >>> osc = DrivenDampedOscillator(0.0, 0.0, omega0=2.0, beta=0.25, omega=2.0)
+    >>> bool(np.isclose(osc.phase_lag(), np.pi / 2))
+    True
+    >>> osc.quality_factor
+    4.0
+    """
+
+    def __init__(self, x0: float, v0: float, omega0: float = 1.0, beta: float = 0.1, F0: float = 1.0, omega: float = 1.0, m: float = 1.0):
+        self.omega0, self.beta, self.F0, self.omega, self.m = float(omega0), float(beta), float(F0), float(omega), float(m)
+        self._deriv_njit = _make_driven_oscillator_deriv(self.omega0, self.beta, self.F0 / self.m, self.omega)
+        self.x0, self.v0 = float(x0), float(v0)
+        super().__init__(np.array([x0, v0], dtype=np.float64))
+
+    def energy(self, state: np.ndarray | None = None) -> float:
+        r"""Mechanical energy :math:`\tfrac12 m v^2 + \tfrac12 m\omega_0^2 x^2` (not conserved)."""
+        state = self.state if state is None else state
+        return 0.5 * self.m * (state[1] ** 2 + self.omega0**2 * state[0] ** 2)
+
+    def amplitude_response(self, omega=None):
+        r"""Steady-state amplitude :math:`A(\omega)`; defaults to the drive frequency.
+
+        Parameters
+        ----------
+        omega : float or array_like, optional
+
+        Returns
+        -------
+        float or numpy.ndarray
+        """
+        w = self.omega if omega is None else np.asarray(omega, dtype=float)
+        return (self.F0 / self.m) / np.sqrt((self.omega0**2 - w**2) ** 2 + 4 * self.beta**2 * w**2)
+
+    def phase_lag(self, omega=None):
+        r"""Phase :math:`\delta \in [0, \pi]` by which the steady state lags the drive.
+
+        Parameters
+        ----------
+        omega : float or array_like, optional
+
+        Returns
+        -------
+        float or numpy.ndarray
+        """
+        w = self.omega if omega is None else np.asarray(omega, dtype=float)
+        return np.arctan2(2 * self.beta * w, self.omega0**2 - w**2)
+
+    def mean_power(self, omega=None):
+        r"""Time-averaged power delivered by the drive, :math:`\langle P\rangle = m\beta\,\omega^2 A^2`.
+
+        Parameters
+        ----------
+        omega : float or array_like, optional
+
+        Returns
+        -------
+        float or numpy.ndarray
+        """
+        w = self.omega if omega is None else np.asarray(omega, dtype=float)
+        return self.m * self.beta * w**2 * self.amplitude_response(w) ** 2
+
+    @property
+    def resonance_frequency(self) -> float:
+        r"""float: Frequency of maximum amplitude, :math:`\sqrt{\omega_0^2 - 2\beta^2}` (0 if overdamped past it)."""
+        return float(np.sqrt(max(self.omega0**2 - 2 * self.beta**2, 0.0)))
+
+    @property
+    def quality_factor(self) -> float:
+        r"""float: :math:`Q = \omega_0 / 2\beta`."""
+        return self.omega0 / (2 * self.beta)
+
+    def steady_state(self, t):
+        r"""The particular solution :math:`A\cos(\omega t - \delta)`.
+
+        Parameters
+        ----------
+        t : float or array_like
+
+        Returns
+        -------
+        float or numpy.ndarray
+        """
+        return self.amplitude_response() * np.cos(self.omega * np.asarray(t, dtype=float) - self.phase_lag())
+
+    def analytic_solution(self, t):
+        r"""Exact :math:`x(t)` from the initial conditions: transient plus steady state.
+
+        The transient is the free damped motion that makes up the
+        difference between the initial state and the steady state at
+        :math:`t = 0`: underdamped, critically damped or overdamped
+        according to the sign of :math:`\omega_0^2 - \beta^2`.
+
+        Parameters
+        ----------
+        t : float or array_like
+
+        Returns
+        -------
+        float or numpy.ndarray
+        """
+        t = np.asarray(t, dtype=float)
+        A, d = self.amplitude_response(), self.phase_lag()
+        c0 = self.x0 - A * np.cos(d)
+        c1 = self.v0 - A * self.omega * np.sin(d)
+        return self.steady_state(t) + self.transient(t, c0, c1)
+
+    def transient(self, t, x0: float, v0: float):
+        r"""Free damped motion :math:`\ddot x + 2\beta\dot x + \omega_0^2 x = 0` from ``(x0, v0)``.
+
+        Parameters
+        ----------
+        t : float or array_like
+        x0, v0 : float
+            Initial displacement and velocity of the transient.
+
+        Returns
+        -------
+        float or numpy.ndarray
+        """
+        t = np.asarray(t, dtype=float)
+        b, w0 = self.beta, self.omega0
+        disc = w0**2 - b**2
+        decay = np.exp(-b * t)
+        if disc > 0:
+            w1 = np.sqrt(disc)
+            return decay * (x0 * np.cos(w1 * t) + (v0 + b * x0) / w1 * np.sin(w1 * t))
+        if disc == 0:
+            return decay * (x0 + (v0 + b * x0) * t)
+        g = np.sqrt(-disc)
+        return decay * (x0 * np.cosh(g * t) + (v0 + b * x0) / g * np.sinh(g * t))

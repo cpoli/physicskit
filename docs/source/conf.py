@@ -5,21 +5,13 @@ import sys
 from importlib.metadata import version as _pkg_version
 from pathlib import Path
 
-import matplotlib
-
 sys.path.insert(0, os.path.abspath("../.."))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 
+import gallery_cache  # noqa: E402  (docs/gallery_cache.py)
 
-# The cosmic-web formation animation (a 120x120-particle scatter animated
-# over 60 frames) embeds just over Matplotlib's default 20MB HTML5-video
-# limit, silently dropping trailing frames. Sphinx-Gallery's built-in
-# "matplotlib" reset_modules entry calls plt.rcdefaults() before *every*
-# example script runs, which would immediately undo a plain module-level
-# rcParams assignment here, so the raised limit has to be reapplied as a
-# reset_modules callable of its own, ordered right after "matplotlib".
-def _raise_animation_embed_limit(gallery_conf, fname):
-    matplotlib.rcParams["animation.embed_limit"] = 50
-
+# Before anything imports numba: its own cache misses edits to a callee in another file.
+gallery_cache.use_numba_cache()
 
 project = "physicskit"
 copyright = "2026, physicskit contributors"
@@ -75,7 +67,7 @@ source_suffix = {
     ".md": "markdown",
 }
 
-# Single source of truth for the 14 physics subpackages. Every card grid
+# Single source of truth for the 15 physics subpackages. Every card grid
 # (homepage, api/index, examples/index, history/index, and the per-subpackage
 # hub pages) and the cross-link strip atop each api/examples/history page is
 # generated from this table by _generate_subpackage_docs() below, instead of
@@ -100,12 +92,12 @@ SUBPACKAGES = [
     {
         "name": "condensed",
         "category": "Quantum & Statistical",
-        "blurb": "Tight-binding models, topological band theory, superconductivity.",
+        "blurb": "Tight-binding models, topological band theory, semiconductors, magnetism, superconductivity.",
     },
     {
         "name": "fields",
         "category": "Waves & Fields",
-        "blurb": "Electrodynamics (FDTD), solitons, BEC vortex lattices.",
+        "blurb": "Electrostatics, induction, radiation, fields in matter, FDTD, solitons, BEC vortex lattices.",
     },
     {
         "name": "fluids",
@@ -116,6 +108,11 @@ SUBPACKAGES = [
         "blurb": "Potential flow, viscous flow, vortex dynamics, instabilities, compressible flow, Navier-Stokes.",
     },
     {
+        "name": "nuclear",
+        "category": "Quantum & Statistical",
+        "blurb": "Radioactivity, alpha and gamma decay, the liquid-drop and shell models, the deuteron, reactions, fission, stopping power.",
+    },
+    {
         "name": "optics",
         "category": "Waves & Fields",
         "blurb": "Ray/wave/Gaussian-beam optics and quantum optics.",
@@ -123,7 +120,7 @@ SUBPACKAGES = [
     {
         "name": "particle",
         "category": "Mechanics & Dynamics",
-        "blurb": "Relativistic kinematics, decays, scattering, nuclear physics.",
+        "blurb": "Relativistic kinematics, decays, the quark model, the weak interaction, QCD, collider physics.",
     },
     {
         "name": "plasma",
@@ -138,7 +135,7 @@ SUBPACKAGES = [
     {
         "name": "relativity",
         "category": "Mechanics & Dynamics",
-        "blurb": "Numerical general relativity: black holes, lensing, gravitational waves.",
+        "blurb": "Special and numerical general relativity: black holes, lensing, gravitational waves.",
     },
     {
         "name": "rmt",
@@ -185,7 +182,16 @@ sphinx_gallery_conf = {
     # instead embeds every frame as its own full-resolution base64 PNG,
     # which is why two gallery pages previously reached ~50MB each.
     "matplotlib_animations": (True, "html5"),
-    "reset_modules": ("matplotlib", "seaborn", _raise_animation_embed_limit),
+    # gallery_cache.trace records what each example runs, so that only a change to it
+    # reruns the example. Named by strings, because Sphinx rebuilds every page when a
+    # value here cannot be pickled.
+    "reset_modules": (
+        "matplotlib",
+        "seaborn",
+        "gallery_reset.raise_animation_embed_limit",
+        "gallery_cache.trace",
+    ),
+    "reset_modules_order": "both",
     # Lets ".. minigallery::" (used throughout docs/source/history/) resolve
     # fully-qualified object names in addition to the file paths/globs it
     # already handles, and is required for it to not warn about falling
@@ -201,12 +207,11 @@ sphinx_gallery_conf = {
     "parallel": int(os.environ.get("PHYSICSKIT_GALLERY_JOBS", os.cpu_count() or 1)),
 }
 
-# On pull requests and pushes to main, docs.yml sets this to the regex
-# from docs/select_examples.py, so only the examples a change set edits,
-# or that import a module it edits, are executed. They are re-run even when
-# their own source is unchanged, which sphinx-gallery's md5 check would
-# otherwise skip. The rest come from the cached gallery of the last main
-# build, or are rendered without output.
+# Set this to the regex from docs/select_examples.py to execute only the
+# examples a change set edits, or that import a module it edits. They are
+# re-run even when their own source is unchanged, which sphinx-gallery's
+# md5 check would otherwise skip. The rest come from the existing gallery
+# output, or are rendered without output.
 _gallery_pattern = os.environ.get("PHYSICSKIT_GALLERY_PATTERN")
 if _gallery_pattern:
     sphinx_gallery_conf["filename_pattern"] = _gallery_pattern
@@ -216,13 +221,7 @@ if _gallery_pattern:
 # means common attribute names (e.g. "dim", "ndof") are now genuinely
 # ambiguous across unrelated classes; autolinking to a single target for
 # them isn't meaningful, so treat those as non-fatal rather than broken links.
-#
-# "config.cache" is suppressed because sphinx_gallery_conf legitimately
-# contains a live callable (_raise_animation_embed_limit, above, passed
-# via reset_modules) that Sphinx's build cache cannot pickle; this only
-# disables caching for that one config value; it doesn't affect build
-# correctness.
-suppress_warnings = ["ref.python", "config.cache"]
+suppress_warnings = ["ref.python"]
 
 html_theme = "pydata_sphinx_theme"
 
@@ -234,6 +233,8 @@ html_baseurl = "https://cpoli.github.io/physicskit/"
 html_title = project
 sitemap_url_scheme = "{link}"
 sitemap_excludes = [
+    # Listed as the bare site root instead; see _homepage_at_site_root.
+    "index.html",
     "search.html",
     "genindex.html",
     "py-modindex.html",
@@ -328,8 +329,11 @@ def _grouped_grid(link_fn):
 
 
 def _write(path: Path, text: str):
+    # An unchanged file keeps its modification time, or Sphinx rebuilds every page using it.
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
 
 
 def _generate_subpackage_docs(app):
@@ -353,11 +357,12 @@ def _generate_subpackage_docs(app):
     # Category-grouped grids (Mechanics & Dynamics / Waves & Fields / Quantum
     # & Statistical / Fluids) reused by index.rst, api/index.rst,
     # examples/index.rst, and history/index.rst, so those five-plus listings
-    # of the same 14 subpackages -- and their grouping -- come from one
+    # of the same 15 subpackages -- and their grouping -- come from one
     # place instead of being hand-copied (and drifting) independently.
     _write(out / "grid_api.rst", _grouped_grid(lambda s: f"/api/{s['name']}"))
     _write(out / "grid_examples.rst", _grouped_grid(lambda s: f"/{s['examples_doc']}"))
     _write(out / "grid_history.rst", _grouped_grid(lambda s: f"/history/{s['history_doc']}"))
+    _write(out / "grid_coverage.rst", _grouped_grid(lambda s: f"/coverage/{s['name']}"))
 
     # Domain-first homepage grid: same grouping, linking to each
     # subpackage's own hub page rather than straight into a single
@@ -389,6 +394,11 @@ def _generate_subpackage_docs(app):
                     "Every public class and function.",
                     "API reference",
                 ),
+                _card(
+                    f"/coverage/{name}",
+                    "The domain's standard textbook, chapter by chapter, mapped to modules and examples.",
+                    "Textbook coverage",
+                ),
             ]
         )
         _write(hub_dir / f"{name}.rst", f"{title}\n{'=' * len(title)}\n\n{s['blurb']}\n\n{cards}")
@@ -405,9 +415,28 @@ def _generate_subpackage_docs(app):
             f":doc:`History </history/{s['history_doc']}>`",
             f":doc:`Examples </{s['examples_doc']}>`",
             f":doc:`API reference </api/{name}>`",
+            f":doc:`Textbook coverage </coverage/{name}>`",
         ]
         _write(nav_dir / f"{name}.rst", f".. container:: subpkg-nav\n\n   {' · '.join(links)}\n")
 
 
+def _homepage_at_site_root(app, pagename, templatename, context, doctree):
+    """Give the homepage the site root, not /index.html, as its one address.
+
+    External links point at the root. With index.html as the canonical URL,
+    search engines treat the root as an alternate page and don't index it.
+    """
+    if pagename != app.config.root_doc or app.builder.name != "html":
+        return
+    root = app.config.html_baseurl
+    context["pageurl"] = root
+    context["metatags"] = context.get("metatags", "").replace(f'content="{root}index.html"', f'content="{root}"')
+    app.sitemap_links.put(("", None))
+
+
 def setup(app):
     app.connect("builder-inited", _generate_subpackage_docs)
+    # Before sphinx-gallery (priority 500) decides which examples to skip.
+    app.connect("builder-inited", gallery_cache.refresh, priority=100)
+    # After the theme and sphinxext-opengraph have set their own URLs.
+    app.connect("html-page-context", _homepage_at_site_root, priority=900)

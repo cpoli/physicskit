@@ -685,6 +685,47 @@ Phil. Soc. 53, 629-641 (1957).
 
 .. minigallery:: ../../examples/statphys/percolation/plot_percolation_threshold.py
 
+1963 -- The Lieb-Liniger Bose Gas
+---------------------------------
+
+Elliott Lieb and Werner Liniger found the first exact solution of an
+interacting quantum gas: :math:`N` bosons on a line with a repulsive
+contact interaction of strength :math:`c`. Extending Bethe's 1931 ansatz,
+they wrote every eigenstate as a superposition of plane waves whose
+rapidities obey a set of coupled transcendental equations, and in the
+thermodynamic limit reduced the ground state to a single linear integral
+equation for the density of rapidities. The result depends only on the
+dimensionless coupling :math:`\gamma = c/n`, and it connects two regimes
+that had been treated separately: at weak coupling it reproduces
+Bogoliubov's theory of a weakly interacting condensate, while as
+:math:`\gamma\to\infty` it becomes Girardeau's gas of impenetrable
+bosons, which maps onto free fermions with energy per particle
+:math:`\pi^2 n^2/3`. Between them the gas "fermionizes": the bosons
+increasingly avoid each other. The model became a cornerstone of
+integrable systems and, after 2004, was realized with ultracold atoms in
+tight one-dimensional traps.
+
+*Implementation:* :func:`physicskit.statphys.chapters.lieb_liniger.lieb_liniger_energy`
+solves Lieb's integral equation (via
+:func:`~physicskit.statphys.chapters.lieb_liniger.lieb_liniger_rapidity_density`)
+for :math:`e(\gamma)`, compared with
+:func:`~physicskit.statphys.chapters.lieb_liniger.lieb_liniger_weak_coupling_energy`
+and :func:`~physicskit.statphys.chapters.lieb_liniger.lieb_liniger_strong_coupling_energy`;
+:func:`~physicskit.statphys.chapters.lieb_liniger.lieb_liniger_bethe_rapidities`
+solves the finite-:math:`N` Bethe equations;
+:func:`~physicskit.statphys.chapters.lieb_liniger.tonks_girardeau_energy`
+gives the free-fermion limit; and
+:func:`~physicskit.statphys.chapters.lieb_liniger.lieb_liniger_pair_correlation`
+gives the local pair correlation :math:`g_2(0) = de/d\gamma`.
+
+*References:* E. H. Lieb and W. Liniger, "Exact Analysis of an
+Interacting Bose Gas. I. The General Solution and the Ground State,"
+Phys. Rev. 130, 1605-1616 (1963); M. Girardeau, J. Math. Phys. 1,
+516-523 (1960); D. M. Gangardt and G. V. Shlyapnikov, Phys. Rev. Lett.
+90, 010401 (2003).
+
+.. minigallery:: ../../examples/statphys/lieb_liniger/plot_lieb_liniger_bose_gas.py
+
 1971 -- Wilson's Renormalization Group
 --------------------------------------
 
@@ -757,6 +798,49 @@ and D. J. Thouless, J. Phys. C 6, 1181-1203 (1973); J. M. Kosterlitz,
 J. Phys. C 7, 1046-1060 (1974).
 
 .. minigallery:: ../../examples/statphys/xy_model/plot_kt_vortex_unbinding.py
+
+1972 -- The Wilson-Fisher Epsilon Expansion
+-------------------------------------------
+
+Landau theory predicts the same critical exponents in every dimension,
+:math:`\nu = 1/2` and :math:`\gamma = 1` among them, yet the
+three-dimensional Ising model has :math:`\nu \approx 0.63`. Ginzburg's
+criterion showed that fluctuations spoil mean-field theory below four
+dimensions, but no one could compute what replaced it. Kenneth Wilson and
+Michael Fisher treated the dimension as a continuous parameter and
+expanded about four in :math:`\epsilon = 4 - d`. Integrating out a thin
+shell of short-wavelength modes of the Landau-Ginzburg-Wilson field
+theory gives coupled flow equations for the quadratic coupling :math:`t`
+and the quartic coupling :math:`u`. Above four dimensions :math:`u`
+shrinks under the flow and the Gaussian fixed point, with Landau's
+exponents, controls the transition. Below four, :math:`u` grows, and the
+critical flow ends at a new fixed point at :math:`u^* \propto \epsilon`,
+close enough to the Gaussian one to be reached by perturbation theory.
+Its relevant eigenvalue gives
+:math:`\nu = \tfrac12 + \frac{n+2}{4(n+8)}\epsilon` for an
+:math:`n`-component order parameter, with :math:`\eta = 0` at this order.
+The exponents depend only on :math:`n` and :math:`d`, which made
+universality a calculable statement, and Wilson's 1982 Nobel Prize cited
+this work together with the renormalization group itself.
+
+*Implementation:* :func:`physicskit.statphys.chapters.epsilon_expansion.lgw_beta_functions`
+gives the one-loop recursion relations;
+:func:`~physicskit.statphys.chapters.epsilon_expansion.gaussian_fixed_point`
+and :func:`~physicskit.statphys.chapters.epsilon_expansion.wilson_fisher_fixed_point`
+their fixed points; :func:`~physicskit.statphys.chapters.epsilon_expansion.lgw_scaling_eigenvalues`
+the linearized eigenvalues; :func:`~physicskit.statphys.chapters.epsilon_expansion.epsilon_expansion_exponents`
+the exponents to first order in :math:`\epsilon`; and
+:func:`~physicskit.statphys.chapters.epsilon_expansion.lgw_critical_t`
+with :func:`~physicskit.statphys.chapters.epsilon_expansion.lgw_flow`
+follow the critical trajectory from the Gaussian to the Wilson-Fisher
+point.
+
+*References:* K. G. Wilson and M. E. Fisher, "Critical Exponents in 3.99
+Dimensions," Phys. Rev. Lett. 28, 240-243 (1972); M. Kardar,
+*Statistical Physics of Fields* (Cambridge University Press, 2007),
+chapter 5.
+
+.. minigallery:: ../../examples/statphys/renormalization/plot_wilson_fisher_epsilon_expansion.py
 
 1975 -- The Edwards-Anderson Spin Glass
 ---------------------------------------

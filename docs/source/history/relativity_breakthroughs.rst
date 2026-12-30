@@ -1,5 +1,5 @@
-Breakthroughs in General Relativity
-===================================
+Breakthroughs in Special and General Relativity
+===============================================
 
 
 .. include:: /_generated/nav/relativity.rst
@@ -15,14 +15,105 @@ objects simply follow the straightest paths available in that curved
 geometry. From that one idea, worked out by Einstein over a decade of false
 starts, followed black holes, an expanding universe, and ripples in
 spacetime itself that would not be directly observed for another century.
-The chronology behind :mod:`physicskit.relativity` traces that century, from
-Einstein's 1915 field equations to the Event Horizon Telescope's first
-image of a black hole's shadow in 2019, with a pointer to the corresponding
-implementation in this package at each stop.
+It rests on special relativity, the flat-spacetime theory of 1905 that
+grew out of the failure to detect the ether. The chronology behind
+:mod:`physicskit.relativity` starts there, with the Michelson-Morley
+experiment of 1887, and runs through Einstein's 1915 field equations to
+the Event Horizon Telescope's first image of a black hole's shadow in 2019,
+with a pointer to the corresponding implementation in this package at each
+stop.
 
 .. contents:: Timeline
    :local:
    :depth: 1
+
+1887 -- Michelson and Morley's Null Result
+------------------------------------------
+
+Light was thought to be a wave in a luminiferous ether, so the Earth's
+orbital motion at about 30 km/s should have produced an ether wind. Albert
+Michelson and Edward Morley floated an interferometer on mercury in
+Cleveland, folding its light paths with mirrors to about 11 m. Rotating it
+through 90 degrees should have moved the interference fringes by
+:math:`2Lv^2/(\lambda c^2)`, about 0.4 fringe. They found less than a
+twentieth of that. FitzGerald (1889) and Lorentz (1892) explained the null
+result by proposing that bodies moving through the ether contract along
+their motion by :math:`\sqrt{1 - v^2/c^2}`. Special relativity kept the
+contraction and abolished the ether.
+
+*Implementation:*
+:func:`physicskit.relativity.chapters.special.michelson_morley_fringe_shift`
+gives the fringe shift the ether theory predicts, and
+:func:`~physicskit.relativity.chapters.special.length_contraction` gives
+the contraction that cancels it.
+
+*References:* A. A. Michelson and E. W. Morley, "On the Relative Motion of
+the Earth and the Luminiferous Ether," American Journal of Science 34,
+333-345 (1887).
+
+.. minigallery:: ../../examples/relativity/special_relativity/plot_michelson_morley_null_result.py
+
+1905 -- Einstein's Special Relativity
+-------------------------------------
+
+Albert Einstein's "On the Electrodynamics of Moving Bodies" starts from two
+postulates. The laws of physics are the same in every inertial frame, and
+light moves at the same speed :math:`c` in all of them. From these he
+derived the Lorentz transformation, in :math:`c = 1`,
+
+.. math::
+
+   t' = \gamma(t - \beta x), \qquad x' = \gamma(x - \beta t), \qquad
+   \gamma = (1 - \beta^2)^{-1/2}.
+
+He read its consequences off one by one. Simultaneity depends on the
+frame. Moving clocks run slow by :math:`\gamma`, and moving rods are
+shorter by :math:`1/\gamma`. Velocities compose as :math:`(u+v)/(1+uv)`,
+never exceeding light speed. The frequency and direction of light change
+with the observer's motion, through the relativistic Doppler shift and
+aberration.
+
+*Implementation:* :mod:`physicskit.relativity.chapters.special`:
+:func:`~physicskit.relativity.chapters.special.lorentz_transform` (built on
+:func:`physicskit.particle.kinematics.boost`),
+:func:`~physicskit.relativity.chapters.special.time_dilation`,
+:func:`~physicskit.relativity.chapters.special.length_contraction`,
+:func:`~physicskit.relativity.chapters.special.velocity_addition`,
+:func:`~physicskit.relativity.chapters.special.relativistic_doppler`, and
+:func:`~physicskit.relativity.chapters.special.aberration_angle`.
+
+*References:* A. Einstein, "Zur Elektrodynamik bewegter Körper," Annalen
+der Physik 17, 891-921 (1905).
+
+.. minigallery::
+   ../../examples/relativity/special_relativity/plot_einstein_simultaneity_dilation_contraction.py
+   ../../examples/relativity/special_relativity/plot_einstein_velocity_addition_doppler_aberration.py
+
+1908 -- Minkowski Spacetime
+---------------------------
+
+In a lecture at Cologne in September 1908, Hermann Minkowski recast
+Einstein's theory as the geometry of a four-dimensional spacetime. Its
+invariant is the interval
+:math:`s^2 = -\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2`, the same
+for every observer. A clock measures the proper time
+:math:`\int\sqrt{dt^2 - dx^2}` along its worldline. On a spacetime diagram,
+the "twin paradox" Langevin described in 1911 is a fact about lengths: the
+straight worldline between two events has the greatest proper time. This
+geometry is the stage on which general relativity would put curvature.
+
+*Implementation:*
+:func:`physicskit.relativity.chapters.special.spacetime_interval`,
+:func:`~physicskit.relativity.chapters.special.proper_time`,
+:func:`~physicskit.relativity.chapters.special.rindler_worldline` (constant
+proper acceleration), and
+:func:`physicskit.relativity.visualizers.spacetime_diagrams.plot_minkowski_diagram`.
+
+*References:* H. Minkowski, "Raum und Zeit," Physikalische Zeitschrift 10,
+104-111 (1909); P. Langevin, "L'évolution de l'espace et du temps,"
+Scientia 10, 31-54 (1911).
+
+.. minigallery:: ../../examples/relativity/special_relativity/plot_minkowski_interval_twin_paradox.py
 
 1915 -- Einstein's Field Equations
 ----------------------------------

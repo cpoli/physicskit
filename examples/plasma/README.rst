@@ -3,8 +3,9 @@ Examples
 
 This gallery walks through every public feature of ``physicskit.plasma``:
 single-particle motion in electromagnetic fields, magnetohydrodynamics,
-cold-plasma waves, particle-in-cell kinetic theory, drift-wave
-turbulence, and particle acceleration in a plasma wakefield.
+cold-plasma waves, particle-in-cell kinetic theory, Coulomb collisions
+and diffusion, drift-wave turbulence, and particle acceleration in a
+plasma wakefield.
 
 Each script in this gallery is self-contained and can be run directly with
 ``python examples/plasma/<section>/<script>.py``. Every script also
@@ -40,6 +41,10 @@ Sections
   mechanism (now with an animated phase-space vortex), the Weibel/filamentation
   instability growing current filaments from temperature anisotropy, and
   a Langmuir wave ringing at the plasma frequency instead of damping away.
+- **collisions** -- Coulomb collisions and what they limit: the Spitzer
+  resistivity of a fully ionized gas, ambipolar diffusion of a plasma
+  slab to its walls, and classical cross-field diffusion against Bohm's
+  much faster empirical rate.
 - **turbulence** -- the reduced Hasegawa-Mima model for magnetized-plasma
   drift-wave turbulence: small-amplitude potential noise self-organizing
   into long-lived coherent vortices.

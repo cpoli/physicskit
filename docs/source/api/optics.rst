@@ -24,5 +24,8 @@ physicskit.optics
 .. automodule:: physicskit.optics.nonlinear
    :members:
 
+.. automodule:: physicskit.optics.polarization
+   :members:
+
 .. automodule:: physicskit.optics.visualizers
    :members:

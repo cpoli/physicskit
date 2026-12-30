@@ -4,7 +4,7 @@ Examples
 Runnable, self-contained scripts demonstrating every module of
 ``physicskit.semiclassical`` -- WKB/Bohr-Sommerfeld quantization,
 semiclassical propagators, Feynman paths, the Gutzwiller trace formula and
-its relatives, the Ehrenfest time, and quantum scars.
+its relatives, dynamical tunnelling, the Ehrenfest time, and quantum scars.
 
 See also the narrative tutorials:
 
@@ -36,6 +36,12 @@ Sections
   operator.
 - **path_integral** -- Feynman's sum over paths and the emergence of the
   classical path as :math:`\hbar\to0`.
+- **scattering** -- Miller's classical S-matrix for inelastic
+  transitions of a forced oscillator, checked against the exact quantum
+  probabilities.
+- **tunnelling** -- Davis and Heller's dynamical tunnelling: mirror
+  islands in the phase space of two coupled stretches, the even/odd
+  doublets they produce, and a local state tunnelling to its mirror image.
 - **ehrenfest** -- the logarithmic Ehrenfest time of a chaotic wavepacket.
 - **scarring** -- quantum scars on the stadium billiard's bouncing-ball
   orbit family, a Husimi phase-space view of a scarred eigenstate, and

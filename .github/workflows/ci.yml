@@ -1,16 +1,39 @@
 name: CI
 
+# A push or pull request runs only the tests that its changes affect
+# (docs/affected_tests.py), on Linux. The full suite, with coverage and on macOS
+# too, runs every night, before a release (release.yml), and by hand (Actions →
+# CI → Run workflow).
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run every test, not only the affected ones
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      full:
+        type: boolean
+        default: true
 
 # A newer push to the same PR supersedes the run in progress; every run on
 # the default branch finishes.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# A stalled download fails after 30 s, and actions/checkout retries it. Without
+# this, one hung for 16 minutes.
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 30
 
 jobs:
   lint:
@@ -31,8 +54,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macOS only in full runs: GitHub has few Macs, and drops the jobs that
+        # wait too long for one.
+        os: ${{ fromJSON((github.event_name == 'schedule' || inputs.full) && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    # One BLAS and numba thread per pytest-xdist worker, or the workers compete for the cores.
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      NUMBA_NUM_THREADS: 1
+      FULL: ${{ github.event_name == 'schedule' || inputs.full }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -46,24 +78,39 @@ jobs:
       # system HDF5, so the HDF5 tests skip there (pytest.importorskip).
       - run: pip install -e ".[test,units]"
       - run: pip install --only-binary=h5py "h5py>=3.8" || echo "::notice::No h5py wheel for Python ${{ matrix.python-version }}; HDF5 tests will be skipped"
-      - run: MPLBACKEND=Agg pytest -q -n auto --dist worksteal --cov=physicskit --cov-report=xml --cov-report=term
+      # What each test used when it last passed. Without it, every test runs.
+      - uses: actions/cache/restore@v5
+        if: env.FULL != 'true'
+        with:
+          path: .affected
+          key: tests-${{ matrix.os }}-py${{ matrix.python-version }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tests-${{ matrix.os }}-py${{ matrix.python-version }}-
+      # Coverage is measured once, on 3.14, where tracing is cheapest, and only
+      # when every test runs.
+      - run: MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal --durations=25 ${{ env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' && '--cov=physicskit --cov-report=xml --cov-report=term' || '' }}
       # Coverage is measured on one matrix entry and published two ways:
       # the job summary (always, no token needed) and Codecov, which
       # drives the README badge.
       - name: Coverage summary
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
         run: |
           echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
           coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage to Codecov
-        if: always() && (matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12')
+        if: always() && env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
           flags: unittests
           fail_ci_if_error: false
-      - run: MPLBACKEND=Agg pytest --doctest-modules physicskit --ignore-glob="*/tests/*" --ignore=physicskit/chaos/visualizers/viewer3d.py -q
+      - run: MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/doctest.json -n auto --dist worksteal --doctest-modules physicskit --ignore-glob="*/tests/*" --ignore=physicskit/chaos/visualizers/viewer3d.py -q
+      # Also after a failure: the failed tests are not in the record, so they run again.
+      - uses: actions/cache/save@v5
+        if: always() && matrix.os != 'macos-latest'
+        with:
+          path: .affected
+          key: tests-${{ matrix.os }}-py${{ matrix.python-version }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   typecheck:
     name: Type check (mypy)

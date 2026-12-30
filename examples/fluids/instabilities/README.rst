@@ -13,3 +13,8 @@ seen in everything from a lava lamp to a supernova remnant. Both examples
 below compare the simulated early-time growth against the exact linear
 growth-rate law for that instability, then run well past the point where
 that linear theory stops applying, into the fully rolled-up nonlinear state.
+
+A third example turns to rotating flow: fluid between two rotating
+cylinders, where Rayleigh's angular-momentum criterion and Taylor's
+viscous stability calculation predict when circular Couette flow breaks
+into stacked Taylor vortices.

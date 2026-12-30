@@ -513,6 +513,47 @@ Fluctuation Laws," Phys. Rev. Lett. 52, 1-4 (1984).
 
 .. minigallery:: ../../examples/rmt/spacings/plot_bohigas_giannoni_schmit_rigidity.py
 
+1985 -- Berry's Semiclassical Theory of Spectral Rigidity
+---------------------------------------------------------
+
+Bohigas, Giannoni and Schmit had found random-matrix statistics in
+chaotic spectra numerically; Michael Berry gave the first reason for
+them. Squaring Gutzwiller's trace formula turns the spectral form factor
+-- the Fourier transform of the two-level correlation -- into a double
+sum over pairs of periodic orbits. Berry kept only the "diagonal" pairs,
+each orbit with itself (and, with time-reversal symmetry, with its time
+reverse), and used the Hannay-Ozorio de Almeida sum rule for the
+exponentially many long orbits. The result is a linear ramp at times
+short compared with the Heisenberg time :math:`t_H = 2\pi\hbar/\Delta`,
+exactly the short-time random-matrix result, while at :math:`t_H` the
+discreteness of the spectrum takes over and the form factor saturates.
+Integrable systems, with Poisson levels, sit on the plateau from the
+start. The same ramp and plateau became, three decades later, the
+standard diagnostic of quantum chaos in many-body systems such as the
+SYK model.
+
+.. math::
+
+   K(\tau) = \frac1N\Big\langle\Big|\sum_n e^{-2\pi i E_n\tau}\Big|^2\Big\rangle
+   \approx \frac{2}{\beta}\,\tau \quad (\tau \ll 1), \qquad
+   K_\mathrm{GUE}(\tau) = \min(\tau, 1),
+
+with :math:`\tau = t/t_H`, :math:`\beta = 1, 2` for systems with and
+without time-reversal symmetry, and :math:`K = 1` for Poisson levels.
+
+*Implementation:* :func:`physicskit.rmt.stats.spectral_form_factor`
+measures the (connected) form factor of one or many unfolded spectra,
+and :func:`~physicskit.rmt.stats.spectral_form_factor_theory` gives the
+exact Poisson, GOE, GUE and GSE forms whose small-:math:`\tau` slope is
+Berry's :math:`2/\beta`.
+
+*References:* M. V. Berry, "Semiclassical theory of spectral rigidity,"
+Proc. R. Soc. Lond. A 400, 229-251 (1985); J. H. Hannay and A. M.
+Ozorio de Almeida, "Periodic orbits and a correlation function for the
+semiclassical density of states," J. Phys. A 17, 3429-3440 (1984).
+
+.. minigallery:: ../../examples/rmt/spacings/plot_berry_spectral_form_factor.py
+
 1993 -- Page's Conjecture: the Average Entanglement Entropy of a Random State
 -----------------------------------------------------------------------------
 

@@ -35,6 +35,17 @@ Sections
 - **transport** -- electronic transport: the Drude model's conductivity
   and Hall effect, and Sommerfeld-Boltzmann transport with the
   Wiedemann-Franz law and the Mott thermopower.
+- **semiconductors** -- Wilson's band theory of semiconductors (intrinsic
+  and doped carrier densities, the law of mass action) and Shockley's p-n
+  junction: the depletion layer, the Poisson-Boltzmann band bending, and
+  the diode law.
+- **magnetism** -- Langevin and Curie's dia- and paramagnetism with
+  Brillouin, Pauli and Landau's quantum versions, Weiss's molecular-field
+  ferromagnet, and Bloch's spin waves with the :math:`T^{3/2}` law.
+- **periodic_potentials** -- the exactly solvable Kronig-Penney delta comb
+  and its nearly-free-electron limit from the central equation.
+- **josephson** -- the Josephson effect: the RCSJ junction's I-V curve and
+  hysteresis, the dc SQUID, and Shapiro steps under microwave drive.
 - **spin_chains** -- exact diagonalization of spin-1/2 chains in their
   symmetry sectors: Bethe's ansatz for the Heisenberg antiferromagnet, the
   free-fermion transverse-field Ising chain and its quantum critical

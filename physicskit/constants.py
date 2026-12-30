@@ -47,6 +47,7 @@ __all__ = [
     "STEFAN_BOLTZMANN",
     "ELECTRONVOLT",
     "SOLAR_MASS_KG",
+    "SOLAR_LUMINOSITY_W",
     "ASTRONOMICAL_UNIT_M",
     "PARSEC_M",
     "energy_to_temperature",
@@ -105,6 +106,9 @@ ELECTRONVOLT = _sc.eV
 
 #: Solar mass, in kg.
 SOLAR_MASS_KG = 1.988_47e30
+
+#: Nominal solar luminosity, in W (IAU 2015 Resolution B3).
+SOLAR_LUMINOSITY_W = 3.828e26
 
 #: One astronomical unit, in m.
 ASTRONOMICAL_UNIT_M = _sc.au

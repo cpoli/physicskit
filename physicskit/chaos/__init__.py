@@ -23,8 +23,23 @@ from physicskit.chaos.systems.continuous import (
     RestrictedThreeBody,
     Rossler,
 )
-from physicskit.chaos.systems.maps import BakersMap, HenonMap, LogisticMap, SmaleHorseshoe, StandardMap
-from physicskit.chaos.systems.synchronization import Kuramoto, kuramoto_order_parameter_lorentzian
+from physicskit.chaos.systems.maps import (
+    BakersMap,
+    CircleMap,
+    HenonMap,
+    LogisticMap,
+    SmaleHorseshoe,
+    StandardMap,
+    mode_locking_interval,
+    winding_number,
+)
+from physicskit.chaos.systems.synchronization import (
+    Kuramoto,
+    OGYControl,
+    PecoraCarrollLorenz,
+    kuramoto_order_parameter_lorentzian,
+    ogy_control,
+)
 
 __version__ = "0.1.0"
 
@@ -36,6 +51,7 @@ __all__ = [
     "ChaoskitError",
     "Chua",
     "CircleBilliard",
+    "CircleMap",
     "DiscreteMap",
     "DoublePendulum",
     "Duffing",
@@ -45,6 +61,8 @@ __all__ = [
     "HenonMap",
     "HopfNormalForm",
     "Kuramoto",
+    "OGYControl",
+    "PecoraCarrollLorenz",
     "InvalidParameterError",
     "LogisticMap",
     "Lorenz",
@@ -60,5 +78,8 @@ __all__ = [
     "StandardMap",
     "TruncatedCircleBilliard",
     "kuramoto_order_parameter_lorentzian",
+    "ogy_control",
+    "mode_locking_interval",
+    "winding_number",
     "__version__",
 ]

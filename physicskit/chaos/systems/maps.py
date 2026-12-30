@@ -1,4 +1,4 @@
-"""Discrete chaotic maps: the Standard Map, the Henon Map, the Baker's Map, Smale's Horseshoe, and the Logistic Map."""
+"""Discrete chaotic maps: the Standard Map, the Henon Map, the Baker's Map, Smale's Horseshoe, the Logistic Map, and the Circle Map."""
 
 from __future__ import annotations
 
@@ -821,3 +821,224 @@ class LogisticMap(DiscreteMap):
         state0 = self.initial_state() if state0 is None else np.asarray(state0, dtype=np.float64)
         xs = _logistic_map_trajectory(float(state0[0]), self.r, n_iter)
         return xs.reshape(-1, 1)
+
+
+@njit(cache=True)
+def _circle_map_step(theta: float, K: float, Omega: float) -> float:
+    """Single circle-map iteration on the lift (no reduction mod 1)."""
+    return theta + Omega - K / TWO_PI * np.sin(TWO_PI * theta)
+
+
+@njit(cache=True, nogil=True)
+def _circle_winding_numbers(K: float, Omegas: NDArray[np.float64], theta0: float, n_iter: int, n_transient: int) -> NDArray[np.float64]:
+    """Winding number of the circle map for each ``Omega`` in `Omegas`."""
+    out = np.empty(Omegas.shape[0])
+    for j in range(Omegas.shape[0]):
+        theta = theta0
+        for _ in range(n_transient):
+            theta = _circle_map_step(theta, K, Omegas[j])
+        start = theta
+        for _ in range(n_iter):
+            theta = _circle_map_step(theta, K, Omegas[j])
+        out[j] = (theta - start) / n_iter
+    return out
+
+
+@njit(cache=True)
+def _circle_return_extrema(K: float, Omega: float, q: int, n_theta: int) -> tuple[float, float]:
+    """Max and min over a grid of ``theta`` of ``F^q(theta) - theta``."""
+    g_max = -np.inf
+    g_min = np.inf
+    for i in range(n_theta):
+        theta0 = i / n_theta
+        theta = theta0
+        for _ in range(q):
+            theta = _circle_map_step(theta, K, Omega)
+        g = theta - theta0
+        g_max = max(g_max, g)
+        g_min = min(g_min, g)
+    return g_max, g_min
+
+
+class CircleMap(DiscreteMap):
+    r"""The sine circle map, the standard model of mode locking.
+
+    .. math::
+
+        \theta_{n+1} = \theta_n + \Omega - \frac{K}{2\pi}\sin(2\pi\theta_n),
+
+    iterated on the lift (``theta`` is not reduced mod 1), so that the
+    winding number :math:`W = \lim_{n\to\infty}(\theta_n - \theta_0)/n` can
+    be read off a trajectory; see :func:`winding_number`. At :math:`K = 0`
+    the map is a rigid rotation with :math:`W = \Omega`. For
+    :math:`0 < K < 1` it is an invertible circle diffeomorphism, and every
+    rational :math:`W = p/q` is held over an interval of :math:`\Omega`
+    (an Arnold tongue, see :func:`mode_locking_interval`). At the critical
+    line :math:`K = 1` the locked intervals fill the whole of
+    :math:`\Omega`, leaving a Cantor set of quasiperiodic :math:`\Omega`
+    of fractal dimension :math:`D \approx 0.87`: a complete devil's
+    staircase (Arnold, Izv. Akad. Nauk SSSR Ser. Mat. 25, 21 (1961); Jensen,
+    Bak and Bohr, Phys. Rev. Lett. 50, 1637 (1983)). For :math:`K > 1` the
+    map is no longer invertible, the tongues overlap and chaos is possible.
+
+    Parameters
+    ----------
+    K : float, default 1.0
+        Nonlinearity (coupling) strength, ``K >= 0``.
+    Omega : float, default 0.5
+        Bare frequency ratio (the winding number at ``K = 0``).
+
+    Attributes
+    ----------
+    K, Omega : float
+        Map parameters.
+
+    Examples
+    --------
+    >>> cmap = CircleMap(K=0.0, Omega=0.3)
+    >>> round(float(cmap.trajectory(n_iter=10)[-1, 0]), 12)
+    3.0
+    """
+
+    #: State dimension, always 1. State is ``(theta,)`` on the lift.
+    dim = 1
+
+    def __init__(self, K: float = 1.0, Omega: float = 0.5):
+        if K < 0:
+            raise InvalidParameterError(f"K must be non-negative, got {K}")
+        self.K = float(K)
+        self.Omega = float(Omega)
+
+    def step(self, state: NDArray[np.float64]) -> NDArray[np.float64]:
+        """Advance ``theta`` by one map iteration, without reducing it mod 1.
+
+        Parameters
+        ----------
+        state : array_like of float, shape (1,)
+            Current state ``(theta,)``.
+
+        Returns
+        -------
+        ndarray of float, shape (1,)
+            Next state ``(theta,)``.
+        """
+        return np.array([_circle_map_step(float(state[0]), self.K, self.Omega)])
+
+    def initial_state(self) -> NDArray[np.float64]:
+        """Default initial condition ``(0,)``.
+
+        Returns
+        -------
+        ndarray of float, shape (1,)
+        """
+        return np.array([0.0])
+
+
+def winding_number(
+    K: float,
+    Omega: ArrayLike,
+    n_iter: int = 2000,
+    n_transient: int = 200,
+    theta0: float = 0.0,
+) -> float | NDArray[np.float64]:
+    r"""Winding number of the sine circle map, :math:`W = \lim (\theta_n - \theta_0)/n`.
+
+    Estimated as :math:`(\theta_{N} - \theta_{0})/N` after discarding
+    `n_transient` iterations, so the error is of order :math:`1/N`. For
+    :math:`K \le 1` the limit exists and does not depend on
+    :math:`\theta_0`; plotted against :math:`\Omega` it is the devil's
+    staircase, flat on every Arnold tongue (Ott, *Chaos in Dynamical
+    Systems*, 2nd ed., section 6.2).
+
+    Parameters
+    ----------
+    K : float
+        Nonlinearity of :class:`CircleMap`, ``K >= 0``.
+    Omega : float or array_like
+        Bare frequency ratio(s).
+    n_iter : int, default 2000
+        Iterations averaged over.
+    n_transient : int, default 200
+        Iterations discarded first.
+    theta0 : float, default 0.0
+        Initial angle.
+
+    Returns
+    -------
+    float or ndarray of float
+        :math:`W`, with the shape of `Omega`.
+
+    Examples
+    --------
+    >>> round(float(winding_number(0.0, 0.123)), 12)
+    0.123
+    >>> round(float(winding_number(1.0, 0.5)), 3)
+    0.5
+    """
+    if K < 0:
+        raise InvalidParameterError(f"K must be non-negative, got {K}")
+    if n_iter < 1 or n_transient < 0:
+        raise InvalidParameterError("need n_iter >= 1 and n_transient >= 0")
+    Om = np.asarray(Omega, dtype=np.float64)
+    W = _circle_winding_numbers(float(K), Om.ravel(), float(theta0), int(n_iter), int(n_transient)).reshape(Om.shape)
+    return float(W) if W.ndim == 0 else W
+
+
+def mode_locking_interval(p: int, q: int, K: float, n_theta: int = 512, tol: float = 1e-11) -> tuple[float, float]:
+    r"""Range of :math:`\Omega` over which the circle map locks to :math:`W = p/q` (an Arnold tongue).
+
+    The map has a :math:`p/q` periodic orbit exactly when
+    :math:`g(\theta) = F_\Omega^q(\theta) - \theta` takes the value
+    :math:`p` for some :math:`\theta`, that is when
+    :math:`\min_\theta g \le p \le \max_\theta g`. Both extrema increase
+    strictly with :math:`\Omega`, so each edge of the tongue (a
+    saddle-node bifurcation of the periodic orbit) is found by bisection,
+    with the extrema taken over a grid of `n_theta` angles. For the main
+    tongue the edges are exactly :math:`\Omega = \pm K/(2\pi)`, where the
+    fixed-point condition :math:`\Omega = (K/2\pi)\sin 2\pi\theta` first
+    has a solution.
+
+    Parameters
+    ----------
+    p, q : int
+        Winding number :math:`p/q`, with ``q >= 1``.
+    K : float
+        Nonlinearity, ``K >= 0`` (the tongues are disjoint for ``K <= 1``).
+    n_theta : int, default 512
+        Grid size for the extrema over :math:`\theta`.
+    tol : float, default 1e-11
+        Bisection tolerance on :math:`\Omega`.
+
+    Returns
+    -------
+    (float, float)
+        Lower and upper edge of the locked interval in :math:`\Omega`.
+
+    Examples
+    --------
+    >>> lo, hi = mode_locking_interval(0, 1, 0.5)
+    >>> bool(np.isclose(hi, 0.5 / (2 * np.pi)) and np.isclose(lo, -hi))
+    True
+    >>> lo, hi = mode_locking_interval(1, 2, 1.0)
+    >>> round(hi - lo, 4)
+    0.074
+    """
+    if q < 1:
+        raise InvalidParameterError(f"q must be >= 1, got {q}")
+    if K < 0:
+        raise InvalidParameterError(f"K must be non-negative, got {K}")
+
+    def edge(use_max: bool) -> float:
+        # |g - q Omega| <= q K / (2 pi), so the edge lies in this bracket
+        lo = p / q - K / TWO_PI - 1e-9
+        hi = p / q + K / TWO_PI + 1e-9
+        while hi - lo > tol:
+            mid = 0.5 * (lo + hi)
+            g_max, g_min = _circle_return_extrema(float(K), mid, int(q), int(n_theta))
+            if (g_max if use_max else g_min) < p:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    return edge(True), edge(False)

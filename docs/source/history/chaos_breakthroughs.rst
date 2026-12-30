@@ -209,6 +209,39 @@ Math.-Phys. Kl. II*, 1-20 (1962).
    ../../examples/chaos/billiards/plot_poincare_comparison.py
    ../../examples/chaos/billiards/plot_ellipse_billiard.py
 
+1961 -- Arnold Tongues and Mode Locking
+---------------------------------------
+
+Vladimir Arnold studied maps of the circle onto itself, the discrete-time
+picture of an oscillator driven at a second frequency, as a model problem
+for small denominators. For the family
+:math:`\theta \mapsto \theta + \Omega - (K/2\pi)\sin 2\pi\theta` he showed
+that the rotation number, the frequency ratio the system actually adopts,
+is locked to each rational :math:`p/q` over a whole interval of
+:math:`\Omega` as soon as :math:`K > 0`. In the :math:`(\Omega, K)` plane
+these intervals are wedges growing out of the rational points of the
+:math:`K = 0` axis, with widths of order :math:`K^q`. They are now called
+Arnold tongues, and they explain the entrainment of clocks, heartbeats and
+driven electronic oscillators to a ratio of whole numbers. The main
+tongue has exact edges,
+
+.. math::
+
+    W = 0 \quad \text{for} \quad |\Omega| \le \frac{K}{2\pi}.
+
+*Implementation:* :class:`physicskit.chaos.systems.maps.CircleMap`
+iterates the sine circle map on its lift,
+:func:`~physicskit.chaos.systems.maps.winding_number` measures the rotation
+number, and :func:`~physicskit.chaos.systems.maps.mode_locking_interval`
+finds the edges of any :math:`p/q` tongue as the saddle-node bifurcations
+of the :math:`p/q` periodic orbit.
+
+*References:* V. I. Arnold, *Izv. Akad. Nauk SSSR Ser. Mat.* **25**, 21-86
+(1961), English translation in *Amer. Math. Soc. Transl. Ser. 2* **46**,
+213-284 (1965).
+
+.. minigallery:: ../../examples/chaos/maps/plot_circle_map_arnold_tongues.py
+
 1963 -- Lorenz and the Butterfly Effect
 ---------------------------------------
 
@@ -763,6 +796,35 @@ and *Phys. Rev. Lett.* **50**, 346-349 (1983).
 
 .. minigallery:: ../../examples/chaos/chaos_metrics/plot_fractal_dimension.py
 
+1983 -- Jensen, Bak and Bohr: The Complete Devil's Staircase
+-------------------------------------------------------------
+
+Mogens Høgh Jensen, Per Bak and Tomas Bohr followed the Arnold tongues of
+the circle map up to the critical coupling :math:`K = 1`, where the map
+stops being invertible. There the mode-locked steps of the winding number
+fill the whole :math:`\Omega` axis: the staircase is complete, and the
+quasiperiodic values of :math:`\Omega` that remain form a Cantor set of
+zero measure. From the widths of the steps they measured its fractal
+dimension, and argued that the value is universal for maps with a cubic
+inflection point, the critical point of the transition from
+quasiperiodicity to chaos,
+
+.. math::
+
+    N(r) = \frac{1 - S(r)}{r} \propto r^{-D}, \qquad D \approx 0.87,
+
+where :math:`S(r)` is the total width of steps wider than :math:`r`.
+
+*Implementation:* :func:`~physicskit.chaos.systems.maps.winding_number`
+draws the staircase, and the exact step widths from
+:func:`~physicskit.chaos.systems.maps.mode_locking_interval` for all
+:math:`q \le 30` give :math:`D` from the scaling of the gaps.
+
+*References:* M. H. Jensen, P. Bak and T. Bohr, *Phys. Rev. Lett.* **50**,
+1637-1639 (1983); *Phys. Rev. A* **30**, 1960-1969 and 1970-1981 (1984).
+
+.. minigallery:: ../../examples/chaos/maps/plot_circle_map_devils_staircase.py
+
 1983 -- 1985 -- Chua's Circuit: Chaos Confirmed in Hardware
 -----------------------------------------------------------
 
@@ -835,6 +897,66 @@ identified.
 .. minigallery::
    ../../examples/chaos/quantum_chaos/plot_quantum_billiard_eigenstates.py
    ../../examples/chaos/quantum_chaos/plot_quantum_bakers_map.py
+
+1990 -- Pecora and Carroll: Synchronizing Chaotic Systems
+---------------------------------------------------------
+
+Sensitive dependence on initial conditions seemed to rule out two chaotic
+systems ever running in step. Louis Pecora and Thomas Carroll showed in
+1990 that a chaotic system can force a copy of part of itself into exact
+synchrony. A Lorenz transmitter sends one variable, say :math:`x(t)`, to a
+receiver that integrates the remaining equations with :math:`x(t)` in
+place of its own,
+
+.. math::
+
+    \dot y' = x(\rho - z') - y', \qquad \dot z' = x y' - \beta z',
+
+and :math:`(y', z')` converges to :math:`(y, z)` from any start when both
+conditional Lyapunov exponents of the receiver are negative. Whether that
+happens depends on which variable is sent: the :math:`x` and :math:`y`
+drives synchronize, the :math:`z` drive does not. They built the effect
+with electronic circuits, and it became the basis of proposals for
+chaos-based secure communication.
+
+*Implementation:* :class:`~physicskit.chaos.systems.synchronization.PecoraCarrollLorenz`
+integrates transmitter and receiver together for each drive, and
+:meth:`~physicskit.chaos.systems.synchronization.PecoraCarrollLorenz.conditional_lyapunov_exponents`
+computes the receiver's exponents by the Benettin QR method.
+
+*References:* L. M. Pecora and T. L. Carroll, *Phys. Rev. Lett.* **64**,
+821-824 (1990).
+
+.. minigallery:: ../../examples/chaos/synchronization/plot_pecora_carroll_synchronization.py
+
+1990 -- Ott, Grebogi and Yorke: Controlling Chaos
+-------------------------------------------------
+
+Edward Ott, Celso Grebogi and James Yorke turned the instability of chaos
+into an advantage. A chaotic attractor is dense with unstable periodic
+orbits, and an ergodic chaotic orbit eventually passes close to each of
+them. Linearizing the map about a chosen orbit, they computed the small
+parameter change that pushes the next point onto that orbit's stable
+manifold,
+
+.. math::
+
+    \delta p_n = -\frac{\lambda_u\,\mathbf f_u\cdot\delta z_n}{\mathbf f_u\cdot\mathbf w},
+
+and applied it only when it was below a fixed small bound. The controller
+waits for the chaos to bring the orbit near the target, then holds it
+there with kicks that shrink to nothing. Their example was the Henon map,
+and the method was soon used on a magnetoelastic ribbon, lasers and
+cardiac tissue.
+
+*Implementation:* :func:`~physicskit.chaos.systems.synchronization.ogy_control`
+stabilizes the Henon map's saddle fixed point with bounded kicks to
+:math:`a`, recording the orbit, the kicks and the iteration of capture.
+
+*References:* E. Ott, C. Grebogi and J. A. Yorke, *Phys. Rev. Lett.*
+**64**, 1196-1199 (1990).
+
+.. minigallery:: ../../examples/chaos/synchronization/plot_ogy_chaos_control.py
 
 See Also
 --------

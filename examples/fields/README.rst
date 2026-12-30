@@ -2,7 +2,8 @@ Examples
 ========
 
 This gallery walks through ``physicskit.fields``: static fields of charges
-and currents, electrodynamics on a Yee grid, soliton-bearing nonlinear wave equations, and Gross-Pitaevskii
+and currents, Faraday induction, radiation from accelerated charges, fields in
+matter, electrodynamics on a Yee grid, soliton-bearing nonlinear wave equations, and Gross-Pitaevskii
 Bose-Einstein condensates -- each script reproducing the signature
 observable of a specific breakthrough in :doc:`/history/fields_breakthroughs`.
 Fluid dynamics has since moved to its own package and gallery; see
@@ -29,6 +30,16 @@ Sections
   SOR, and a direct sine-transform solve), Green's method of images for a
   grounded plane and sphere, and the Biot-Savart field of a current loop
   and a finite solenoid.
+- **induction** -- Faraday's law: Neumann's mutual inductance of two
+  coaxial loops against Maxwell's elliptic formula, a small loop in a long
+  solenoid, the emf of a spinning loop, and the RL transient.
+- **radiation** -- accelerated charges: Larmor's sin-squared pattern and
+  power, recovered from the Poynting flux of the Liénard-Wiechert field,
+  the flattened field of a charge in uniform motion, forward beaming, and
+  the gamma-to-the-fourth growth of synchrotron losses.
+- **matter** -- linear dielectrics and magnetized bodies: Faraday's
+  half-filled capacitor in series and in parallel, the reduced field and
+  bound charge of a dielectric sphere, and the uniformly magnetized sphere.
 - **solitons** -- the Korteweg-de Vries, nonlinear Schrodinger, and
   Sine-Gordon equations: Russell's shape-preserving wave of translation,
   the elastic KdV soliton-soliton collision, Zabusky and Kruskal's fission

@@ -1,4 +1,5 @@
-"""Classical and quantum field theory: electro- and magnetostatics, electrodynamics, solitons, and BEC vortex lattices.
+"""Classical and quantum field theory: electro- and magnetostatics, induction, radiation, fields in matter,
+electrodynamics, solitons, and BEC vortex lattices.
 
 Typical usage::
 
@@ -47,6 +48,12 @@ from .electrostatics import (
     solve_poisson,
     solve_poisson_fft,
 )
+from .induction import (
+    coaxial_loops_mutual_inductance,
+    motional_emf,
+    mutual_inductance,
+    rl_transient,
+)
 from .magnetostatics import (
     biot_savart_field,
     circular_loop_path,
@@ -55,6 +62,11 @@ from .magnetostatics import (
     magnetic_dipole_field,
     solenoid_axial_field,
     solenoid_path,
+)
+from .matter import (
+    bound_charge_density,
+    magnetized_body_field,
+    solve_poisson_dielectric,
 )
 from .quantum_fields import (
     casimir_energy_1d,
@@ -65,6 +77,14 @@ from .quantum_fields import (
     gpe_imprint_vortex,
     gpe_relax,
     harmonic_trap_grid,
+)
+from .radiation import (
+    larmor_power,
+    lienard_power,
+    lienard_wiechert_fields,
+    linear_acceleration_pattern,
+    peak_emission_angle,
+    retarded_time,
 )
 from .solitons import (
     kdv_evolve,
@@ -129,6 +149,19 @@ __all__ = [
     "solenoid_axial_field",
     "infinite_wire_field",
     "magnetic_dipole_field",
+    "mutual_inductance",
+    "coaxial_loops_mutual_inductance",
+    "motional_emf",
+    "rl_transient",
+    "retarded_time",
+    "lienard_wiechert_fields",
+    "larmor_power",
+    "lienard_power",
+    "linear_acceleration_pattern",
+    "peak_emission_angle",
+    "solve_poisson_dielectric",
+    "bound_charge_density",
+    "magnetized_body_field",
     "kdv_soliton",
     "kdv_step",
     "kdv_evolve",

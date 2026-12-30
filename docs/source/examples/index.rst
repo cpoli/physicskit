@@ -17,6 +17,7 @@ worked-through tutorial also exists, the gallery links out to it.
    physicskit.condensed </api/gallery/condensed/index>
    physicskit.fields </api/gallery/fields/index>
    physicskit.fluids </api/gallery/fluids/index>
+   physicskit.nuclear </api/gallery/nuclear/index>
    physicskit.optics </api/gallery/optics/index>
    physicskit.particle </api/gallery/particle/index>
    physicskit.plasma </api/gallery/plasma/index>

@@ -4,8 +4,8 @@
   and lensed, redshift-shaded accretion disks (Schwarzschild and Kerr).
 - :mod:`physicskit.relativity.visualizers.spacetime_3d` -- Flamm paraboloid embedding
   diagrams.
-- :mod:`physicskit.relativity.visualizers.spacetime_diagrams` -- Kruskal-Szekeres and
-  Penrose-Carter conformal diagrams.
+- :mod:`physicskit.relativity.visualizers.spacetime_diagrams` -- Minkowski diagrams of
+  flat spacetime, and Kruskal-Szekeres and Penrose-Carter conformal diagrams.
 - :mod:`physicskit.relativity.visualizers.wave_plots` -- gravitational wave strain and
   spatial ripple-pattern plots.
 - :mod:`physicskit.relativity.visualizers.interactive` -- Plotly-based interactive 3D
@@ -19,6 +19,7 @@ from physicskit.relativity.visualizers.spacetime_diagrams import (
     kruskal_coordinates,
     penrose_carter_coordinates,
     plot_kruskal_diagram,
+    plot_minkowski_diagram,
     plot_penrose_diagram,
 )
 from physicskit.relativity.visualizers.wave_plots import (
@@ -38,6 +39,7 @@ __all__ = [
     "plot_black_hole_shadow",
     "plot_flamm_paraboloid",
     "plot_kruskal_diagram",
+    "plot_minkowski_diagram",
     "plot_penrose_diagram",
     "plot_strain_waveform",
     "plot_wave_ripple",

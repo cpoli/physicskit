@@ -15,6 +15,7 @@ The full API reference for every subpackage: every public class and function.
    condensed
    fields
    fluids
+   nuclear
    optics
    particle
    plasma

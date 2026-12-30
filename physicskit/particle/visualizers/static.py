@@ -1,4 +1,7 @@
-"""Static plotting helpers: decay chain populations and differential cross sections.
+"""Static plotting helpers: differential cross sections.
+
+:func:`~physicskit.nuclear.visualizers.plot_decay_chain` now lives in
+:mod:`physicskit.nuclear.visualizers` and is re-exported here.
 
 Matplotlib is used throughout. Every function returns its figure object
 rather than calling ``show()``, so it composes cleanly into larger
@@ -8,54 +11,11 @@ figures or headless pipelines.
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
-import numpy as np
 
-__all__ = ["plot_decay_chain", "plot_differential_cross_section"]
+# Re-exported for backward compatibility; now lives in physicskit.nuclear.
+from physicskit.nuclear.visualizers import plot_decay_chain  # noqa: F401
 
-
-def plot_decay_chain(t, populations, labels=None, ax=None):
-    """Plot each species' population over time in a radioactive decay chain.
-
-    Parameters
-    ----------
-    t : ndarray of shape (n_t,)
-        Times.
-    populations : ndarray of shape (n_species, n_t)
-        Population of each species over time, e.g. from
-        :func:`physicskit.particle.decays.bateman_decay_chain`.
-    labels : sequence of str, optional
-        Label for each species; defaults to ``"species 1"``, ``"species 2"``, ...
-    ax : matplotlib.axes.Axes, optional
-        Axes to draw into; a new figure is created if omitted.
-
-    Returns
-    -------
-    fig : matplotlib.figure.Figure
-    ax : matplotlib.axes.Axes
-
-    Examples
-    --------
-    >>> import numpy as np
-    >>> from physicskit.particle.decays import bateman_decay_chain
-    >>> t = np.linspace(0, 10, 50)
-    >>> N = bateman_decay_chain(1000.0, [0.5, 0.2], t)
-    >>> fig, ax = plot_decay_chain(t, N, labels=["Parent", "Daughter"])
-    >>> isinstance(fig, plt.Figure)
-    True
-    """
-    populations = np.asarray(populations)
-    if labels is None:
-        labels = [f"species {i + 1}" for i in range(populations.shape[0])]
-    if ax is None:
-        fig, ax = plt.subplots()
-    else:
-        fig = ax.figure
-    for row, label in zip(populations, labels, strict=True):
-        ax.plot(t, row, label=label)
-    ax.set_xlabel("t")
-    ax.set_ylabel("population")
-    ax.legend()
-    return fig, ax
+__all__ = ["plot_differential_cross_section"]
 
 
 def plot_differential_cross_section(theta, dsigma_domega, ax=None, log_scale=True):

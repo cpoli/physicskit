@@ -7,7 +7,8 @@ geometrized units.
 
 - :mod:`physicskit.astro.stellar_structure` -- polytropic stellar models
   via the Lane-Emden equation, the Chandrasekhar mass limit, and the
-  main-sequence mass-luminosity relation.
+  main-sequence mass-luminosity relation, main-sequence lifetimes and
+  the Schönberg-Chandrasekhar limit.
 - :mod:`physicskit.astro.nbody` -- direct-summation N-body gravitational
   dynamics with a symplectic leapfrog integrator.
 - :mod:`physicskit.astro.orbital_mechanics` -- classical orbital elements,
@@ -19,11 +20,21 @@ geometrized units.
 - :mod:`physicskit.astro.radiative_transfer` -- the grey plane-parallel
   atmosphere: the Eddington approximation, the exact Hopf function and
   limb darkening.
+- :mod:`physicskit.astro.gravitational_collapse` -- the free-fall time,
+  homologous pressure-free collapse, and the Larson-Penston self-similar
+  collapse of an isothermal sphere.
 - :mod:`physicskit.astro.visualizers` -- N-body, Lane-Emden, and
   rotation-curve plots.
 """
 
 from physicskit.astro.galactic_dynamics import circular_velocity, nfw_density, nfw_enclosed_mass, nfw_potential
+from physicskit.astro.gravitational_collapse import (
+    free_fall_time,
+    larson_penston_asymptotes,
+    larson_penston_eigenvalue,
+    larson_penston_profile,
+    pressure_free_collapse,
+)
 from physicskit.astro.nbody import NBodySystem, gravitational_acceleration, leapfrog_step
 from physicskit.astro.orbital_mechanics import (
     hohmann_transfer,
@@ -42,8 +53,12 @@ from physicskit.astro.sph import SPH1D, cubic_spline_kernel
 from physicskit.astro.stellar_structure import (
     PolytropicStar,
     chandrasekhar_mass,
+    isothermal_core_max_pressure,
+    isothermal_core_pressure,
     lane_emden,
+    main_sequence_lifetime,
     main_sequence_luminosity,
+    schonberg_chandrasekhar_limit,
 )
 from physicskit.astro.visualizers import plot_lane_emden, plot_nbody_trajectories, plot_rotation_curve
 
@@ -56,6 +71,10 @@ __all__ = [
     "PolytropicStar",
     "chandrasekhar_mass",
     "main_sequence_luminosity",
+    "main_sequence_lifetime",
+    "isothermal_core_pressure",
+    "isothermal_core_max_pressure",
+    "schonberg_chandrasekhar_limit",
     # nbody
     "gravitational_acceleration",
     "leapfrog_step",
@@ -83,4 +102,10 @@ __all__ = [
     "eddington_limb_darkening",
     "eddington_temperature",
     "emergent_intensity",
+    # gravitational_collapse
+    "free_fall_time",
+    "pressure_free_collapse",
+    "larson_penston_eigenvalue",
+    "larson_penston_profile",
+    "larson_penston_asymptotes",
 ]

@@ -181,6 +181,39 @@ Electrodynamics*, 3rd ed. (Wiley, 1999), §§1.10, 2.1-2.4.
 
 .. minigallery:: ../../examples/fields/statics/plot_green_method_of_images.py
 
+1831 -- Faraday's Law of Induction
+-----------------------------------
+
+On 29 August 1831 Michael Faraday wound two coils on opposite sides of an
+iron ring and saw a galvanometer on one kick whenever he closed or opened
+the circuit of the other. A steady current did nothing; only a *changing*
+one induced a current. Within weeks he got the same effect by pushing a
+bar magnet into a coil and by spinning a copper disc between a magnet's
+poles, and he summed it up as the emf being set by the rate at which a
+circuit "cuts" magnetic lines of force, :math:`\mathcal E = -d\Phi/dt`.
+In 1845 Franz Ernst Neumann put the coupling between two circuits into
+mathematical form. He introduced the vector potential and wrote the
+mutual inductance as a purely geometric double line integral,
+:math:`M = (\mu_0/4\pi)\oint\oint d\boldsymbol\ell_1\cdot
+d\boldsymbol\ell_2/|\mathbf r_1 - \mathbf r_2|`. Maxwell later evaluated
+it for two coaxial circles in elliptic integrals.
+
+*Implementation:* :func:`physicskit.fields.induction.mutual_inductance`
+evaluates Neumann's integral over arbitrary polyline circuits, and
+:func:`~physicskit.fields.induction.coaxial_loops_mutual_inductance` is
+Maxwell's closed form. :func:`~physicskit.fields.induction.motional_emf`
+and :func:`~physicskit.fields.induction.rl_transient` give the emf of a
+moving circuit and the current that self-induction lets through.
+
+*References:* M. Faraday, "Experimental Researches in Electricity" (First
+Series), Phil. Trans. R. Soc. Lond. 122, 125-162 (1832); F. E. Neumann,
+"Die mathematischen Gesetze der inducirten elektrischen Ströme," Abh.
+Kön. Akad. Wiss. Berlin (1845), 1-87; J. C. Maxwell, *A Treatise on
+Electricity and Magnetism* (Oxford, 1873), vol. 2, §701; D. J. Griffiths,
+*Introduction to Electrodynamics*, 4th ed. (Cambridge, 2017), §7.2.
+
+.. minigallery:: ../../examples/fields/induction/plot_faraday_induction_mutual_inductance.py
+
 1834 -- Russell's Wave of Translation
 ------------------------------------------
 
@@ -205,6 +238,49 @@ on Waves," Report of the 14th Meeting of the British Association for the
 Advancement of Science (York, 1844), pp. 311-390.
 
 .. minigallery:: ../../examples/fields/solitons/plot_kdv_soliton_translation.py
+
+1837 -- Faraday's Dielectrics
+-----------------------------
+
+Faraday built two identical spherical capacitors, filled the gap of one
+with shellac, sulfur or glass, and shared charge between them. The filled
+one always took more. He called the ratio the *specific inductive
+capacity* of the insulator, today's relative permittivity
+:math:`\varepsilon_r`, and coined "dielectric" for a substance through
+which electric action passes. He pictured its particles becoming
+polarized, each a small pair of opposite charges. Ottaviano Fabrizio
+Mossotti (1850) treated those particles as conducting spheres in the
+local field of their neighbours. Rudolf Clausius (1879) turned this into
+the Clausius-Mossotti relation
+:math:`(\varepsilon_r - 1)/(\varepsilon_r + 2) = N\alpha/3\varepsilon_0`,
+which links the macroscopic permittivity to the molecular polarizability
+:math:`\alpha`. In modern terms the polarization :math:`\mathbf P` acts
+as a bound charge :math:`-\nabla\cdot\mathbf P` that screens the field.
+A dielectric sphere's interior field is reduced to
+:math:`3E_0/(\varepsilon_r + 2)`, and its magnetic analogue, a uniformly
+magnetized sphere, has :math:`\mathbf B = \tfrac23\mu_0\mathbf M` inside.
+
+*Implementation:* :func:`physicskit.fields.matter.solve_poisson_dielectric`
+solves :math:`\nabla\cdot(\varepsilon\nabla\phi) = -\rho` with a
+position-dependent permittivity,
+:func:`~physicskit.fields.matter.bound_charge_density` returns
+:math:`\rho_b = -\nabla\cdot\mathbf P`, and
+:func:`~physicskit.fields.matter.magnetized_body_field` the
+:math:`\mathbf B` and :math:`\mathbf H` of a magnetized body.
+
+*References:* M. Faraday, "Experimental Researches in Electricity"
+(Eleventh Series), Phil. Trans. R. Soc. Lond. 128, 1-40 (1838); O. F.
+Mossotti, "Discussione analitica sull'influenza che l'azione di un mezzo
+dielettrico ha sulla distribuzione dell'elettricità alla superficie di
+più corpi elettrici disseminati in esso," Mem. Mat. Fis. Soc. Ital. Sci.
+Modena 24, 49-74 (1850); R. Clausius, *Die mechanische Behandlung der
+Elektricität* (Vieweg, Braunschweig, 1879); D. J. Griffiths,
+*Introduction to Electrodynamics*, 4th ed. (Cambridge, 2017), Examples
+4.7 and 6.1, §4.4.
+
+.. minigallery::
+   ../../examples/fields/matter/plot_faraday_dielectric_capacitor.py
+   ../../examples/fields/matter/plot_dielectric_and_magnetized_spheres.py
 
 1865 -- Maxwell's Equations
 --------------------------------
@@ -288,6 +364,64 @@ Appl. 17, 55-108, 1877), a priority nuance that does not disturb
 Korteweg and de Vries' name on the result they made famous.
 
 .. minigallery:: ../../examples/fields/solitons/plot_kdv_elastic_collision.py
+
+1897 -- Larmor's Radiation Formula
+-----------------------------------
+
+Joseph Larmor, working out how an electron in a magnetic field could
+split spectral lines (the Zeeman effect of the year before), asked how
+fast an accelerating ion loses energy. Its field has a part that falls
+off as :math:`1/r` and is proportional to the acceleration. That part
+carries energy to infinity at the rate
+:math:`P = q^2a^2/(6\pi\varepsilon_0c^3)`, spread over angle as
+:math:`\sin^2\theta` about the acceleration. The formula underlies every
+antenna and every X-ray tube. Applied to an orbiting electron it predicted
+that a classical atom would collapse in about :math:`10^{-11}` s, one of
+the puzzles that led to Bohr's quantized orbits.
+
+*Implementation:* :func:`physicskit.fields.radiation.larmor_power` and
+:func:`~physicskit.fields.radiation.linear_acceleration_pattern` (at
+:math:`\beta = 0`). The power also follows from the Poynting flux of
+:func:`~physicskit.fields.radiation.lienard_wiechert_fields` through a
+far sphere.
+
+*References:* J. Larmor, "On the theory of the magnetic influence on
+spectra; and on the radiation from moving ions," Phil. Mag. 44, 503-512
+(1897); D. J. Griffiths, *Introduction to Electrodynamics*, 4th ed.
+(Cambridge, 2017), §11.2.1.
+
+.. minigallery:: ../../examples/fields/radiation/plot_larmor_radiation.py
+
+1898 -- 1900 -- The Liénard-Wiechert Fields
+-------------------------------------------
+
+Alfred-Marie Liénard in 1898, and Emil Wiechert independently in 1900,
+found the potentials of a point charge in arbitrary motion. The charge
+acts from where it was at the *retarded time*, when the light now
+reaching the observer left it. Differentiating gives fields with a
+velocity part, the Coulomb field of uniform motion squeezed toward the
+plane across the motion, and an acceleration part that radiates. At high
+speed the radiation beams forward, for acceleration along the motion
+into lobes at :math:`\theta_{\max}\to 1/(2\gamma)`. Liénard's generalization of Larmor's power grows as
+:math:`\gamma^6` for acceleration along the motion and as
+:math:`\gamma^4` around a circle. That loss is synchrotron radiation,
+the limit on electron storage rings and the source behind modern light
+sources.
+
+*Implementation:* :func:`physicskit.fields.radiation.lienard_wiechert_fields`
+(retarded time by root finding,
+:func:`~physicskit.fields.radiation.retarded_time`),
+:func:`~physicskit.fields.radiation.lienard_power`, and
+:func:`~physicskit.fields.radiation.peak_emission_angle`.
+
+*References:* A. Liénard, "Champ électrique et magnétique produit par une
+charge électrique concentrée en un point et animée d'un mouvement
+quelconque," L'Éclairage Électrique 16, 5-14, 53-59, 106-112 (1898);
+E. Wiechert, "Elektrodynamische Elementargesetze," Arch. Néerl. Sci.
+Exactes Nat. 5, 549-573 (1900); J. D. Jackson, *Classical
+Electrodynamics*, 3rd ed. (Wiley, 1999), §§14.1-14.3.
+
+.. minigallery:: ../../examples/fields/radiation/plot_lienard_wiechert_fields.py
 
 1926 -- The Schrodinger Equation
 --------------------------------------

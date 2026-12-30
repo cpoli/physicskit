@@ -350,7 +350,7 @@ class ForcedTurbulence3D:
 
     def spectrum(self) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
         """Shell-summed energy spectrum, with :math:`\\sum_k E(k)` the kinetic energy."""
-        e = sum(self._weight * np.abs(c) ** 2 for c in self.u_hat) / (2 * self.n**6)
+        e = sum((self._weight * np.abs(c) ** 2 for c in self.u_hat), start=np.zeros(self.Kmag.shape)) / (2 * self.n**6)
         kb = np.rint(self.Kmag).astype(int)
         E = np.bincount(kb.ravel(), e.ravel(), minlength=self.n)[: self.n // 2]
         return np.arange(self.n // 2, dtype=np.float64), E

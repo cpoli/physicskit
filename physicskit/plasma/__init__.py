@@ -1,4 +1,4 @@
-"""Computational plasma physics: single-particle motion, MHD, waves, and kinetic theory.
+"""Computational plasma physics: single-particle motion, MHD, waves, kinetic theory and collisions.
 
 Typical usage::
 
@@ -15,6 +15,15 @@ Typical usage::
 """
 
 from .acceleration import simulate_wakefield_acceleration, wakefield_e_field
+from .collisions import (
+    ambipolar_diffusion_coefficient,
+    bohm_diffusion,
+    classical_cross_field_diffusion,
+    coulomb_logarithm,
+    electron_ion_collision_frequency,
+    simulate_ambipolar_slab_decay,
+    spitzer_resistivity,
+)
 from .instabilities import (
     reconnection_field_from_flux,
     reconnection_harris_ic,
@@ -156,6 +165,13 @@ __all__ = [
     "hasegawa_mima_rhs",
     "simulate_hasegawa_mima",
     "wakefield_e_field",
+    "coulomb_logarithm",
+    "electron_ion_collision_frequency",
+    "spitzer_resistivity",
+    "ambipolar_diffusion_coefficient",
+    "classical_cross_field_diffusion",
+    "bohm_diffusion",
+    "simulate_ambipolar_slab_decay",
     "simulate_wakefield_acceleration",
     "plot_particle_orbit_3d",
     "plot_drift_trajectory",

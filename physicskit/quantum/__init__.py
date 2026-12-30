@@ -17,6 +17,11 @@ r"""physicskit.quantum: a visual and computational tour of quantum mechanics.
   exact radial and angular (spherical harmonic) wavefunctions.
 - :mod:`physicskit.quantum.chapters.harmonic_spin` -- the quantum harmonic
   oscillator (ladder operators, coherent states) and thermal (mixed) states.
+- :mod:`physicskit.quantum.chapters.angular_momentum` -- addition of
+  angular momentum (Clebsch-Gordan coefficients, the coupled basis) and the
+  hydrogen hyperfine splitting, the 21 cm line.
+- :mod:`physicskit.quantum.chapters.adiabatic` -- Landau-Zener transitions
+  at an avoided crossing and the Berry phase of a closed loop of states.
 - :mod:`physicskit.quantum.chapters.perturbation` -- the Zeeman and Stark
   effects, and a Floquet-driven infinite square well.
 - :mod:`physicskit.quantum.chapters.entanglement` -- Bell states and CHSH
@@ -46,6 +51,20 @@ formula, and quantum scarring.
 
 __version__ = "0.1.0"
 
+from physicskit.quantum.chapters.adiabatic import (
+    LandauZenerSweep,
+    berry_phase,
+    landau_zener_probability,
+    landau_zener_sweep,
+    spin_coherent_state,
+)
+from physicskit.quantum.chapters.angular_momentum import (
+    CoupledBasis,
+    HyperfineSplitting,
+    clebsch_gordan,
+    couple_spins,
+    hyperfine_splitting_hydrogen,
+)
 from physicskit.quantum.chapters.entanglement import (
     AharonovBohmRing,
     BellCorrelations,
@@ -275,6 +294,18 @@ __all__ = [
     "fine_structure_expansion",
     "dirac_step_scattering",
     "klein_gordon_step_scattering",
+    # chapters.angular_momentum
+    "clebsch_gordan",
+    "CoupledBasis",
+    "couple_spins",
+    "HyperfineSplitting",
+    "hyperfine_splitting_hydrogen",
+    # chapters.adiabatic
+    "landau_zener_probability",
+    "LandauZenerSweep",
+    "landau_zener_sweep",
+    "berry_phase",
+    "spin_coherent_state",
     # chapters.scattering
     "momentum_transfer",
     "born_amplitude",

@@ -79,6 +79,83 @@ the precession signature of effects like Mercury's advance.
 
 .. minigallery:: ../../examples/classical/newtonian/plot_02_kepler_precession.py
 
+1696 -- Johann Bernoulli's Brachistochrone
+------------------------------------------
+
+In the June 1696 *Acta Eruditorum* Johann Bernoulli challenged "the
+sharpest mathematicians of the whole world" to find the curve along
+which a bead, sliding without friction from rest, travels between two
+given points in the least time. Answers came from Jakob Bernoulli,
+Leibniz, l'Hôpital and, anonymously, Newton. All found the cycloid, the
+curve traced by a point on a rolling circle. Johann's own solution
+treated the bead as light refracting through layers in which its speed
+:math:`\sqrt{2gy}` grows with depth, and applied Fermat's principle.
+Jakob's solution varied the curve itself, which made it the first
+problem of the calculus of variations, later made general by Euler and
+Lagrange. The descent time to be minimized, and its minimizer, are
+
+.. math::
+
+   T[y] = \int_0^{x_1} \frac{\sqrt{1 + y'^2}}{\sqrt{2 g y}}\,dx ,
+   \qquad x = R(\theta - \sin\theta),\quad y = R(1 - \cos\theta) .
+
+The same cycloid is Huygens's tautochrone of 1673: from rest anywhere on
+it, the bead reaches the bottom in the same time :math:`\pi\sqrt{R/g}`.
+
+*Implementation:* :func:`physicskit.classical.systems.variational.brachistochrone_curve`
+gives the cycloid through any end point.
+:func:`~physicskit.classical.systems.variational.descent_time` gives the exact
+descent time along a polygonal wire.
+:func:`~physicskit.classical.systems.variational.minimize_descent_time`
+minimizes that time over the wire's vertices and converges to the
+cycloid as :math:`1/n^2`.
+
+*References:* Johann Bernoulli, "Problema novum ad cujus solutionem
+mathematici invitantur," Acta Eruditorum, 269 (June 1696), and the
+solutions in Acta Eruditorum, 206-217 (May 1697); C. Huygens,
+*Horologium Oscillatorium* (Paris, 1673); H. Goldstein, C. Poole and
+J. Safko, *Classical Mechanics*, 3rd ed. (Addison-Wesley, 2002), Sec. 2.2.
+
+.. minigallery:: ../../examples/classical/lagrangian/plot_07_bernoulli_brachistochrone.py
+
+1739 -- Euler's Forced Oscillator and Resonance
+-----------------------------------------------
+
+Leonhard Euler solved the equation of a mass on a spring pushed by a
+force that varies sinusoidally in time, a "new kind of oscillation". He
+found that the motion is a sum of the free oscillation and one at the
+drive frequency. When the drive is tuned to the natural frequency, the
+amplitude grows without bound. This is the first analysis of resonance.
+Adding a damping force proportional to velocity, as later treatments do,
+caps the growth. The steady response then has a finite peak whose height
+and width are both set by the damping rate:
+
+.. math::
+
+   \ddot x + 2\beta\dot x + \omega_0^2 x = \frac{F_0}{m}\cos\omega t,
+   \qquad
+   A(\omega) = \frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2 + 4\beta^2\omega^2}} .
+
+The same curve describes tuned circuits, spectral lines and the
+absorption of radiation by atoms, and its quality factor
+:math:`Q = \omega_0/2\beta` is how every resonator is rated.
+
+*Implementation:* :class:`physicskit.classical.systems.newtonian.DrivenDampedOscillator`
+integrates the driven, damped oscillator and gives the closed forms:
+:meth:`~physicskit.classical.systems.newtonian.DrivenDampedOscillator.amplitude_response`,
+:meth:`~physicskit.classical.systems.newtonian.DrivenDampedOscillator.phase_lag`,
+:meth:`~physicskit.classical.systems.newtonian.DrivenDampedOscillator.mean_power`
+(whose half-power width is exactly :math:`2\beta`) and the exact
+transient-plus-steady-state solution
+:meth:`~physicskit.classical.systems.newtonian.DrivenDampedOscillator.analytic_solution`.
+
+*References:* L. Euler, "De novo genere oscillationum," Commentarii
+Academiae Scientiarum Petropolitanae 11, 128-149 (1739, published 1750),
+Eneström index E126; J. R. Taylor, *Classical Mechanics* (University
+Science Books, 2005), Sec. 5.5-5.6.
+
+.. minigallery:: ../../examples/classical/newtonian/plot_06_driven_damped_resonance.py
+
 1744 -- Maupertuis, Euler, and the Principle of Least Action
 --------------------------------------------------------------
 

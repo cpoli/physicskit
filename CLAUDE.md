@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A unified scientific toolkit for computational physics: 14 domain subpackages (`astro`, `chaos`, `classical`, `condensed`, `fields`, `fluids`, `optics`, `particle`, `plasma`, `quantum`, `relativity`, `rmt`, `semiclassical`, `statphys`) sharing common ODE integrators, physical constants, and a consistent NumPy-based API. Conventionally imported as `pk`.
+A unified scientific toolkit for computational physics: 15 domain subpackages (`astro`, `chaos`, `classical`, `condensed`, `fields`, `fluids`, `nuclear`, `optics`, `particle`, `plasma`, `quantum`, `relativity`, `rmt`, `semiclassical`, `statphys`) sharing common ODE integrators, physical constants, and a consistent NumPy-based API. Conventionally imported as `pk`.
 
 ## Commands
 
@@ -21,25 +21,29 @@ ruff format .
 # unit tests -- everything (parallelized across cores via pytest-xdist,
 # ~45s vs ~250s serial on a 10-core machine; worksteal rebalances the slow tail), or a single subpackage / file / test
 MPLBACKEND=Agg pytest -q -n auto --dist worksteal
+# only the tests affected by your changes since the record was written (what CI runs on a
+# push; add the same two options to the doctest command, with another record)
+MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal
 pytest physicskit/rmt/tests
 pytest physicskit/classical/tests/test_conservation.py::test_energy_conserved -q
 
 # docstring examples (every subpackage's doctests; pyvista's 3D viewer is
 # optional and excluded rather than installed as a hard test dependency)
-MPLBACKEND=Agg pytest --doctest-modules physicskit \
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules physicskit \
     --ignore-glob="*/tests/*" \
     --ignore=physicskit/chaos/visualizers/viewer3d.py
 
 # type check (blocking in CI -- see below)
 mypy
 
-# docs (re-executes examples/*/plot_*.py via sphinx-gallery -- the only way
-# to catch a broken example; do this if you touch docs/ or examples/)
+# docs (sphinx-gallery executes the examples/*/plot_*.py that are new, or that ran
+# code changed since (docs/gallery_cache.py) -- the only way to catch a broken
+# example; do this if you touch docs/ or examples/)
 pip install -e ".[docs]"
 cd docs && make html
 ```
 
-All of lint, unit tests, doctests, and mypy run in CI (`.github/workflows/ci.yml`); tests and doctests run across Python 3.10-3.15 on Linux and macOS.
+All of lint, unit tests, doctests, and mypy run in CI (`.github/workflows/ci.yml`); tests and doctests run across Python 3.10-3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
 
 ## Architecture
 

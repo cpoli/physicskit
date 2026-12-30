@@ -177,6 +177,48 @@ Cambridge Phil. Soc. 8 (1845), 287-319.
 
 .. minigallery:: ../../examples/fluids/navier_stokes/plot_decaying_vortex_patch.py
 
+1841 -- Airy's Theory of Water Waves
+------------------------------------
+
+George Biddell Airy, the Astronomer Royal, wrote the first complete linear
+theory of surface waves on water of arbitrary depth in his long article
+"Tides and Waves." Treating the flow beneath a small-amplitude wave
+:math:`\eta = a\cos(kx - \omega t)` as irrotational, with the pressure
+fixed at the free surface and no flow through the bed at depth :math:`h`,
+he found that each wavelength travels at its own speed:
+
+.. math::
+
+   \omega^2 = g k \tanh(k h), \qquad
+   \omega^2 = \left(g k + \frac{\sigma k^3}{\rho}\right)\tanh(k h)
+
+the second form with the surface tension :math:`\sigma` that Kelvin added
+in 1871 for ripples. Long waves all move at :math:`\sqrt{gh}`, the speed of
+Saint-Venant's later shallow-water equations, while deep-water waves are
+dispersive with :math:`c = \sqrt{g/k}`. Stokes (1876) and Rayleigh (1877)
+then explained why a group of such waves moves at only half the speed of
+its crests: energy travels at the group velocity
+:math:`c_g = d\omega/dk`. Between gravity and capillary waves the phase
+speed has a minimum, :math:`(4g\sigma/\rho)^{1/4} = 23.1` cm/s at a
+wavelength of 1.71 cm on clean water.
+
+*Implementation:* :func:`physicskit.fluids.systems.water_waves.water_wave_dispersion`,
+:func:`~physicskit.fluids.systems.water_waves.phase_velocity` and
+:func:`~physicskit.fluids.systems.water_waves.group_velocity` evaluate the
+dispersion relation at any depth and surface tension;
+:func:`~physicskit.fluids.systems.water_waves.capillary_gravity_minimum`
+gives the slowest ripple; and
+:func:`~physicskit.fluids.systems.water_waves.linear_wave_evolution`
+evolves a surface profile mode by mode, so a packet can be watched moving
+at :math:`c_g` and spreading.
+
+*References:* G. B. Airy, "Tides and Waves," *Encyclopaedia
+Metropolitana*, vol. 5 (1841), 241-396; H. Lamb, *Hydrodynamics*, 6th ed.
+(Cambridge, 1932), arts. 228, 236 and 267; J. Lighthill, *Waves in Fluids*
+(Cambridge, 1978), ch. 3.
+
+.. minigallery:: ../../examples/fluids/water_waves/plot_airy_water_wave_dispersion.py
+
 1851 -- Stokes' Law
 ------------------------
 
@@ -311,6 +353,39 @@ Circumstances Which Determine Whether the Motion of Water Shall Be Direct
 or Sinuous...," Phil. Trans. R. Soc. Lond. 174 (1883), 935-982.
 
 .. minigallery:: ../../examples/fluids/viscous_flow/plot_reynolds_number_scaling.py
+
+1887 -- Kelvin's Ship Wake
+--------------------------
+
+In a lecture "On Ship Waves," Lord Kelvin explained why the waves behind a
+moving ship fill a wedge of the same angle whatever the ship's speed. A
+point disturbance moving at :math:`U` over deep water radiates only those
+waves that keep pace with it: a wave heading at angle :math:`\theta` to
+the track must have :math:`c(k) = U\cos\theta`, so
+:math:`k = g/(U^2\cos^2\theta)`. Summing them by Kelvin's own method of
+stationary phase, the crests lie along
+
+.. math::
+
+   x = -\frac{\varphi U^2}{g}\cos\theta\,(1 + \sin^2\theta), \qquad
+   y = \frac{\varphi U^2}{g}\cos^2\theta\,\sin\theta, \qquad
+   \varphi = 2\pi n.
+
+Transverse waves cross the track every :math:`2\pi U^2/g`, diverging
+waves run along the arms, and the two families meet in cusps on the lines
+:math:`|y/x| = 1/(2\sqrt 2)`. The wake's half-angle is therefore
+:math:`\arcsin(1/3) = 19.47^\circ` for a duck, a canal boat or a liner,
+since :math:`U` only sets the scale.
+
+*Implementation:* :func:`physicskit.fluids.systems.water_waves.kelvin_wake`
+returns the crest curves, the half-angle measured from them, the
+transverse wavelength and the cusp direction :math:`\sin^2\theta = 1/3`.
+
+*References:* W. Thomson (Lord Kelvin), "On ship waves," *Proc. Inst.
+Mech. Eng.* **38**, 409-434 (1887); J. Lighthill, *Waves in Fluids*
+(Cambridge, 1978), sec. 3.10.
+
+.. minigallery:: ../../examples/fluids/water_waves/plot_kelvin_ship_wake.py
 
 1900 -- 1916 -- Bénard Cells and Rayleigh's Convection Threshold
 ----------------------------------------------------------------
@@ -619,6 +694,46 @@ to his "lesser whorls" in a simulated flow.
 (Cambridge University Press, Cambridge, 1922).
 
 .. minigallery:: ../../examples/fluids/navier_stokes/plot_richardson_cascade.py
+
+1923 -- Taylor's Vortices Between Rotating Cylinders
+----------------------------------------------------
+
+Rayleigh (1917) had argued that an inviscid swirling flow is stable only
+if its angular momentum per unit mass, :math:`r^2\Omega`, increases
+outward; otherwise a displaced ring of fluid is flung further out by the
+centrifugal imbalance. G. I. Taylor took the problem to viscous fluid
+between two concentric rotating cylinders. He solved the linear stability
+problem for axisymmetric disturbances and, in the same paper, built the
+apparatus and photographed the result: past a critical rotation rate the
+circular Couette flow gives way to a stack of steady, counter-rotating
+toroidal vortices, at exactly the predicted speed and spacing. It was the
+first time a hydrodynamic stability calculation was confirmed in detail by
+experiment. In the narrow-gap limit the onset is governed by the Taylor
+number
+
+.. math::
+
+    T = -\frac{4A\Omega_1 d^4}{\nu^2}, \qquad v(r) = Ar + \frac{B}{r},
+
+and for co-rotating cylinders the eigenvalue problem is the same as
+Rayleigh-Bénard convection between rigid plates, so
+:math:`T_c = 1707.8` at axial wavenumber :math:`a_c = 3.12`.
+
+*Implementation:*
+:func:`~physicskit.fluids.systems.instabilities.circular_couette_velocity`
+gives the base flow,
+:func:`~physicskit.fluids.systems.instabilities.rayleigh_criterion` tests
+Rayleigh's inviscid condition, and
+:func:`~physicskit.fluids.systems.instabilities.taylor_couette_marginal_taylor`
+and :func:`~physicskit.fluids.systems.instabilities.taylor_couette_critical`
+solve the narrow-gap marginal-stability problem by Chebyshev collocation.
+
+*References:* G. I. Taylor, Phil. Trans. R. Soc. Lond. A 223 (1923),
+289-343; Lord Rayleigh, Proc. R. Soc. Lond. A 93 (1917), 148-154;
+S. Chandrasekhar, *Hydrodynamic and Hydromagnetic Stability* (Clarendon
+Press, Oxford, 1961), ch. VII.
+
+.. minigallery:: ../../examples/fluids/instabilities/plot_taylor_couette_onset.py
 
 1938 -- Rossby's Geostrophic Adjustment
 ---------------------------------------

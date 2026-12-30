@@ -308,8 +308,8 @@ def particle(axes):
 
     from physicskit.particle.decays import two_body_decay
     from physicskit.particle.kinematics import FourVector, boost_generic, invariant_mass
-    from physicskit.particle.nuclear import binding_energy_per_nucleon, semf_binding_energy
-    from physicskit.particle.scattering import rutherford_dsigma_domega
+    from physicskit.nuclear.structure import binding_energy_per_nucleon, semf_binding_energy
+    from physicskit.nuclear.scattering import rutherford_dsigma_domega
     from physicskit.particle.visualizers import plot_differential_cross_section
 
     ax1, ax2, ax3 = axes

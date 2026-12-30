@@ -34,6 +34,10 @@ Typical usage::
 - :mod:`physicskit.optics.nonlinear` -- second-harmonic generation: the
   coupled-amplitude equations, phase mismatch, quasi-phase matching and
   birefringent phase matching.
+- :mod:`physicskit.optics.polarization` -- polarization states and the
+  Fresnel equations: Jones vectors and matrices (polarizers, wave plates,
+  rotators), Stokes parameters and Mueller matrices for partly polarized
+  light, Brewster's angle and total internal reflection.
 - :mod:`physicskit.optics.visualizers` -- ray-trace, beam-envelope,
   diffraction-pattern, and interactive Wigner-surface plots.
 """
@@ -53,6 +57,19 @@ from physicskit.optics.nonlinear import (
     shg_phase_matched_efficiency,
     shg_undepleted_power,
     type_i_phase_matching_angle,
+)
+from physicskit.optics.polarization import (
+    brewster_angle,
+    critical_angle,
+    degree_of_polarization,
+    fresnel_coefficients,
+    jones_vector,
+    linear_polarizer,
+    mueller_matrix,
+    rotator,
+    stokes_parameters,
+    stokes_vector,
+    wave_plate,
 )
 from physicskit.optics.quantum_optics import (
     JaynesCummingsModel,
@@ -166,4 +183,16 @@ __all__ = [
     "shg_coupled_amplitudes",
     "extraordinary_index",
     "type_i_phase_matching_angle",
+    # polarization
+    "jones_vector",
+    "linear_polarizer",
+    "wave_plate",
+    "rotator",
+    "stokes_parameters",
+    "stokes_vector",
+    "degree_of_polarization",
+    "mueller_matrix",
+    "fresnel_coefficients",
+    "brewster_angle",
+    "critical_angle",
 ]

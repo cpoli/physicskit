@@ -32,6 +32,10 @@ Sections
 - **interference** -- multiple-beam interference in layered media: the
   Fabry-Pérot interferometer, thin-film antireflection coatings, and the
   band gap of a 1D photonic crystal.
+- **polarization** -- the polarization state of light: Malus's law,
+  Brewster's angle and Fresnel's equations with total internal reflection,
+  Stokes parameters and the Poincaré sphere, and the Jones calculus of
+  polarizers and wave plates.
 - **nonlinear_optics** -- second-harmonic generation: the coherence
   length, quasi-phase matching and birefringent phase matching.
 - **lasers** -- inside the gain medium: Schawlow and Townes's lasing

@@ -281,6 +281,69 @@ D. Bohm and E. P. Gross, "Theory of Plasma Oscillations," Phys. Rev. 75,
 
 .. minigallery:: ../../examples/plasma/kinetic/plot_02_two_stream_instability.py
 
+1949 -- Bohm Diffusion Across a Magnetic Field
+------------------------------------------------------------------------
+
+During the Manhattan Project, David Bohm, E. H. S. Burhop and Harrie
+Massey studied the arc discharges in the calutrons that separated
+uranium isotopes, and found the plasma leaking across the confining
+magnetic field far faster than collisions allowed. Classical theory has
+each collision move a guiding center by about one Larmor radius, so the
+cross-field diffusion coefficient falls as :math:`1/B^2`. The measured
+loss instead followed the empirical law
+:math:`D_B = kT_e/(16eB)`, falling only as :math:`1/B` and independent
+of density, which later accounts attribute to turbulent
+:math:`\mathbf{E}\times\mathbf{B}` convection by fluctuating electric
+fields. Stellarators and mirror machines leaked at roughly this rate for
+the next two decades, and "beating Bohm" became the measure of a
+confinement scheme until the T-3 tokamak did so in 1968.
+
+*Implementation:* :func:`physicskit.plasma.collisions.bohm_diffusion`
+gives :math:`D_B`, and
+:func:`~physicskit.plasma.collisions.classical_cross_field_diffusion` the
+classical :math:`\eta_\perp nk(T_e+T_i)/B^2` it is compared with in
+:doc:`/api/gallery/plasma/collisions/plot_02_bohm_diffusion`.
+
+*References:* D. Bohm, E. H. S. Burhop and H. S. W. Massey, chapters 1
+and 2 of A. Guthrie and R. K. Wakerling (eds.), *The Characteristics of
+Electrical Discharges in Magnetic Fields* (McGraw-Hill, 1949); F. F. Chen,
+*Introduction to Plasma Physics and Controlled Fusion*, 2nd ed. (Plenum,
+1984), section 5.10.
+
+.. minigallery:: ../../examples/plasma/collisions/plot_02_bohm_diffusion.py
+
+1953 -- Spitzer and Härm: Transport in a Fully Ionized Gas
+------------------------------------------------------------------------
+
+Lyman Spitzer and Richard Härm computed the electrical and thermal
+conductivity of a fully ionized gas by solving the Fokker-Planck
+equation numerically for the electron distribution driven by a weak
+electric field. Earlier estimates treated electrons as a Lorentz gas
+scattered by fixed ions; Spitzer and Härm included electron-electron
+collisions and found that, for hydrogen, the resistivity is 0.51 times
+the simple estimate :math:`m_e\nu_{ei}/(n_e e^2)`, because the fast,
+weakly scattered electrons carry most of the current. In Chen's form,
+:math:`\eta_\parallel = 5.2\times10^{-5}\,Z\ln\Lambda/T_e^{3/2}\ \Omega\,`
+m with :math:`T_e` in eV. It does not depend on density and falls as
+:math:`T_e^{-3/2}`, so a plasma hotter than about 1 keV conducts better
+than copper, and ohmic heating alone cannot bring a tokamak to fusion
+temperatures.
+
+*Implementation:* :func:`physicskit.plasma.collisions.spitzer_resistivity`
+evaluates :math:`\eta_\parallel`, with
+:func:`~physicskit.plasma.collisions.coulomb_logarithm` and Braginskii's
+:func:`~physicskit.plasma.collisions.electron_ion_collision_frequency`,
+which reproduces the 0.51 factor to 2% in
+:doc:`/api/gallery/plasma/collisions/plot_01_spitzer_resistivity`.
+
+*References:* L. Spitzer and R. Härm, "Transport Phenomena in a
+Completely Ionized Gas," Phys. Rev. 89, 977-981 (1953); L. Spitzer,
+*Physics of Fully Ionized Gases* (Interscience, 1956); F. F. Chen,
+*Introduction to Plasma Physics and Controlled Fusion*, 2nd ed. (Plenum,
+1984), eq. (5.76).
+
+.. minigallery:: ../../examples/plasma/collisions/plot_01_spitzer_resistivity.py
+
 1940-1963 -- Guiding-Center Theory and the Adiabatic Invariants
 ------------------------------------------------------------------------
 

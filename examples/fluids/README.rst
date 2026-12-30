@@ -36,7 +36,8 @@ Sections
 - **instabilities** -- the Kelvin-Helmholtz shear instability rolling a
   rippled interface into vortex cores, and the Rayleigh-Taylor instability
   growing a heavy-over-light interface into mushroom plumes, each checked
-  against its linear growth-rate law.
+  against its linear growth-rate law, and the onset of Taylor vortices
+  between rotating cylinders.
 - **compressible_flow** -- the 1D Euler equations: normal shock relations
   across a range of Mach numbers, and the classic Sod shock tube resolving
   a rarefaction fan, contact discontinuity, and shock in one Riemann problem.
@@ -48,6 +49,9 @@ Sections
   stress-free walls, growth rates, and the heat flux of convection rolls.
 - **shallow_water** -- the Saint-Venant equations: the dam break against
   its exact solution, and Rossby's geostrophic adjustment.
+- **water_waves** -- Airy's linear surface waves: phase and group
+  velocity at any depth, the slowest capillary-gravity ripple, a spreading
+  wave packet, and Kelvin's 19.47 degree ship wake.
 - **continuum_mechanics** -- linear continuum mechanics beyond flow:
   Fourier's heat equation (explicit, Crank-Nicolson, and spectral),
   standing sound waves in pipes and rooms, and Lamé's pressurized

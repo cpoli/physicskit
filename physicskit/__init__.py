@@ -7,6 +7,7 @@ Import as ``pk`` by convention::
     pk.chaos.systems.maps.LogisticMap(...)
     pk.fields.nls_dark_soliton(...)
     pk.optics.GaussianBeam(wavelength=1.064e-3, w0=0.05)
+    pk.nuclear.semf_binding_energy(Z=26, A=56)
     pk.particle.FourVector(E=1.0, px=0.0, py=0.0, pz=0.6)
     pk.astro.PolytropicStar(n=1.5, K=1.0, rho_c=1.0)
     pk.plasma.alfven_speed(B=1.0, rho=1e-6)
@@ -24,6 +25,7 @@ from physicskit import (
     fluids,
     integrators,
     io,
+    nuclear,
     optics,
     particle,
     plasma,
@@ -48,6 +50,7 @@ __all__ = [
     "fluids",
     "integrators",
     "io",
+    "nuclear",
     "optics",
     "particle",
     "plasma",

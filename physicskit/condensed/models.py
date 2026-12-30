@@ -1,4 +1,5 @@
-"""Canonical condensed-matter lattice models: SSH, graphene, Haldane, Kane-Mele, BHZ, Kitaev chain.
+"""Canonical condensed-matter lattice models: SSH, graphene, Haldane, Kane-Mele, BHZ, Kitaev chain,
+and electrons in a 1D periodic potential (Kronig-Penney, nearly free electrons).
 
 All 2D Bloch Hamiltonians in this module are functions of the *reduced*
 crystal momentum ``(k1, k2)`` described in :mod:`physicskit.condensed.tight_binding`
@@ -8,7 +9,12 @@ convention expected by :func:`physicskit.condensed.topology.compute_chern_number
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
+from numpy.typing import ArrayLike
+from scipy.linalg import eigh, toeplitz
+from scipy.optimize import brentq
 
 from .tight_binding import Hamiltonian, Lattice
 
@@ -25,6 +31,9 @@ __all__ = [
     "kitaev_chain_hamiltonian",
     "kitaev_chain_bdg_real_space",
     "harper_hofstadter_hamiltonian",
+    "kronig_penney_bands",
+    "kronig_penney_band_edges",
+    "nearly_free_electron_bands",
 ]
 
 _SIGMA_X = np.array([[0, 1], [1, 0]], dtype=complex)
@@ -631,3 +640,182 @@ def harper_hofstadter_hamiltonian(k1: float, k2: float, p: int, q: int, t: float
     H[q - 1, 0] += -t * np.exp(1j * k1)
     H[0, q - 1] += -t * np.exp(-1j * k1)
     return H
+
+
+# -- Electrons in a 1D periodic potential (hbar = m = 1) ---------------------
+
+
+def _kp_dispersion(x: float, P: float) -> float:
+    # cos Ka + P sin(Ka)/(Ka), with x = Ka
+    return float(np.cos(x) + P * np.sinc(x / np.pi))
+
+
+def _kp_band_bottom(n: int, P: float) -> float:
+    """Ka at the bottom of band n: the root y in (0, pi) of (n pi + y) tan(y/2) = P."""
+    if P == 0:
+        return n * np.pi
+    y = brentq(lambda y: (n * np.pi + y) * np.tan(y / 2) - P, 0.0, np.pi * (1 - 1e-15), xtol=1e-15, rtol=4 * np.finfo(float).eps)
+    return float(n * np.pi + y)
+
+
+def kronig_penney_band_edges(P: float, a: float = 1.0, n_bands: int = 4) -> np.ndarray:
+    r"""Band bottoms and tops of the Kronig-Penney delta comb (units :math:`\hbar = m = 1`).
+
+    Band :math:`n` (from 0) fills :math:`n\pi < Ka \le (n+1)\pi` above a
+    gap: its top sits exactly at :math:`Ka = (n+1)\pi`, where the wave
+    function has a node on every delta, and its bottom at
+    :math:`Ka = n\pi + y`, with :math:`y \in (0, \pi)` the root of
+    :math:`(n\pi + y)\tan(y/2) = P`, where :math:`|\cos Ka + P\sin Ka/Ka| = 1`
+    first (Kittel, *Introduction to Solid State Physics*, 8th ed., Ch. 7).
+
+    Parameters
+    ----------
+    P : float
+        Dimensionless comb strength, :math:`P \ge 0` (see :func:`kronig_penney_bands`).
+    a : float, default=1.0
+        Lattice constant.
+    n_bands : int, default=4
+        Number of bands.
+
+    Returns
+    -------
+    ndarray, shape (n_bands, 2)
+        ``[E_bottom, E_top]`` of each band.
+
+    Examples
+    --------
+    The first gap opens at :math:`E = \pi^2/2` and is about :math:`2P` wide for weak combs:
+
+    >>> edges = kronig_penney_band_edges(0.01, n_bands=2)
+    >>> round(float(edges[1, 0] - edges[0, 1]), 4)
+    0.02
+    """
+    if P < 0:
+        raise ValueError("P must be non-negative (repulsive comb)")
+    n = np.arange(n_bands)
+    bottoms = np.array([_kp_band_bottom(int(m), P) for m in n])
+    tops = (n + 1) * np.pi
+    return np.column_stack([bottoms, tops]) ** 2 / (2 * a**2)
+
+
+def kronig_penney_bands(k: ArrayLike, P: float, a: float = 1.0, n_bands: int = 4) -> np.ndarray:
+    r"""Energy bands of the Kronig-Penney delta comb (units :math:`\hbar = m = 1`).
+
+    A particle of energy :math:`E = K^2/2` in the comb
+    :math:`V(x) = (P/a)\sum_n\delta(x - na)` has Bloch states of crystal
+    momentum :math:`k` where
+
+    .. math::
+
+        \cos ka = \cos Ka + P\,\frac{\sin Ka}{Ka}
+
+    (Kronig and Penney, Proc. R. Soc. A 130, 499 (1931), in the
+    delta-function limit of their square barriers; Kittel, Ch. 7). The
+    right side exceeds 1 in magnitude just above each :math:`Ka = n\pi`,
+    and those energies are the gaps. :math:`P = 0` gives the folded free
+    parabola, and :math:`P \to \infty` shrinks each band onto a level
+    :math:`(n\pi/a)^2/2` of the box between the deltas. Every Fourier
+    component of the comb is :math:`U_G = P/a^2`, the link to
+    :func:`nearly_free_electron_bands`.
+
+    Parameters
+    ----------
+    k : array_like
+        Crystal momentum (any real value; it is periodic in :math:`2\pi/a`).
+    P : float
+        Dimensionless strength :math:`P = m\lambda a/\hbar^2 \ge 0` of deltas of weight :math:`\lambda`.
+    a : float, default=1.0
+        Lattice constant.
+    n_bands : int, default=4
+        Number of bands.
+
+    Returns
+    -------
+    ndarray, shape (*k.shape, n_bands)
+        Energies, ascending along the last axis.
+
+    Examples
+    --------
+    >>> E = kronig_penney_bands([0.0, np.pi], P=1.0)
+    >>> np.round(E[:, 0], 4)  # bottom and top of the lowest band
+    array([0.8535, 4.9348])
+    """
+    k = np.asarray(k, dtype=float)
+    edges_Ka = np.sqrt(2 * kronig_penney_band_edges(P, 1.0, n_bands))  # Ka at a = 1
+    cos_ka = np.cos(k * a).ravel()
+    out = np.empty((cos_ka.size, n_bands))
+    for n in range(n_bands):
+        lo, hi = edges_Ka[n]
+        if P == 0:  # folded free bands, x = n pi + |k a| or (n+1) pi - |k a|
+            ka = np.arccos(np.clip(cos_ka, -1.0, 1.0))
+            out[:, n] = n * np.pi + ka if n % 2 == 0 else (n + 1) * np.pi - ka
+            continue
+        g_lo, g_hi = _kp_dispersion(lo, P), _kp_dispersion(hi, P)
+        for i, c in enumerate(np.clip(cos_ka, min(g_lo, g_hi), max(g_lo, g_hi))):
+            f_lo, f_hi = g_lo - c, g_hi - c
+            if f_lo == 0:
+                out[i, n] = lo
+            elif f_hi == 0:
+                out[i, n] = hi
+            else:
+                out[i, n] = brentq(lambda x, c=c: _kp_dispersion(x, P) - c, lo, hi, xtol=1e-15, rtol=4 * np.finfo(float).eps)
+    return ((out / a) ** 2 / 2).reshape(*k.shape, n_bands)
+
+
+def nearly_free_electron_bands(k: ArrayLike, U: Sequence[float] | np.ndarray, a: float = 1.0, n_bands: int = 4, n_g: int | None = None) -> np.ndarray:
+    r"""Bands of a weak periodic potential from the central equation (units :math:`\hbar = m = 1`).
+
+    In a basis of plane waves :math:`e^{i(k+G)x}`, :math:`G = 2\pi m/a`,
+    the Schrödinger equation becomes the matrix eigenproblem
+
+    .. math::
+
+        \left(\tfrac12(k + G)^2 - E\right)C_{k+G} + \sum_{G' \ne G} U_{G-G'}\,C_{k+G'} = 0
+
+    (Kittel, Ch. 7). At the zone boundary two plane waves of equal
+    kinetic energy are mixed by :math:`U_G`, which opens a gap of
+    :math:`2|U_G|` to first order (Eq. 7.50). The potential is taken even
+    and real, :math:`U_{-G} = U_G`, with :math:`U_0 = 0` (a constant
+    shift).
+
+    Parameters
+    ----------
+    k : array_like
+        Crystal momentum.
+    U : sequence of float
+        Fourier components :math:`U_1, U_2, \dots, U_M` of the potential
+        at :math:`G = 2\pi m/a`; components beyond :math:`M` are zero.
+    a : float, default=1.0
+        Lattice constant.
+    n_bands : int, default=4
+        Number of bands returned.
+    n_g : int, optional
+        Plane waves with :math:`|m| \le n_g`; by default
+        ``max(len(U), n_bands) + 10``.
+
+    Returns
+    -------
+    ndarray, shape (*k.shape, n_bands)
+        Lowest energies, ascending.
+
+    Examples
+    --------
+    >>> E = nearly_free_electron_bands(np.pi, [0.1], n_bands=2)
+    >>> round(float(E[1] - E[0]), 3)
+    0.2
+    """
+    U = np.asarray(U, dtype=float).ravel()
+    if n_g is None:
+        n_g = max(U.size, n_bands) + 10
+    m = np.arange(-n_g, n_g + 1)
+    G = 2 * np.pi * m / a
+    column = np.zeros(m.size)
+    n_u = min(U.size, m.size - 1)
+    column[1 : n_u + 1] = U[:n_u]
+    V = toeplitz(column)
+    k = np.asarray(k, dtype=float)
+    flat = k.ravel()
+    out = np.empty((flat.size, n_bands))
+    for i, kk in enumerate(flat):
+        out[i] = eigh(V + np.diag((kk + G) ** 2 / 2), eigvals_only=True, subset_by_index=(0, n_bands - 1))
+    return out.reshape(*k.shape, n_bands)

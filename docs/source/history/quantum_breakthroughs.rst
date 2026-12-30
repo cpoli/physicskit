@@ -386,7 +386,7 @@ approximation is a single Feynman diagram.
 evaluates the Born integral numerically for any central potential;
 :func:`~physicskit.quantum.chapters.scattering.yukawa_born_amplitude` is
 the closed form for the screened Coulomb potential, whose unscreened limit
-reproduces :func:`physicskit.particle.scattering.rutherford_dsigma_domega`.
+reproduces :func:`physicskit.nuclear.scattering.rutherford_dsigma_domega`.
 
 *References:* M. Born, "Quantenmechanik der Stossvorgange," Z. Phys. 38,
 803-827 (1926); J. J. Sakurai, *Modern Quantum Mechanics*, Sec. 7.2.
@@ -831,6 +831,71 @@ same Fock-state expansion. The coherent/squeezed states are shown in
 
 .. minigallery:: ../../examples/quantum/harmonic_oscillator/plot_ladder_operators.py
 
+1931 -- Wigner's Coupling Coefficients
+--------------------------------------
+
+In *Gruppentheorie und ihre Anwendung auf die Quantenmechanik der
+Atomspektren* (1931), Eugene Wigner treated angular momentum as the
+representation theory of the rotation group. Two angular momenta
+:math:`j_1` and :math:`j_2` combine into total angular momenta
+:math:`J = |j_1 - j_2|, \ldots, j_1 + j_2`, and the states of definite
+:math:`J` are fixed sums of product states,
+
+.. math::
+
+   |J M\rangle = \sum_{m_1 + m_2 = M} \langle j_1 m_1; j_2 m_2 | J M\rangle\,
+   |j_1 m_1\rangle |j_2 m_2\rangle .
+
+The coupling coefficients had appeared in the nineteenth-century
+invariant theory of Clebsch and Gordan, whose names they carry; Wigner
+gave them their physical meaning and a general formula, and Racah (1942)
+the closed form now used. With them, two spins 1/2 split into a triplet
+and a singlet, and atomic terms, selection rules and the Wigner-Eckart
+theorem follow from symmetry alone.
+
+*Implementation:* :func:`physicskit.quantum.chapters.angular_momentum.clebsch_gordan`
+evaluates Racah's formula in exact rational arithmetic, and
+:func:`~physicskit.quantum.chapters.angular_momentum.couple_spins` builds
+the full change of basis together with the eigenvalues of
+:math:`\mathbf S_1\cdot\mathbf S_2`.
+
+*References:* E. Wigner, Gruppentheorie und ihre Anwendung auf die
+Quantenmechanik der Atomspektren (Vieweg, Braunschweig, 1931); G. Racah,
+Phys. Rev. 62, 438-462 (1942).
+
+.. minigallery:: ../../examples/quantum/angular_momentum/plot_wigner_clebsch_gordan.py
+
+1932 -- Landau and Zener: Transitions at an Avoided Crossing
+------------------------------------------------------------
+
+Born and Fock proved in 1928 that a system kept in an eigenstate stays in
+it if the Hamiltonian changes slowly enough and the level never meets
+another: the adiabatic theorem. In 1932 Landau and, independently, Zener
+(with Stuckelberg and Majorana the same year) solved the case in between.
+Two diabatic levels whose energy difference changes at rate :math:`v`
+are coupled by :math:`\Delta`, so that they avoid each other with a
+minimum gap :math:`2\Delta`; the system jumps the gap with probability
+
+.. math::
+
+   P = \exp\!\left(-\frac{2\pi\Delta^2}{\hbar v}\right).
+
+The formula interpolates between the sudden limit (:math:`P \to 1`) and
+the adiabatic one (:math:`P \to 0`), and governs atomic collisions,
+molecular predissociation, neutrino oscillations in matter and adiabatic
+state preparation in quantum devices.
+
+*Implementation:* :func:`physicskit.quantum.chapters.adiabatic.landau_zener_probability`
+is the formula, and :func:`~physicskit.quantum.chapters.adiabatic.landau_zener_sweep`
+integrates the two-level Schrodinger equation through the crossing to
+check it.
+
+*References:* M. Born and V. Fock, Z. Phys. 51, 165-180 (1928); L. Landau,
+Phys. Z. Sowjetunion 2, 46-51 (1932); C. Zener, Proc. R. Soc. Lond. A 137,
+696-702 (1932).
+
+.. minigallery:: ../../examples/quantum/adiabatic/plot_landau_zener_transition.py
+
 1935 -- The EPR Paradox
 -----------------------
 
@@ -966,6 +1031,41 @@ P. Feynman, F. L. Vernon Jr., and R. W. Hellwarth, J. Appl. Phys. 28, 49-52
 (1957).
 
 .. minigallery:: ../../examples/quantum/entanglement/plot_bloch_sphere_spin_dynamics.py
+
+1951 -- Ewen and Purcell Detect the 21 cm Line
+----------------------------------------------
+
+In the hydrogen ground state the electron and proton spins couple through
+Fermi's (1930) contact interaction, :math:`H = A\,\mathbf S_e\cdot\mathbf S_p`,
+into a triplet :math:`F = 1` and a singlet :math:`F = 0` split by
+
+.. math::
+
+   \Delta E = \frac43\, g_p\,\frac{m_e}{m_p}\,\alpha^4 m_e c^2
+   \approx 5.9\times10^{-6}\ \text{eV},
+
+a photon of 1420 MHz and 21 cm. The spin flip is so slow (a lifetime of
+about ten million years) that no laboratory lamp shows it, but van de Hulst
+predicted in 1944 that the vast amount of interstellar hydrogen would.
+Harold Ewen and Edward Purcell detected the line with a horn antenna out of
+a Harvard window in March 1951, weeks before Dutch and Australian groups
+confirmed it. The 21 cm line mapped the spiral arms of the Milky Way and
+gave the rotation curves of galaxies, and the hydrogen maser now measures
+the frequency to thirteen digits.
+
+*Implementation:* :func:`physicskit.quantum.chapters.angular_momentum.hyperfine_splitting_hydrogen`
+gives the splitting from Fermi's formula, optionally with the electron's
+anomalous moment and the reduced mass, which bring it within 1e-4 of the
+measured 1420.405751 MHz; the example diagonalizes the spin Hamiltonian in
+the basis of :func:`~physicskit.quantum.chapters.angular_momentum.couple_spins`
+in a magnetic field.
+
+*References:* E. Fermi, Z. Phys. 60, 320-333 (1930); H. C. van de Hulst,
+Ned. Tijdschr. Natuurkd. 11, 210 (1945); H. I. Ewen and E. M. Purcell,
+Nature 168, 356 (1951); D. J. Griffiths and D. F. Schroeter,
+Introduction to Quantum Mechanics, 3rd ed., section 7.5.
+
+.. minigallery:: ../../examples/quantum/angular_momentum/plot_hydrogen_21cm_line.py
 
 1959 -- The Aharonov-Bohm Effect
 --------------------------------
@@ -1252,6 +1352,39 @@ and E. Kluk, Chem. Phys. 91, 27-34 (1984) (a single joint paper, not two
 independent discoveries).
 
 .. minigallery:: ../../examples/semiclassical/scarring/plot_heller_wavepacket_spectroscopy.py
+
+1984 -- Berry's Geometric Phase
+-------------------------------
+
+Michael Berry asked what phase a state picks up when the Hamiltonian is
+carried slowly around a closed loop of parameters :math:`\mathbf R` and
+comes back to itself. Besides the dynamical phase
+:math:`-\int E\,dt/\hbar` there is a second, geometric one,
+
+.. math::
+
+   \gamma = i\oint \langle\psi(\mathbf R)|\nabla_{\mathbf R}\,\psi(\mathbf R)\rangle\cdot d\mathbf R,
+
+which depends only on the path, not on how fast it is travelled. For a
+spin :math:`j` following a magnetic field whose direction sweeps a cone,
+:math:`\gamma = -j\,\Omega` with :math:`\Omega` the solid angle enclosed.
+The phase had been glimpsed before (Pancharatnam's polarization optics,
+1956, and the Aharonov-Bohm effect is a special case), and it was
+measured within two years for photons in a coiled optical fibre (Tomita
+and Chiao, 1986). It became the language of polarization and Chern
+numbers in band theory.
+
+*Implementation:* :func:`physicskit.quantum.chapters.adiabatic.berry_phase`
+computes the gauge-invariant discrete product of neighbouring overlaps
+around a loop, and :func:`~physicskit.quantum.chapters.adiabatic.spin_coherent_state`
+gives the spin states on the cone. The band-theory version is in
+:mod:`physicskit.condensed.topology`.
+
+*References:* M. V. Berry, Proc. R. Soc. Lond. A 392, 45-57 (1984);
+A. Tomita and R. Y. Chiao, Phys. Rev. Lett. 57, 937-940 (1986); R. Resta,
+J. Phys.: Condens. Matter 12, R107-R143 (2000).
+
+.. minigallery:: ../../examples/quantum/adiabatic/plot_berry_phase_spin.py
 
 1985 -- 1992 -- Deutsch, Jozsa, and the First Quantum Algorithm
 ---------------------------------------------------------------

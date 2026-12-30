@@ -2,13 +2,18 @@ import numpy as np
 import pytest
 
 from physicskit.fluids.exceptions import InvalidParameterError
+from physicskit.fluids.systems.convection import rayleigh_benard_critical, rayleigh_benard_marginal_rayleigh
 from physicskit.fluids.systems.instabilities import (
+    circular_couette_velocity,
     kelvin_helmholtz_growth_rate,
     kelvin_helmholtz_ic,
+    rayleigh_criterion,
     rayleigh_taylor_growth_rate,
     rayleigh_taylor_ic,
     simulate_kelvin_helmholtz,
     simulate_rayleigh_taylor,
+    taylor_couette_critical,
+    taylor_couette_marginal_taylor,
 )
 from physicskit.fluids.systems.navier_stokes import simulate_vorticity_streamfunction
 
@@ -113,3 +118,63 @@ def test_simulate_rayleigh_taylor_rejects_nonpositive_parameters():
     omega0, buoyancy0 = rayleigh_taylor_ic(32, 2 * np.pi, atwood_number=0.2)
     with pytest.raises(InvalidParameterError):
         simulate_rayleigh_taylor(omega0, buoyancy0, nu=-1.0, kappa=0.001, g=1.0, dt=0.01, steps=1, length=2 * np.pi)
+
+
+# --- Taylor-Couette ----------------------------------------------------------
+
+
+def test_circular_couette_matches_walls_and_navier_stokes():
+    R1, R2, W1, W2 = 1.0, 1.7, 2.0, -0.6
+    assert circular_couette_velocity(R1, R1, R2, W1, W2) == pytest.approx(W1 * R1)
+    assert circular_couette_velocity(R2, R1, R2, W1, W2) == pytest.approx(W2 * R2)
+    # steady azimuthal Navier-Stokes: d/dr (dv/dr + v/r) = 0, i.e. v'' + v'/r - v/r^2 = 0
+    r = np.linspace(R1, R2, 2001)
+    v = circular_couette_velocity(r, R1, R2, W1, W2)
+    dv = np.gradient(v, r, edge_order=2)
+    d2v = np.gradient(dv, r, edge_order=2)
+    assert np.max(np.abs((d2v + dv / r - v / r**2)[5:-5])) < 1e-5
+    # equal angular velocities rotate rigidly
+    np.testing.assert_allclose(circular_couette_velocity(r, R1, R2, 1.3, 1.3), 1.3 * r)
+    with pytest.raises(InvalidParameterError):
+        circular_couette_velocity(1.0, 2.0, 1.0, 1.0)
+
+
+def test_rayleigh_criterion_boundary_is_mu_equals_eta_squared():
+    R1, R2 = 1.0, 2.0
+    eta2 = (R1 / R2) ** 2
+    assert not rayleigh_criterion(R1, R2, 1.0, 0.0)
+    assert not rayleigh_criterion(R1, R2, 1.0, eta2 - 1e-6)
+    assert rayleigh_criterion(R1, R2, 1.0, eta2 + 1e-6)
+    assert rayleigh_criterion(R1, R2, 1.0, 1.0)  # solid-body rotation
+    assert not rayleigh_criterion(R1, R2, 1.0, -0.5)  # counter-rotation
+    assert rayleigh_criterion(R1, R2, 0.0, 1.0)  # outer cylinder only
+
+
+def test_narrow_gap_with_co_rotating_cylinders_is_rigid_benard_convection():
+    T_c, a_c = taylor_couette_critical(mu=1.0)
+    Ra_c, a_rb = rayleigh_benard_critical("rigid")
+    assert T_c == pytest.approx(Ra_c, rel=1e-8)
+    assert a_c == pytest.approx(a_rb, abs=1e-4)
+    assert round(T_c) == 1708 and round(a_c, 2) == 3.12
+    for a in (2.0, 3.117, 4.5):
+        assert taylor_couette_marginal_taylor(a, 1.0) == pytest.approx(rayleigh_benard_marginal_rayleigh(a), rel=1e-8)
+
+
+def test_narrow_gap_outer_cylinder_at_rest():
+    # Chandrasekhar (1961), sec. 71: T_c = 3389.9, a_c = 3.13 for mu = 0
+    T_c, a_c = taylor_couette_critical(mu=0.0)
+    assert T_c == pytest.approx(3389.9, abs=0.1)
+    assert a_c == pytest.approx(3.127, abs=2e-3)
+    assert taylor_couette_critical(mu=0.0, n=20)[0] == pytest.approx(T_c, rel=1e-9)
+
+
+@pytest.mark.parametrize("mu", [0.0, 0.25, 0.5, 0.75])
+def test_averaged_estimate_for_co_rotation(mu):
+    # replacing 1 + (mu - 1) zeta by its mean (1 + mu)/2 gives T_c = 2 * 1707.76 / (1 + mu)
+    T_c, _ = taylor_couette_critical(mu)
+    assert T_c == pytest.approx(2 * 1707.76 / (1 + mu), rel=0.01)
+
+
+def test_marginal_taylor_rejects_bad_wavenumber():
+    with pytest.raises(InvalidParameterError):
+        taylor_couette_marginal_taylor(0.0)

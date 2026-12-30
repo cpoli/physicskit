@@ -107,6 +107,9 @@ def multilayer_response(
 
     def admittance(n):
         cos_t = np.sqrt(1 - (s0 / n) ** 2 + 0j)
+        # beyond total internal reflection take the branch that decays in
+        # the e^{+i omega t} frame used here (inner layers do not depend on it)
+        cos_t = np.where(cos_t.imag > 0, -cos_t, cos_t)
         return (n * cos_t if polarization == "s" else n / cos_t), cos_t
 
     eta0, _ = admittance(n0)

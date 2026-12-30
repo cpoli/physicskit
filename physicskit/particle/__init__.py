@@ -1,17 +1,20 @@
-"""physicskit.particle: relativistic kinematics, decays, scattering, and nuclear physics.
+"""physicskit.particle: relativistic kinematics, decays, scattering, and the Standard Model.
 
-Works throughout in natural units with :math:`c=1` (:mod:`~physicskit.particle.nuclear`
-specifically uses MeV, the standard convention for its formulas).
+Works throughout in natural units with :math:`c=1`.
+
+Nuclear physics (radioactivity, the mass formula, the shell model, alpha
+decay, Rutherford scattering) moved to :mod:`physicskit.nuclear`; every name
+this package used to export for it is still importable from here, and from
+the old submodules, as the same object.
 
 - :mod:`physicskit.particle.kinematics` -- four-vectors, Lorentz boosts,
   invariant mass, rapidity, and center-of-momentum frames.
-- :mod:`physicskit.particle.decays` -- two-body decay kinematics,
-  radioactive decay chains (the Bateman equations), and the muon's
-  three-body Michel-spectrum decay.
-- :mod:`physicskit.particle.scattering` -- Mandelstam kinematics and
-  Rutherford scattering.
-- :mod:`physicskit.particle.nuclear` -- the semi-empirical mass formula
-  and nuclear reaction Q-values.
+- :mod:`physicskit.particle.decays` -- two-body decay kinematics and the
+  muon's three-body Michel-spectrum decay.
+- :mod:`physicskit.particle.scattering` -- Mandelstam kinematics.
+- :mod:`physicskit.particle.quark_model` -- the Eightfold Way's SU(3)
+  multiplets, the Gell-Mann-Okubo and decuplet mass relations, and
+  baryon magnetic moments from constituent quarks.
 - :mod:`physicskit.particle.collider` -- toy branching cascades
   (particle showers, parton showers) and a schematic detector geometry.
 - :mod:`physicskit.particle.confinement` -- toy quark confinement and
@@ -23,8 +26,8 @@ specifically uses MeV, the standard convention for its formulas).
   breaking (Higgs mechanism), leading-order QED annihilation, and
   neutral-meson CP violation.
 - :mod:`physicskit.particle.neutrinos` -- two-flavor vacuum neutrino oscillations.
-- :mod:`physicskit.particle.visualizers` -- decay-chain and
-  differential-cross-section plots, plus animations of all of the above.
+- :mod:`physicskit.particle.visualizers` -- differential-cross-section
+  plots, plus animations of all of the above.
 """
 
 from physicskit.particle.collider import (
@@ -66,7 +69,29 @@ from physicskit.particle.lattice_gauge import (
     u1_2d_wilson_loop_exact,
 )
 from physicskit.particle.neutrinos import oscillation_probability, survival_probability
-from physicskit.particle.nuclear import binding_energy_per_nucleon, q_value, semf_binding_energy
+from physicskit.particle.nuclear import (
+    ShellLevel,
+    alpha_half_life,
+    binding_energy_per_nucleon,
+    gamow_factor,
+    geiger_nuttall_fit,
+    last_nucleon_spin_parity,
+    q_value,
+    semf_binding_energy,
+    shell_closures,
+    shell_model_levels,
+)
+from physicskit.particle.quark_model import (
+    BARYON_DECUPLET,
+    BARYON_OCTET,
+    MESON_NONET,
+    Hadron,
+    baryon_magnetic_moment,
+    decuplet_equal_spacing,
+    gell_mann_okubo,
+    quark_quantum_numbers,
+    weight_diagram,
+)
 from physicskit.particle.scattering import (
     ALPHA_FS,
     impact_parameter,
@@ -123,6 +148,23 @@ __all__ = [
     "semf_binding_energy",
     "binding_energy_per_nucleon",
     "q_value",
+    "ShellLevel",
+    "shell_model_levels",
+    "shell_closures",
+    "last_nucleon_spin_parity",
+    "gamow_factor",
+    "alpha_half_life",
+    "geiger_nuttall_fit",
+    # quark model
+    "Hadron",
+    "BARYON_OCTET",
+    "BARYON_DECUPLET",
+    "MESON_NONET",
+    "quark_quantum_numbers",
+    "weight_diagram",
+    "gell_mann_okubo",
+    "decuplet_equal_spacing",
+    "baryon_magnetic_moment",
     # collider
     "ShowerParticle",
     "simple_shower",
