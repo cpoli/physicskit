@@ -709,9 +709,9 @@ def to_pint(value: ArrayLike, dimension: str | Dimension, system: UnitSystem, re
 
     Examples
     --------
-    >>> q = to_pint(1.0, "length", geometrized_units(mass_kg=const.SOLAR_MASS_KG))  # doctest: +SKIP
-    >>> q.to("km")  # doctest: +SKIP
-    <Quantity(1.47662..., 'kilometer')>
+    >>> q = to_pint(1.0, "length", geometrized_units(mass_kg=const.SOLAR_MASS_KG))
+    >>> print(f"{q.to('km'):.3f}")
+    1.477 kilometer
     """
     pint = _require_pint()
     ureg = registry if registry is not None else pint.get_application_registry()
@@ -745,10 +745,11 @@ def from_pint(quantity: Any, system: UnitSystem) -> Any:
 
     Examples
     --------
-    >>> import pint  # doctest: +SKIP
-    >>> ureg = pint.UnitRegistry()  # doctest: +SKIP
-    >>> from_pint(1476.6 * ureg.meter, geometrized_units(mass_kg=const.SOLAR_MASS_KG))  # doctest: +SKIP
-    0.99997...
+    >>> import pint
+    >>> ureg = pint.UnitRegistry()
+    >>> length = from_pint(1476.6 * ureg.meter, geometrized_units(mass_kg=const.SOLAR_MASS_KG))
+    >>> print(f"{length:.3f}")
+    1.000
     """
     _require_pint()
     dimensionality = dict(quantity.dimensionality)
