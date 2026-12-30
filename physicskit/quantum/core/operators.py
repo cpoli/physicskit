@@ -293,4 +293,4 @@ def is_hermitian(A: np.ndarray, atol: float = 1e-10) -> bool:
     bool
         ``True`` if ``A`` equals its conjugate transpose within ``atol``.
     """
-    return np.allclose(A, A.conj().T, atol=atol)
+    return np.allclose(A, A.conj().T, atol=atol, rtol=0)
