@@ -14,8 +14,8 @@ renders the same kind of trajectory -- here, the Rossler attractor,
 
 with the classic chaotic parameters :math:`a=0.2`, :math:`b=0.2`,
 :math:`c=5.7` -- in a real, camera-navigable 3D scene via
-`PyVista <https://pyvista.org>`_ (the optional ``physicskit.chaos[viz3d]``
-extra). Call ``.show()`` on the returned plotter for an interactive window;
+`PyVista <https://pyvista.org>`_ (optional; ``pip install pyvista``).
+Call ``.show()`` on the returned plotter for an interactive window;
 this example instead renders off-screen and displays the result as a static
 image, purely so it can be captured for this gallery. To make the
 "only an approximation of real depth" claim concrete rather than asserted,
@@ -79,13 +79,13 @@ else:
     ax_pv.text(
         0.5,
         0.5,
-        "PyVista is not installed\n(pip install physicskit.chaos[viz3d])\n-- skipping the 3D render for this gallery build.",
+        "PyVista is not installed\n(pip install pyvista)\n-- skipping the 3D render for this gallery build.",
         ha="center",
         va="center",
         transform=ax_pv.transAxes,
     )
     ax_pv.axis("off")
-    print("PyVista is not installed (pip install physicskit.chaos[viz3d]) -- skipping the 3D render for this gallery build.")
+    print("PyVista is not installed (pip install pyvista) -- skipping the 3D render for this gallery build.")
 
 fig.suptitle("Rossler attractor: projected (mplot3d) vs. real (PyVista) 3D depth")
 fig.tight_layout()

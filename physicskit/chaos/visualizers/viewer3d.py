@@ -1,5 +1,4 @@
-"""Interactive 3D trajectory viewing via PyVista (the ``physicskit.chaos[viz3d]``
-optional extra).
+"""Interactive 3D trajectory viewing via PyVista (optional; ``pip install pyvista``).
 
 PyVista renders in a real, camera-navigable 3D scene, unlike Matplotlib's
 projected-2D-with-fake-depth ``mplot3d`` axes -- most useful for genuinely
@@ -17,7 +16,7 @@ from physicskit.chaos.visualizers import theme
 try:
     import pyvista as pv
 except ImportError as exc:  # pragma: no cover - exercised only without the extra installed
-    raise ImportError("physicskit.chaos.visualizers.viewer3d requires PyVista; install it with `pip install physicskit.chaos[viz3d]`.") from exc
+    raise ImportError("physicskit.chaos.visualizers.viewer3d requires PyVista; install it with `pip install pyvista`.") from exc
 
 
 def pyvista_trajectory(
