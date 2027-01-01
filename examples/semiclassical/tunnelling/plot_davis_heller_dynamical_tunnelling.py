@@ -109,6 +109,9 @@ fig2.tight_layout()
 i, j = 36, 37
 gap = E[j] - E[i]
 psi0 = (V[:, i] + V[:, j]) / np.sqrt(2)
+# Eigenvector signs are arbitrary: start on the side where <su> is negative.
+if local_mode_asymmetry(psi0, n_s, n_u) > 0:
+    psi0 = (V[:, i] - V[:, j]) / np.sqrt(2)
 c = V.T @ psi0
 T = np.pi / gap
 ts = np.linspace(0, 2 * T, 201)
