@@ -1,0 +1,75 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A stalled download fails after 30 s, and actions/checkout retries it. Without
+# this, one hung for 16 minutes.
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 30
+
+jobs:
+  build:
+    name: Build Sphinx docs
+    runs-on: ubuntu-latest
+    # A build with no saved gallery runs every example, which takes about an hour.
+    timeout-minutes: 180
+    # Pushes to main also deploy to gh-pages, so the hosted docs follow
+    # main between releases. Deploys run one at a time.
+    permissions:
+      contents: write
+    concurrency:
+      group: ${{ github.event_name == 'push' && 'gh-pages' || format('docs-{0}', github.ref) }}
+      cancel-in-progress: false
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+      # Start from the last passing main build. Each saved example carries
+      # hashes of the code it ran, so only the examples affected by the changes
+      # since then run again. The HTML itself is not cached: writing every page
+      # each time is what checks the cross-references between them.
+      - name: Restore the last build
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            docs/source/api/gallery
+            docs/source/gen_modules
+            docs/source/_generated
+            docs/build/doctrees
+          key: docs-${{ github.sha }}-${{ github.run_id }}
+          restore-keys: docs-
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # The animation examples save their movies with matplotlib's ffmpeg writer.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install -e ".[docs]"
+      # A checkout dates every file now, which Sphinx reads as "changed".
+      - run: python docs/gallery_cache.py restore-mtimes docs/build/doctrees
+      - run: cd docs && make html
+      # Only after a passing build, so a warning cannot hide in a cached page.
+      - name: Save this build
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            docs/source/api/gallery
+            docs/source/gen_modules
+            docs/source/_generated
+            docs/build/doctrees
+          key: docs-${{ github.sha }}-${{ github.run_id }}
+      - if: github.event_name == 'push'
+        run: touch docs/build/html/.nojekyll
+      - if: github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ github.token }}
+          publish_dir: docs/build/html
+          commit_message: "Deploy docs for ${{ github.sha }}"

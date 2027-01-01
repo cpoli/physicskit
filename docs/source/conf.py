@@ -438,5 +438,6 @@ def setup(app):
     app.connect("builder-inited", _generate_subpackage_docs)
     # Before sphinx-gallery (priority 500) decides which examples to skip.
     app.connect("builder-inited", gallery_cache.refresh, priority=100)
+    app.connect("build-finished", gallery_cache.save_mtimes)
     # After the theme and sphinxext-opengraph have set their own URLs.
     app.connect("html-page-context", _homepage_at_site_root, priority=900)

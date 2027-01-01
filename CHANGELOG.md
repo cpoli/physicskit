@@ -114,16 +114,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Building the documentation runs only the new gallery examples and those that ran code
   changed since; the other plots are reused.
+- Every push to `main` publishes the documentation, once its build passes
+  (`.github/workflows/docs.yml`).
 - CI runs only the tests affected by a push or pull request
   (`docs/affected_tests.py`), on Linux. Every test, with coverage and on macOS too,
   runs nightly and before a release, which is not published if one fails.
 
 ### Removed
 
-- CI no longer builds or deploys the docs: the `Docs` workflow
-  (`.github/workflows/docs.yml`) and the release workflow's `gh-pages`
-  rebuild are gone. `docs/select_examples.py` stays for local builds, and
-  `gh-pages` is updated by hand.
+- The release workflow no longer rebuilds `gh-pages`: every push to `main`
+  does. `docs/select_examples.py` stays for local builds.
 
 ### Fixed
 

@@ -209,9 +209,8 @@ trace into numba-compiled native code.
 ## Docs
 
 Built docs are hosted at <https://cpoli.github.io/physicskit/>, served from
-the `gh-pages` branch. CI no longer builds or deploys them, so the hosted
-pages change only when someone pushes a local build to `gh-pages`. To build
-locally:
+the `gh-pages` branch, which every push to `main` updates once the docs
+build passes. To build locally:
 
 ```bash
 pip install -e ".[docs]"

@@ -240,8 +240,8 @@ DOI; rerun the failed job once it is fixed.
 To test the pipeline before a real tag, run the workflow by hand
 (Actions → Release → Run workflow, or `gh workflow run release.yml`). It
 builds `__version__` as `X.Y.Z.dev<run id>` and publishes that to
-TestPyPI only. CI does not build or deploy the docs; `gh-pages` is
-updated by hand from a local build.
+TestPyPI only. The docs are not part of a release: every push to `main`
+deploys them to `gh-pages` (`.github/workflows/docs.yml`).
 
 ## Reporting bugs / requesting features
 
