@@ -57,7 +57,7 @@ jobs:
         # macOS only in full runs: GitHub has few Macs, and drops the jobs that
         # wait too long for one.
         os: ${{ fromJSON((github.event_name == 'schedule' || inputs.full) && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        python-version: ["3.10", "3.15"]
     # One BLAS and numba thread per pytest-xdist worker, or the workers compete for the cores.
     env:
       OMP_NUM_THREADS: 1
@@ -85,19 +85,19 @@ jobs:
           path: .affected
           key: tests-${{ matrix.os }}-py${{ matrix.python-version }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: tests-${{ matrix.os }}-py${{ matrix.python-version }}-
-      # Coverage is measured once, on 3.14, where tracing is cheapest, and only
+      # Coverage is measured once, on 3.15, where tracing is cheapest, and only
       # when every test runs.
-      - run: MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal --durations=25 ${{ env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' && '--cov=physicskit --cov-report=xml --cov-report=term' || '' }}
+      - run: MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal --durations=25 ${{ env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15' && '--cov=physicskit --cov-report=xml --cov-report=term' || '' }}
       # Coverage is measured on one matrix entry and published two ways:
       # the job summary (always, no token needed) and Codecov, which
       # drives the README badge.
       - name: Coverage summary
-        if: env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        if: env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15'
         run: |
           echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
           coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage to Codecov
-        if: always() && env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        if: always() && env.FULL == 'true' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15'
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

@@ -28,7 +28,7 @@ mypy                         # type check (blocking)
 ```
 
 All of these run in CI (`.github/workflows/ci.yml`) on every PR, across
-Python 3.10-3.15 — see "Type checking" below for what `mypy` covers. A PR
+Python 3.10 and 3.15 — see "Type checking" below for what `mypy` covers. A PR
 runs only the tests that its changes affect (`docs/affected_tests.py`), on
 Linux; every test runs nightly and before a release, on macOS too.
 
