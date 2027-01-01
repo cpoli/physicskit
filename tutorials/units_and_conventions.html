@@ -605,7 +605,7 @@ or units are stated per function (e.g. GeV in parts of
 </table>
 </div>
 <p><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.constants</span></code> is the single source of SI values (CODATA,
-via <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/constants.html#module-scipy.constants" title="(in SciPy v1.18.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.constants</span></code></a>) that all of this is built on.</p>
+via <code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.constants</span></code>) that all of this is built on.</p>
 </section>
 <section id="choosing-the-scale-physicskit-units">
 <h2>Choosing the scale: <a class="reference internal" href="#module-physicskit.units" title="physicskit.units"><code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.units</span></code></a><a class="headerlink" href="#choosing-the-scale-physicskit-units" title="Link to this heading">#</a></h2>
@@ -855,7 +855,7 @@ they describe, so derived dimensions can be built from base ones.</p>
 <span class="sig-prename descclassname"><span class="pre">physicskit.units.</span></span><span class="sig-name descname"><span class="pre">NATURAL_CONSTANTS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#physicskit.units.Dimension" title="physicskit.units.Dimension"><span class="pre">Dimension</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'G':</span> <span class="pre">(Dimension(length=3.0,</span> <span class="pre">mass=-1.0,</span> <span class="pre">time=-2.0,</span> <span class="pre">temperature=0.0),</span> <span class="pre">6.6743e-11),</span> <span class="pre">'c':</span> <span class="pre">(Dimension(length=1.0,</span> <span class="pre">mass=0.0,</span> <span class="pre">time=-1.0,</span> <span class="pre">temperature=0.0),</span> <span class="pre">299792458.0),</span> <span class="pre">'hbar':</span> <span class="pre">(Dimension(length=2.0,</span> <span class="pre">mass=1.0,</span> <span class="pre">time=-1.0,</span> <span class="pre">temperature=0.0),</span> <span class="pre">1.0545718176461565e-34),</span> <span class="pre">'k_B':</span> <span class="pre">(Dimension(length=2.0,</span> <span class="pre">mass=1.0,</span> <span class="pre">time=-2.0,</span> <span class="pre">temperature=-1.0),</span> <span class="pre">1.380649e-23)}</span></span><a class="headerlink" href="#physicskit.units.NATURAL_CONSTANTS" title="Link to this definition">#</a></dt>
 <dd><p>Constants that a natural-unit system can set to 1, as
 <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">-&gt;</span> <span class="pre">(dimension,</span> <span class="pre">SI</span> <span class="pre">value)</span></code>. SI values are from
-<code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.constants</span></code> (CODATA values via <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/constants.html#module-scipy.constants" title="(in SciPy v1.18.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.constants</span></code></a>).</p>
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">physicskit.constants</span></code> (CODATA values via <code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.constants</span></code>).</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1131,8 +1131,9 @@ and temperature.</p></li>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pint</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ureg</span> <span class="o">=</span> <span class="n">pint</span><span class="o">.</span><span class="n">UnitRegistry</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">from_pint</span><span class="p">(</span><span class="mf">1476.6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">geometrized_units</span><span class="p">(</span><span class="n">mass_kg</span><span class="o">=</span><span class="n">const</span><span class="o">.</span><span class="n">SOLAR_MASS_KG</span><span class="p">))</span>
-<span class="go">0.99997...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">length</span> <span class="o">=</span> <span class="n">from_pint</span><span class="p">(</span><span class="mf">1476.6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">geometrized_units</span><span class="p">(</span><span class="n">mass_kg</span><span class="o">=</span><span class="n">const</span><span class="o">.</span><span class="n">SOLAR_MASS_KG</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">length</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="go">1.000</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1329,8 +1330,8 @@ quantities such as time or pressure.</p></li>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">q</span> <span class="o">=</span> <span class="n">to_pint</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">,</span> <span class="n">geometrized_units</span><span class="p">(</span><span class="n">mass_kg</span><span class="o">=</span><span class="n">const</span><span class="o">.</span><span class="n">SOLAR_MASS_KG</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">q</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"km"</span><span class="p">)</span>
-<span class="go">&lt;Quantity(1.47662..., 'kilometer')&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">q</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">'km'</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="go">1.477 kilometer</span>
 </pre></div>
 </div>
 </dd></dl>

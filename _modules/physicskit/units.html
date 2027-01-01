@@ -1227,9 +1227,9 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; q = to_pint(1.0, "length", geometrized_units(mass_kg=const.SOLAR_MASS_KG))  # doctest: +SKIP</span>
-<span class="sd">    &gt;&gt;&gt; q.to("km")  # doctest: +SKIP</span>
-<span class="sd">    &lt;Quantity(1.47662..., 'kilometer')&gt;</span>
+<span class="sd">    &gt;&gt;&gt; q = to_pint(1.0, "length", geometrized_units(mass_kg=const.SOLAR_MASS_KG))</span>
+<span class="sd">    &gt;&gt;&gt; print(f"{q.to('km'):.3f}")</span>
+<span class="sd">    1.477 kilometer</span>
 <span class="sd">    """</span>
     <span class="n">pint</span> <span class="o">=</span> <span class="n">_require_pint</span><span class="p">()</span>
     <span class="n">ureg</span> <span class="o">=</span> <span class="n">registry</span> <span class="k">if</span> <span class="n">registry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pint</span><span class="o">.</span><span class="n">get_application_registry</span><span class="p">()</span>
@@ -1266,10 +1266,11 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import pint  # doctest: +SKIP</span>
-<span class="sd">    &gt;&gt;&gt; ureg = pint.UnitRegistry()  # doctest: +SKIP</span>
-<span class="sd">    &gt;&gt;&gt; from_pint(1476.6 * ureg.meter, geometrized_units(mass_kg=const.SOLAR_MASS_KG))  # doctest: +SKIP</span>
-<span class="sd">    0.99997...</span>
+<span class="sd">    &gt;&gt;&gt; import pint</span>
+<span class="sd">    &gt;&gt;&gt; ureg = pint.UnitRegistry()</span>
+<span class="sd">    &gt;&gt;&gt; length = from_pint(1476.6 * ureg.meter, geometrized_units(mass_kg=const.SOLAR_MASS_KG))</span>
+<span class="sd">    &gt;&gt;&gt; print(f"{length:.3f}")</span>
+<span class="sd">    1.000</span>
 <span class="sd">    """</span>
     <span class="n">_require_pint</span><span class="p">()</span>
     <span class="n">dimensionality</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">quantity</span><span class="o">.</span><span class="n">dimensionality</span><span class="p">)</span>
